@@ -4,6 +4,6 @@ SHELL := /bin/bash
 .PHONY: all check update
 all: check
 check:
-	nix develop .\#manuscript --command python3 verification/build.py
+	nix develop .\#manuscript-pdf --command python3 verification/build.py
 update:
-	nix develop .\#manuscript --command python3 verification/build.py --update
+	nix develop .\#manuscript-pdf --command python3 verification/build.py --update

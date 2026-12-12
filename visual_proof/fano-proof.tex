@@ -1,0 +1,372 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can a Graph Remember a Carry?},pdfauthor={Tavis Rudd},
+ pdfsubject={A visual supplement to Recognizing Symplectic Graphs from Affine Designs},
+ pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/symplectic-graph-reconstruction}{\mono{github.com/tavisrudd/symplectic-graph-reconstruction}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z/4\mathbb Z}
+\newcommand{\carry}{f_{\mathrm{Sp}}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\tikzset{structure/.style={blue,line width=1.1pt},
+ exception/.style={red,line width=1.5pt,densely dashed}}
+\newcommand{\fano}{%
+ \coordinate (a) at (90:2.5); \coordinate (b) at (210:2.5);
+ \coordinate (c) at (330:2.5);
+ \coordinate (ab) at ($(a)!.5!(b)$); \coordinate (ac) at ($(a)!.5!(c)$);
+ \coordinate (bc) at ($(b)!.5!(c)$);
+ \draw[structure] (a)--(b)--(c)--cycle (a)--(bc) (b)--(ac) (c)--(ab);
+ \draw[exception] (0,0) circle[radius=1.25];
+ \foreach \p in {a,b,c,ab,ac,bc}{\fill[ink] (\p) circle[radius=2pt];}
+ \fill[ink] (0,0) circle[radius=2pt];
+ \node[above] at (a) {\bits{100}};
+ \node[below left] at (b) {\bits{010}};
+ \node[below right] at (c) {\bits{001}};
+ \node[left=4pt] at (ab) {\bits{110}};
+ \node[right=4pt] at (ac) {\bits{101}};
+ \node[below=4pt] at (bc) {\bits{011}};
+ \node[fill=white,inner sep=1.5pt] at (0,.37) {\bits{111}};}
+\newcommand{\levelblock}[3]{%
+ \begin{scope}[shift={(#1,0)}]
+ \foreach \r in {0,1}{\foreach \c in {0,1}{
+  \pgfmathtruncatemacro{\marked}{mod(\r+\c,2)==#2}
+  \ifnum\marked=1
+   \fill[#3!13] (1.15*\c,-1.15*\r) rectangle ++(1.15,-1.15);
+   \node[text=#3] at (1.15*\c+.575,-1.15*\r-.575) {$D$};
+  \else
+   \node[text=secondary] at (1.15*\c+.575,-1.15*\r-.575) {$X$};
+  \fi
+ }}
+ \draw[secondary] (0,0) rectangle (2.3,-2.3) (0,-1.15)--(2.3,-1.15) (1.15,0)--(1.15,-2.3);
+ \foreach \b in {0,1}{
+  \node[above] at (1.15*\b+.575,0) {$\b$};
+  \node[left] at (0,-1.15*\b-.575) {$\b$};}
+ \end{scope}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / SYMPLECTIC GRAPHS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Can a graph\par remember a carry?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual proof for the 120-vertex puzzle\par}
+\vspace{24pt}
+Two rings of order four give graphs with the same degrees and
+common-neighbour counts. Suppose you could relabel one graph to get the
+other. What would the seven lines of the Fano plane have to say?
+\vspace{21pt}
+
+{\sizeat{13}{16}Recognizing Symplectic Graphs\par from Affine Designs\par}
+\vspace{9pt}
+\mono{Tavis Rudd / December 2026 / Working notes}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.43,every node/.style={font=\sizeat{10.5}{12.6}}]
+\fano
+\end{tikzpicture}\par\vspace{12pt}
+\raggedright
+\captionline{\argumentlabel{exact example} Seven nonzero binary triples, with three on each line.
+The dashed circle is the line of even-weight triples. Each of its
+three points is the sum of the other two.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{THE RING DIGIT}{Two rings, one block rule}
+{Reduce a primitive four-vector modulo the maximal ideal. Its residue picks a fibre and its second digit picks a vertex.}
+\begin{panel}
+\sub{Eight lifts per residue}{local argument}
+Use $V=\F^4$ and the form
+\[
+ \omega(x,t)=x_1t_3+x_2t_4-x_3t_1-x_4t_2.
+\]
+Write $\widehat\omega$ for the same formula over either ring. Let $r=\epsilon$
+in $\F[\epsilon]/(\epsilon^2)$ and $r=2$ in $\Z$. A lift is
+$[x]+r[a]$, with brackets for the coordinatewise $0,1$ lift. The nontrivial
+unit $1+r$ replaces $a$ by $a+x$. Thus $F_x=V/\langle x\rangle$ has
+eight vertices, and the fifteen nonzero $x$ give 120 in all.
+
+\medskip
+Let $D$ be the zero-pairing relation, including each vertex paired with
+itself. The simple graph $X$ joins the pairs outside $D$. For $x\perp t$,
+define $f(x,t)$ by $\widehat\omega([x],[t])=r[f(x,t)]$.
+Here $x\perp t$ means $\omega(x,t)=0$. Expanding the lifted pairing,
+using $r^2=0$, gives
+\[
+ (x,a)\,D\,(t,b)
+ \quad\Longleftrightarrow\quad
+ \omega(t,a)+\omega(x,b)=f(x,t).
+\]
+All terms in this last equation are bits. The quotient by each residue
+leaves the corresponding evaluation well defined.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which levels match?}{visual proof}
+Rows are the two values of $\omega(t,a)$ on $F_x$. Columns are the two
+values of $\omega(x,b)$ on $F_t$. Each level has four vertices.
+\begin{fig}
+\begin{scope}[scale=1.18]
+\levelblock{1.3}{0}{blue}
+\levelblock{7.2}{1}{red}
+\node at (2.45,-2.83) {$f(x,t)=0$};
+\node at (8.35,-2.83) {$f(x,t)=1$};
+\end{scope}
+\end{fig}
+\captionline{Exact block arrays for orthogonal residues. Each cell is
+a $4\times4$ block. A $D$ cell has zero pairing throughout. An $X$ cell
+consists entirely of edges.}
+\medskip
+Call the graphs over the dual numbers and $\Z$ respectively $X_0$ and $X_W$. The constant lifts over the dual numbers give $f=0$ throughout the
+orthogonality support. Over $\Z$ the pairing of the $0,1$ lifts can be $2$,
+giving $\carry=1$. Alternation gives $f(x,x)=0$ in both rings.
+When $x\not\perp t$, every pairing is a unit and the entire block belongs
+to $X$.
+\end{panel}
+\takeaway{The two graphs $X_0$ and $X_W$ have the same block sizes. Their level matchings can differ.}
+
+\plate{2}{THE FIBRES}{Find the fibres from the graph}
+{Count common zero tests first. The two possible counts tell us where the eight-vertex fibres are.}
+\begin{panel}
+\sub{Three common tests}{visual proof}
+Each vertex has $7\cdot4=28$ zero tests, since $x^\perp$ has seven
+nonzero vectors. Take two distinct vertices $P,Q$.
+\begin{fig}
+\node[anchor=west] at (0,1.85) {Same fibre};
+\node[anchor=west] at (0,.45) {Different fibres};
+\foreach \i in {0,1,2}{
+ \node[draw=blue,fill=blue!8,minimum width=1.35cm,minimum height=.85cm]
+  at ({4+1.55*\i},1.85) {$4$};
+ \node[draw=gold,dashed,fill=gold!8,minimum width=1.35cm,minimum height=.85cm]
+  at ({4+1.55*\i},.45) {$2$};}
+\node[anchor=west] at (8,1.85) {$12$ common zeros};
+\node[anchor=west] at (8,.45) {$6$ common zeros};
+\end{fig}
+\captionline{Each box counts common zero tests in one fibre.
+Only fibres with a nonempty intersection are shown.}
+\medskip
+In one fibre, the directions annihilating the nonzero height difference
+form a two-dimensional space, giving three equal-level tests. For
+different residues $x,y$, the three test labels lie in
+$x^\perp\cap y^\perp$. The two evaluations in each test fibre are
+independent, so two vertices survive in each.
+\[
+ |N_X(P)\cap N_X(Q)|=120-2\cdot28+
+ \begin{cases}12&\text{same fibre},\\6&\text{different fibres}.\end{cases}
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{The residue map is symplectic}{local argument}
+The degree is $120-28=92$. For distinct vertices, 76 common neighbours
+identify pairs in one fibre and 70 identify pairs in different fibres.
+Between distinct fibres an incomplete $X$ block identifies orthogonality.
+
+\medskip
+An isomorphism would therefore give a permutation $g$ of the nonzero
+residues preserving orthogonality. Extend it by $g(0)=0$. Over $\F$ the
+zero pattern determines every value of $\omega$. In particular, for
+all $x,y,t\in V$,
+\[
+ \begin{aligned}
+ \omega(g(x+y),g(t))
+ &=\omega(x+y,t)\\
+ &=\omega(g(x)+g(y),g(t)).
+ \end{aligned}
+\]
+As $g(t)$ ranges over $V$, nondegeneracy gives
+$g(x+y)=g(x)+g(y)$. Thus $g$ is linear and preserves $\omega$.
+
+\medskip
+The map $(x,a)\mapsto(gx,ga)$ is an automorphism of $X_0$, by its
+zero-block equation. Precompose the putative map $X_0\to X_W$ with
+the inverse of this automorphism.
+\end{panel}
+\takeaway{We may assume that every residue label stays fixed.}
+
+\plate{3}{THE HEIGHTS}{A relabelling can only move the origin}
+{Every binary level partition has a fixed label. Follow three independent labels to see what can happen to a vertex.}
+\begin{panel}
+\sub{Three tests give three bits}{visual proof}
+For each $t\in x^\perp\setminus\{0\}$, take the $D$-neighbours in $F_x$
+of vertices of $F_t$. The two distinct subsets obtained are the two
+levels of $a\mapsto\omega(t,a)$, also when $t=x$. An isomorphism fixing
+residues preserves each such partition. It may exchange its two parts.
+\begin{fig}
+\foreach \i/\lhs/\rhs in {0/0/1,1/1/1,2/0/1}{
+ \node at ({3.4+1.7*\i},3.05) {$t_{\i}$};
+ \node[draw=blue,minimum size=.63cm] at ({3.4+1.7*\i},2.15) {$\lhs$};
+ \node[draw=blue,minimum size=.63cm] at ({3.4+1.7*\i},.1) {$\rhs$};
+ \draw[->,secondary] ({3.4+1.7*\i},1.78)--({3.4+1.7*\i},.48);}
+\node[anchor=west] at (0,2.15) {input};
+\node[anchor=west] at (0,.1) {output};
+\node[anchor=west] at (8.3,1.13) {add $101$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\enspace In evaluation coordinates, $010$ becomes $111$. The displayed bit flips
+are the same for every input.}
+\medskip
+Take a basis $t_0,t_1,t_2$ of $x^\perp$. The three evaluations identify
+$F_x$ with $\F^3$. Each output bit equals the input bit plus a fixed bit,
+so the map is $a\mapsto a+h(x)$ for a height
+$h(x)\in V/\langle x\rangle$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the zero vertices}{local argument}
+In $X_0$, for $x\perp t$, the two vertices with heights zero are in
+relation $D$. Their images in $X_W$ must still be in relation $D$.
+The block rule on Plate 1 forces
+\[
+ \boxed{\carry(t,x)=\omega(t,h(x))+\omega(x,h(t)).}
+\]
+The pairing with a height is well defined because $x\perp t$.
+
+\medskip
+Conversely, these equations would suffice. Translating the two heights
+in every orthogonal block changes the sum of the two evaluations by
+exactly $\carry(t,x)$. The full edge blocks over nonorthogonal residues
+are automatic.
+
+\medskip
+A single equation involves two unknown heights. Hold $t$ fixed and
+look for three choices of $x$ that make the $t$-height disappear.
+\end{panel}
+\takeaway{An isomorphism exists exactly if the heights can absorb every pairing digit.}
+
+\plate{4}{THE LINE EQUATION}{Add the three tests on a line}
+{Work in $U=\langle e_1,e_2,e_3\rangle$. Choose the test residue using the normal of the line.}
+\begin{panel}
+\sub{Use one residue three times}{local argument}
+Write $L=\langle x,y\rangle\subset U$ and $z=x+y$. The unique nonzero
+normal $n_L\in U^*$ vanishes on $L$. Extend it by zero on $e_4$ and choose
+$t$ with $\omega(t,-)=n_L$ on $V$ for this extension. Then $t$ is
+perpendicular to $x,y,z$, so all three equations on Plate 3 apply.
+\[
+ \begin{array}{c@{\;=\;}l}
+ \carry(t,x)&n_L(h(x))+\omega(x,h(t))\\
+ \carry(t,y)&n_L(h(y))+\omega(y,h(t))\\
+ \carry(t,z)&n_L(h(z))+\omega(z,h(t))\\ \hline
+ \carry(t,x)+\carry(t,y)+\carry(t,z)&n_L(h(x)+h(y)+h(z)).
+ \end{array}
+\]
+Here and below choose representatives of the heights and project along
+$e_4$ to $U$ before applying $n_L$. Adding a multiple of the point itself
+makes no difference on a line through that point.
+
+\medskip
+The terms involving $h(t)$ cancel because $x+y+z=0$. Only the
+three normal evaluations of the point heights remain.
+\end{panel}\hfill
+\begin{panel}
+\sub{The carry on a line}{local argument}
+The lifted equality $[x]+[y]-[z]=2[x\odot y]$ holds coordinatewise
+over $\Z$, where $\odot$ means coordinatewise product. Pair with $[t]$
+and read the digit in $2(\Z)$. Addition and subtraction of
+digits agree over $\F$. This gives the equation on each line
+\[
+ \boxed{n_L(h(x)+h(y)+h(z))=n_L(x\odot y).}
+\]
+\medskip
+\begin{fig}
+\foreach \i/\lhs/\rhs/\result in {0/1/1/1,1/1/0/0,2/0/1/0}{
+ \node at ({5+1.05*\i},2.5) {$\lhs$};
+ \node at ({5+1.05*\i},1.75) {$\rhs$};
+ \node[draw=red,densely dashed,minimum size=.6cm] at ({5+1.05*\i},.7) {$\result$};}
+\draw[secondary] (4.55,1.28)--(7.55,1.28);
+\node[anchor=west] at (0,2.5) {$x$};
+\node[anchor=west] at (0,1.75) {$y$};
+\node[anchor=west] at (0,.7) {$x\odot y$};
+\node[anchor=west,text=red] at (8.1,.7) {$n_L(x\odot y)=1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\enspace On the dashed line from the cover, $n_L$ sums the three
+coordinates. The only shared $1$ contributes the only carry.}
+\end{panel}
+\takeaway{Each Fano line now has an equation. Sum them before trying to solve for any height.}
+
+\plate{5}{THE PARITY CHECK}{Seven lines give a contradiction}
+{Read the carries by line. Read the height contributions by point.}
+\begin{panel}
+\sub{Exactly one line carries}{visual proof}
+\begin{fig}
+\begin{scope}[scale=1.24]
+\fano
+\end{scope}
+\draw[structure] (3.5,1.05)--(4.3,1.05);
+\node[anchor=west] at (4.5,1.05) {carry $0$};
+\draw[exception] (3.5,.2)--(4.3,.2);
+\node[anchor=west] at (4.5,.2) {carry $1$};
+\end{fig}
+\captionline{Exact Fano incidence diagram. Its seven lines are the
+three sides, three medians and the circle. Use only the marked points
+when reading intersections.}
+\medskip
+Each solid line contains a coordinate point $e_i$. Use it as $x$ in
+Plate 4. Then $x\odot y$ is zero or $e_i$, so its normal evaluation
+vanishes. The dashed line has normal \bits{111}, and Plate 4 gives
+its carry as one.
+\end{panel}\hfill
+\begin{panel}
+\sub{Every point height cancels}{visual proof}
+Fix a point $v$. The three lines through it have the three nonzero
+normals in the two-dimensional space of forms on $U$ vanishing at $v$.
+Their sum is zero. For example, at $v=\bits{110}$ the normals are
+\[
+ \underbrace{\bits{001}}_{\text{side}}
+ +\underbrace{\bits{110}}_{\text{median}}
+ +\underbrace{\bits{111}}_{\text{circle}}
+ =\bits{000}.
+\]
+So the sum of the three coefficients of $h(v)$ is zero at that point,
+and the same argument works at all seven points.
+
+\medskip
+\begin{fig}
+\node[anchor=west] at (0,2.4) {Sum of the height sides};
+\node[anchor=west] at (0,.9) {Sum of the carry sides};
+\node at (7,2.4) {$\displaystyle\sum_{v\ne0}
+ \Big(\sum_{L\ni v} n_L\Big)(h(v))$};
+\node at (7,.9) {$0+0+0+0+0+0+{\color{red}1}$};
+\node[draw=blue,minimum size=.68cm] at (10.5,2.4) {$0$};
+\node[draw=red,densely dashed,minimum size=.68cm] at (10.5,.9) {$1$};
+\end{fig}
+\captionline{These are sums of the two sides of the same seven equations.
+All sums are in $\F$.}
+\end{panel}
+\takeaway{The heights would force $0=1$. The two 120-vertex graphs $X_0$ and $X_W$ are nonisomorphic.}
+\end{document}

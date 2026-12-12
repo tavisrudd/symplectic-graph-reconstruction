@@ -1,0 +1,540 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Do the Pieces Fit?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Recognizing Symplectic Graphs from Affine Designs},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\kind}[1]{{\sizeat{9.5}{11.5}\color{secondary}\itshape #1}}
+\newcommand{\sub}[2]{{\sizeat{16}{18}#1\hspace{6pt}\hfill\kind{#2}\par}\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/symplectic-graph-reconstruction}{\mono{github.com/tavisrudd/symplectic-graph-reconstruction}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}[1][1]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=#1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+
+\newcommand{\F}{\mathbf F}
+\newcommand{\PG}{\mathbf P}
+\newcommand{\cutdot}[2]{\fill[blue] (#1,#2) circle(2.7pt);}
+\newcommand{\markdot}[2]{\draw[red,fill=white,line width=1.2pt] (#1,#2) circle(3pt);}
+\newcommand{\binrow}[2]{% height, third bin full
+ \foreach \i/\s in {0/x,1/y,2/{x+y}}{
+  \begin{scope}[shift={({4.85+2.78*\i},#1)}]
+  \draw[secondary!65](-1,.84)--(-1,-.1)--(1,-.1)--(1,.84);
+  \ifnum\i=2
+    \ifnum#2=0
+      \draw[red,thick](-.19,.18)--(.19,.56) (-.19,.56)--(.19,.18);
+    \else\markdot{-.42}{.37}\markdot{.42}{.37}\fi
+  \else\cutdot{-.42}{.37}\cutdot{.42}{.37}\fi
+  \end{scope}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / SYMPLECTIC GRAPHS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}When do the\\pieces fit?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to recognition\\and classification\par}
+\vspace{32pt}
+{\sizeat{13}{16}Recognizing Symplectic Graphs\\from Affine Designs\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026 / Working notes}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+\path[use as bounding box](0,0)rectangle(12,8.6);
+\foreach \i/\name in {0/x,1/y,2/{x+y}}{
+  \pgfmathsetmacro\p{2.1+3.85*\i}
+  \node[blue] at (\p,7.97) {\Large$\name$};
+  \foreach \j in {0,1}{
+   \begin{scope}[shift={(\p,{4.97-3.45*\j})}]
+   \draw[secondary,line width=.8pt] (-1.45,1.74)--(-1.45,0)--(1.45,0)--(1.45,1.74);
+   \ifnum\i=2
+    \ifnum\j=0
+    \foreach \a in {-.6,.6}\draw[red,line width=2pt,fill=white](\a,.87)circle(.34);
+    \else
+    \draw[red,line width=1.6pt](-.29,.58)--(.29,1.16)(-.29,1.16)--(.29,.58);
+    \fi
+   \else \foreach \a in {-.6,.6}\fill[blue](\a,.87)circle(.34);
+   \fi\end{scope}}}
+\node at (5.95,4.22) {\large$2+2+2=6$};
+\node at (5.95,.77) {\large$2+2+0=4$};
+\end{tikzpicture}
+\par\vspace{10pt}
+\raggedright\captionline{\kind{exact example}\enspace Choose two vertices. Look for everything that passes all their
+common tests. In one binary graph, changing just one vertex can empty the
+third box. What would it mean if all three boxes always filled?}
+\end{minipage}
+\vfill
+\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE MATCHINGS}{How much can we scramble?}
+{At each point of a symplectic space put an affine space. Each pair of orthogonal points gets to play its own matching game.}
+\begin{panel}
+\sub{Cut each fibre into parallel levels}{illustration}
+Start with $V=\F_q^{\,d}$, $d=2n$, $n\ge2$, with nondegenerate alternating form
+$\omega$. Write $k=\F_q$. Our residues $x$ are the projective points of $V$. Above each
+one sits a fibre $F_x$ of $q^{d-1}$ vertices, an ordinary affine space.
+\begin{fig}
+\foreach \x/\nam in {1/x,8.1/y}{
+ \begin{scope}[shift={(\x,0)}]
+ \node at (1.42,5.03) {$F_{\nam}$};
+ \foreach \i in {0,1,2}{
+   \pgfmathsetmacro\h{3.83-1.39*\i}
+   \fill[blue!5](0,\h-.44)rectangle(2.84,\h+.44);
+   \draw[blue](0,\h-.44)rectangle(2.84,\h+.44);
+   \foreach \j in {1,...,6}\foreach \k in {-.16,.16}
+    \fill[blue]({.42*\j-.05},\h+\k)circle(1.1pt);
+ }
+ \end{scope}}
+\foreach \a/\b in {0/1,1/2,2/0}{
+ \draw[white,line width=4pt](4,{3.83-1.39*\a})--(7.94,{3.83-1.39*\b});
+ \draw[highlight,<->](4,{3.83-1.39*\a})--(7.94,{3.83-1.39*\b});
+ \node[left]at(.95,{3.83-1.39*\a}){$\a$};
+ \node[right]at(10.99,{3.83-1.39*\b}){$\b$};}
+\end{fig}
+\captionline{Three levels on each side for $q=3$. Each arrow matches
+two entire hyperplanes. Only a few vertices are shown.}
+\medskip
+Give each $y\perp x$ its own hyperplane direction in $F_x$, using
+every direction once. Match its $q$ levels with those for $x$ in $F_y$
+in any order. For $y=x$, match each level to itself.
+\medskip
+
+For $n\ge2$ this includes the ring graphs of \S1.3. Reduction gives
+the fibres. Over orthogonal residues the remaining digit of the
+pairing specifies which levels match.
+\end{panel}\hfill
+\begin{panel}
+\sub{Forget the labels. Keep one graph}{from the paper}
+Write $P\,D\,Q$ if the residues are orthogonal and the levels match.
+In graph $X$ join every pair outside $D$. In graph $Y$ keep just the
+edges of $X$ over orthogonal residues. Within a fibre both join vertices in different levels of its own cut.
+\begin{fig}
+\foreach \i/\g/\on in {0/X/1,1/Y/1,2/X/0,3/Y/0}{
+ \begin{scope}[shift={({.42+2.94*\i},1.46)}]
+ \foreach \a in {0,1,2}\foreach \b in {0,1,2}{
+  \pgfmathtruncatemacro\colr{\on==1 ? (mod(\a+1,3)==\b ? 0 : 1) : (\i==2 ? 1 : 0)}
+  \ifnum\colr=1\fill[blue](.76*\b,{1.52-.76*\a})rectangle ++(.76,.76);\fi
+  \draw[secondary!55,thin](.76*\b,{1.52-.76*\a})rectangle ++(.76,.76);}
+ \node at(1.14,-.49){$\g$};
+ \end{scope}}
+\node at(3.02,4.65){$x\perp y$};
+\node at(8.88,4.65){$x\not\perp y$};
+\draw[secondary!55](.42,4.22)--(5.64,4.22)(6.3,4.22)--(11.52,4.22);
+\end{fig}
+\captionline{\kind{exact example}\enspace Ink means edges. Read the levels from the top and from the
+left, starting at zero. In each of the first two blocks the white squares reproduce the arrows.}
+\medskip
+In either graph, two different vertices have more common neighbours
+when they share a fibre. For $X$ at $n=3,q=2$ the counts are 1264 and
+1144 (\S1.2). So the fibres come back. Incomplete $X$ blocks, or
+nonempty $Y$ blocks, give orthogonality. Their gaps give $D$.
+\end{panel}
+\takeaway{Within this construction either graph remembers the matchings. Can one system of coordinates explain them all?}
+
+\plate{2}{DOUBLE PERPENDICULARS}{Put a ceiling on each box}
+{From here on take symplectic rank $n\ge3$. Pick $P,Q$ above distinct orthogonal residues $x,y$. They need not match.}
+\begin{panel}
+\sub{First collect the common tests}{local argument}
+Write $L=\langle x,y\rangle$ and $T=L^\perp$. A test vertex must
+match both $P$ and $Q$. It can live over any projective point $t$ of
+$T$. Inside $F_t$ it must pass two different cuts.
+\begin{fig}
+\foreach \i in {0,1,2}{
+ \begin{scope}[shift={({.55+4.02*\i},1.15)}]
+ \ifnum\i=0\fill[blue!17](0,1)rectangle(3,2);\fi
+ \ifnum\i=1\fill[gold!25](2,0)rectangle(3,3);\fi
+ \ifnum\i=2\fill[red!20](2,1)rectangle(3,2);\fi
+ \draw[secondary,thin,step=1](0,0)grid(3,3);
+ \ifnum\i=0\draw[solidline](0,1)rectangle(3,2);\fi
+ \ifnum\i=1\draw[other](2,0)rectangle(3,3);\fi
+ \ifnum\i=2\draw[highlight](2,1)rectangle(3,2);
+ \node[red]at(2.5,1.5){$27$};\fi
+ \end{scope}}
+\node at(2.05,.58){matches $P$};
+\node at(6.07,.58){matches $Q$};
+\node at(10.09,.58){matches both};
+\end{fig}
+\captionline{\kind{exact example}\enspace The same fibre three times. Each cell represents $q^{d-3}$
+vertices. For $q=3,d=6$ that is $27$ vertices.}
+\medskip
+Now turn the question round. Which vertices match \emph{every} common test?
+These form $\{P,Q\}^{DD}$. Each must lie over $T^\perp=L$, since every
+$t$ supplied tests.
+\end{panel}\hfill
+\begin{panel}
+\sub{Then fill the boxes on the line}{visual proof}
+Take one residue $z$ on $L$. To survive above $z$ a vertex must match
+the whole intersection at each $t$. This prescribes one level per $t$
+in $F_z$, or makes survival impossible.
+\begin{fig}
+\foreach \i/\lab in {0/x,1/y,2/{x+y},3/{x-y}}{
+ \begin{scope}[shift={({1.44+3.03*\i},1.46)}]
+ \draw[secondary,line width=.8pt](-1.13,1.49)--(-1.13,0)--(1.13,0)--(1.13,1.49);
+ \foreach \j in {-.67,0,.67}\draw[blue,fill=blue!7,line width=1pt](\j,.72)circle(.2);
+ \node at(0,-.49){$\lab$};
+ \end{scope}}
+\node at (6,4.22){\large $3+3+3+3=12$};
+\end{fig}
+\captionline{\kind{exact example}\enspace At $q=3$ a projective line has four points. Each box holds
+at most three vertices. Twelve forces equality in every box.}
+\medskip
+There are $(q^{d-2}-1)/(q-1)$ different test directions, enough to
+span rank at least $d-2$. The fibre has dimension $d-1$. At most one
+free coordinate remains. Equality makes the directions a full projective
+hyperplane in the dual of $F_z$.
+\end{panel}
+\takeaway{The test in Theorem 1.1 asks for exactly $q(q+1)$ survivors over every such pair.}
+
+\plate{3}{TRANSFERRING RANK}{Cover a column. Count what is left.}
+{Assume the full count always holds. Fix $Q$ over $y$ and a third point $z$ on $L$. Let $P$ move through $F_x$.}
+\begin{panel}
+\sub{One entry at a time}{exact example}
+Record the level of $P$ at each direction labelled by $t$ in $T$.
+A survivor over $z$ has a similar list. How are the two lists related?
+Look inside the test fibre $F_t$.
+\begin{fig}
+\begin{scope}[shift={(1,.86)},scale=1.22]
+\fill[gold!16](1,0)rectangle(2,3);
+\draw[secondary,step=1](0,0)grid(3,3);
+\foreach \i in {0,1,2}{
+ \node[left,blue]at(0,2.5-\i){$\i$};
+ \foreach \j in {0,1,2}{
+  \pgfmathtruncatemacro\sumij{mod(\i+\j,3)}
+  \node at(.5+\j,2.5-\i){$\sumij$};}}
+\draw[other](1,0)rectangle(2,3);
+\node[above,gold]at(1.5,3){fixed by $Q$};
+\end{scope}
+\foreach \i/\j in {0/1,1/2,2/0}{
+ \node[blue]at(7.1,{3.86-1.21*\i}){$\i$};
+ \node[red]at(10.16,{3.86-1.21*\i}){$\j$};
+ \draw[->,secondary](7.5,{3.86-1.21*\i})--(9.74,{3.86-1.21*\i});}
+\node[blue]at(7.1,4.8){row};
+\node[red]at(10.16,4.8){entry};
+\end{fig}
+\captionline{Here the third level is row plus column modulo three. Keep
+the middle column. Each possible entry occurs once.}
+\medskip
+In general the third cut contains the entire intersection of the first
+two. Its functional is a linear combination of theirs, both coefficients
+nonzero since the directions differ. Fixing one input makes the other
+act by a permutation, even after the matching bijections.
+\end{panel}\hfill
+\begin{panel}
+\sub{Ranks survive the scramble}{local argument}
+Each column gets its own permutation. The distinct lists in each fibre
+number $q^{d-2}$ by the hyperplane count. The correspondence is injective,
+so it carries one set of lists onto the other.
+\begin{fig}
+\foreach \p/\g in {0/x,1/z}{
+ \begin{scope}[shift={({.74+6.39*\p},.34)}]
+ \fill[blue!7](-.33,-.23)rectangle(2.52,3.73);
+ \draw[blue,thick](-.33,3.8)--(2.52,3.8);
+ \node[blue]at(1.09,4.22){keep $S$};
+ \node[secondary]at(3.44,4.22){hide};
+ \foreach \i in {0,...,7}{
+  \pgfmathtruncatemacro\aa{mod(int(\i/4)+\p,2)}
+  \pgfmathtruncatemacro\bb{mod(int(\i/2),2)}
+  \pgfmathtruncatemacro\cc{mod(\aa+\bb,2)}
+  \pgfmathtruncatemacro\dd{mod(\i,2)}
+  \foreach \j/\entry in {0/\aa,1.08/\bb,2.16/\cc,3.44/\dd}{
+   \node at(\j,{3.5-.5*\i}){$\entry$};}}
+ \foreach \h in {.75,1.75,2.75}\draw[secondary!45](-.3,\h)--(2.49,\h);
+ \draw[secondary!65,dashed](3.02,-.19)rectangle(3.86,3.68);
+ \end{scope}}
+\draw[->,highlight](5.08,2.12)--(6.44,2.12);
+\node[red,align=center]at(5.76,3.06){flip\\1 and 3};
+\end{fig}
+\captionline{\kind{exact example}\enspace Binary lists with four displayed columns. Hide the
+last column. Eight rows collapse to four triples on each side.}
+\medskip
+After keeping any set $S$ of labels, the number of distinct rows is
+$q^{\mathrm{rank}(S)}$ by linear evaluation. Separate permutations
+preserve that number. In the picture $4=2^2$, so the three directions
+have rank two on both sides.
+\end{panel}
+\takeaway{We can compare linear dependence in two fibres before we can compare their coordinates.}
+
+\plate{4}{THE MISSING LINES}{Find a line that the test never visits}
+{Write $\phi_x(t)$ for the direction assigned to $t$ in $F_x$. The test uses only totally isotropic lines. We need $\phi_x$ to preserve every line.}
+\begin{panel}
+\sub{One plane comes for free}{local argument}
+Choose a two-space $M$ in $x^\perp$ on which the form is nondegenerate.
+Its points are the missing line. Choose $z$ independent of $x$ and
+perpendicular to $x$ and $M$. Dimension $d\ge6$ leaves room.
+\begin{fig}
+\fill[blue!7](.82,1.02)--(8.47,1.02)--(10.94,4.45)--(3.29,4.45)--cycle;
+\draw[solidline](.82,1.02)--(8.47,1.02)--(10.94,4.45)--(3.29,4.45)--cycle;
+\foreach \x/\y in {3.04/1.66,4.2/3.74,7.83/3.82,6.69/1.59}\cutdot{\x}{\y}
+\node[above,blue]at(4.2,3.82){$\phi_x(x)$};
+\foreach \x/\y in {4.7/2.5,6.1/3.04,7.35/2.28}\markdot{\x}{\y}
+\node[below,red]at(5.87,1.03){images of $M$};
+\fill[gold](10.66,1.56) rectangle ++(.18,.18);
+\node[below,gold]at(10.75,1.49){$\phi_x(z)$};
+\end{fig}
+\captionline{\kind{illustration}\enspace Binary plane in the direction space of $F_x$.
+Three open points lie in it. Their collinearity is still to be proved.}
+\medskip
+Every hyperplane of $x^\perp$ through $x$ is the perpendicular of an
+isotropic line through $x$. Plate 2 takes these to hyperplanes.
+Intersect them. Thus $\phi_x$ takes $M+kx$ to a plane. It misses
+$\phi_x(z)$ since $M\cap\langle x,z\rangle=0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Borrow the other plane}{local argument}
+In $F_z$, the labels of $M+kz$ have rank three by the same argument.
+Both planes use only labels perpendicular to $x,z$. Transfer that
+rank from $F_z$ to $F_x$ by plate 3.
+\begin{fig}
+\fill[blue!8](.9,2.55)--(3,4.86)--(11.1,4.86)--(9,2.55)--cycle;
+\draw[solidline](.9,2.55)--(3,4.86)--(11.1,4.86)--(9,2.55)--cycle;
+\fill[gold!10](.9,2.55)--(3,.28)--(11.1,.28)--(9,2.55)--cycle;
+\draw[other](.9,2.55)--(3,.28)--(11.1,.28)--(9,2.55)--cycle;
+\foreach \x/\y in {3.32/3.2,4.64/4.19,8.72/4.19,7.4/3.2}
+ \cutdot{\x}{\y}
+\foreach \x/\y in {3.32/1.9,4.64/.9,8.72/.9,7.4/1.9}
+ \fill[gold](\x-.09,\y-.09)rectangle ++(.18,.18);
+\draw[highlight](.9,2.55)--(9,2.55);
+\foreach \x in {2.4,4.95,7.5}\markdot{\x}{2.55}
+\node[right,red] at(9.26,2.55){$\phi_x(M)$};
+\node[right,blue]at(4.8,4.17){$\phi_x(x)$};
+\node[right,gold]at(4.8,.9){$\phi_x(z)$};
+\end{fig}
+\captionline{\kind{illustration}\enspace Only the common line is marked. Both planes live in the same fibre. The dashed plane
+contains the square labelled $\phi_x(z)$, so the planes differ.}
+\medskip
+The transferred set fills a plane by its size. The two planes share
+all $q+1$ points of $\phi_x(M)$, so those points form their intersection
+line. Isotropic lines already map to lines by the three-cut argument.
+The fundamental theorem of projective geometry now applies.
+\end{panel}
+\takeaway{We can choose coordinates in every fibre so that the label $t$ means the functional $a\mapsto\omega(t,a)$.}
+
+\plate{5}{THE MATCHINGS REVISITED}{Can every arrow become a translation?}
+{Take $z=\alpha x+\beta y$ with both coefficients nonzero. Keep $Q=(y,b)$ fixed. Write $\rho_{xt}$ for the matching from $x$ to $t$ in our new coordinates.}
+\begin{panel}
+\sub{Multiply along a triangle}{local argument}
+Heights in $F_x$ are vectors modulo $kx$. Write $a,e$ for the heights
+of $P$ and a survivor over $z$. Their levels in $F_t$ obey
+\[
+ \rho_{zt}(\omega(t,e))=\alpha\rho_{xt}(\omega(t,a))+
+ \beta\rho_{yt}(\omega(t,b)).
+\]
+Our lists are now in $T^*$. Fixing one entry gives a hyperplane.
+Entrywise permutations preserve every such direction, hence
+every line direction.
+Subtract the image of zero. Each vector then scales along itself.
+For independent vectors, their difference keeps its direction too,
+so their scales agree. Call the common scale $\lambda$.
+\begin{fig}[.71]
+\node at(1.15,1.15){$x$};
+\node at(6,4.6){$z$};
+\node at(10.85,1.15){$t$};
+\draw[solidline,->](1.53,1.4)--node[above left]{$r_{xz}$}(5.62,4.35);
+\draw[solidline,->](6.38,4.35)--node[above right]{$r_{zt}$}(10.47,1.4);
+\draw[highlight,->](1.6,1.15)--node[below]{$r_{xt}$}(10.4,1.15);
+\node at(6,2.18){$\alpha r_{xt}=\lambda r_{zt}$};
+\end{fig}
+\captionline{Set $t=z$ first. Since $\rho_{zz}$ is the identity, $\rho_{xz}$
+is affine with slope $r_{xz}=\lambda/\alpha$. Now compare slopes for
+any $t$. Multiply along the blue path to get the red slope.}
+\medskip
+Any two points have a common perpendicular. Join a base to
+each vertex in at most two steps. This splits loops into walks of
+length at most five. Each has a common perpendicular since $d\ge6$.
+Cone to it. Triangle products are one, hence so are loop products.
+Let $s_x$ be the slope product from $x$ to a fixed base. Then
+$r_{xt}=s_x/s_t$. Scaling the heights at $x$ by $s_x$ leaves only shifts.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which shifts work?}{visual proof}
+Write the shift as $-f(x,t)$ and extend homogeneously in each argument.
+Reversing an arrow negates the shift. Substitute in the equation at left.
+A survivor exists precisely when, on $T$,
+\[
+ \omega(t,\alpha a+\beta b-e)=
+ \underbrace{f(t,z)-\alpha f(t,x)-\beta f(t,y)}_{\Delta(t)}.
+\]
+\begin{fig}[.82]
+\foreach \i/\lab in {0/t,1/u,2/{t+u}}{
+ \node at({4.3+3.05*\i},4.73){$\lab$};
+ \foreach \j in {0,1}{
+  \pgfmathtruncatemacro\val{\i==2 ? \j : 1}
+  \node at({4.3+3.05*\i},{3.32-1.89*\j}){$\val$};}}
+\draw[secondary!60](.6,4.16)--(11.4,4.16);
+\node[left]at(2.92,3.32){$\Delta$ linear};
+\node[left]at(2.92,1.43){$\Delta$ fails};
+\foreach \y in {3.32,1.43}\node at(5.83,\y){$+$};
+\node[blue]at(8.88,3.32){$=$};
+\node[red]at(8.88,1.43){$\ne$};
+\draw[highlight](10.4,1.43)circle(.4);
+\end{fig}
+\captionline{\kind{exact example}\enspace On a binary two-space with basis $t,u$,
+take $\Delta(0)=0$. The last entry decides linearity. A failure on
+even one such subspace empties the entire box.}
+\medskip
+The left side is linear in $t$. Conversely every linear functional on $T$
+occurs by nondegeneracy. Solutions for $e$ differ by $T^\perp=L$,
+and heights are taken modulo the line spanned by $z$. This leaves
+exactly $q$ choices. Thus linearity for every $L,z$ is both necessary
+and sufficient for the full count. The heights have dropped out.
+\end{panel}
+\takeaway{The graph passes precisely when its matchings can be written as shifts with linear defects.}
+
+\plate{6}{THE SHORTER TEST}{What if we only test pairs that match?}
+{Matching fixes one entry in each list. The smaller test still works for $q>2$. At $q=2$ a single missing entry can hide an entire obstruction.}
+\begin{panel}
+\sub{A second way to pin a level}{from the paper}
+To compare $x$ and $z$, choose a third point $y$ on their line.
+Fix $Q$ over $y$. Now $P$ must match it. The column labelled $y$ is fixed.
+How many choices do we have for that column's label?
+\begin{fig}
+\foreach \y/\q/\k in {3.96/2/1,1.46/3/2}{
+ \node[left] at(1.6,\y){$q=\q$};
+ \draw[secondary](2,\y)--(11.4,\y);
+ \foreach \x/\s in {2.55/x,10.8/z}{
+   \cutdot{\x}{\y}\node[below]at(\x,\y-.14){$\s$};}
+ \ifnum\k=1
+   \markdot{6.675}{\y}\node[above,red]at(6.675,\y+.12){$y$};
+ \else
+   \markdot{5.3}{\y}\markdot{8.05}{\y}
+   \node[above,red]at(5.3,\y+.12){$y_1$};
+   \node[above,red]at(8.05,\y+.12){$y_2$};
+ \fi}
+\end{fig}
+\captionline{\kind{exact example}\enspace A line contains $q+1$ points.
+Reserve the two solid points. The open circles give all $q-1$ choices.}
+\medskip
+With column $y$ pinned, the number of rows on $S$ becomes
+$q^{\mathrm{rank}(S\cup\{y\})-1}$. So we learn only ranks with $y$
+adjoined. In \S2.5 two choices of $y$ give two different planes
+through the same line. Intersecting them recovers the line, as on
+plate 4. Changing $y$ also supplies the slope comparison missing
+at the pinned column. One choice leaves a gap.
+\end{panel}\hfill
+\begin{panel}
+\sub{A binary trap}{local argument}
+Here is the construction of \S2.6. In the fibre at $x$ take the functions
+$h_x$ on $x^\perp$ satisfying
+\[
+ h_x(u+v)=h_x(u)+h_x(v)+h_x(x)\omega(u,v).
+\]
+Section 2.6 verifies dimension $d-1$ and that evaluations give
+every direction once. Match when $h_x(y)=h_y(x)$.
+For $z=x+y$, the common tests force
+$h_z|_T=(h_x+h_y)|_T$ since $x\perp y$.
+\begin{fig}
+\foreach \i/\lab in {0/x,1/y,2/{x+y}}
+ \node at({4.85+2.78*\i},4.9){$\lab$};
+\binrow{3.14}{1}
+\binrow{1.04}{0}
+\node[right]at(.18,3.55){matched};
+\node[right]at(.18,1.45){unmatched};
+\end{fig}
+\captionline{The endpoints each allow two extensions. In the third
+box either both extensions work or neither does.}
+\medskip
+The coefficient of $\omega$ in the sum is $c=h_x(x)+h_y(y)$.
+It is detectable on $T$ because $T/L$ still has a symplectic pair.
+So $h_z(z)$ must equal $c$. But substitution gives
+$c+h_x(y)+h_y(x)$. Exactly the matched pairs pass.
+When they pass, subtract a quadratic form with polar form $c\omega$.
+The remaining linear function extends across one extra dimension
+in two ways.
+\end{panel}
+\takeaway{Six survivors for every matched pair can conceal four for every unmatched pair above the same two residues.}
+
+\plate{7}{CLASSIFICATION}{How many graphs pass?}
+{Fix $n\ge3$ and choose either adjacency rule, $X$ or $Y$. Moving the origin of a fibre changes the recorded shifts without changing the graph.}
+\begin{panel}
+\sub{What survives a change of origin?}{from the paper}
+After all changes of origin, Theorem 3.2 leaves just one coefficient
+in odd characteristic and two in characteristic two. Write $f_{\rm Sp}$
+for the carry in a symplectic pairing over the length-two Witt ring.
+The second direction $R$ comes from a quadratic refinement.
+\begin{fig}
+\draw[axis](.98,1.21)--(5.2,1.21)node[right]{$a$};
+\draw[axis](7.12,1.21)--(11.32,1.21)node[right]{$a$};
+\draw[axis](7.12,1.21)--(7.12,4.5)node[above]{$b$};
+\foreach \x in {1.32,7.12}\markdot{\x}{1.21}
+\foreach \x in {3.05,4.78}\cutdot{\x}{1.21}
+\foreach \x in {7.12,8.35,9.58,10.81}
+ \foreach \y in {2.13,3.05,3.97}\cutdot{\x}{\y}
+\foreach \x in {8.35,9.58,10.81}\cutdot{\x}{1.21}
+\node at(3.02,3.39){$a f_{\rm Sp}$};
+\node at(3.02,.5){$q=3$};
+\node at(9.41,4.82){$a f_{\rm Sp}+bR$};
+\node at(9.35,.5){$q=4$};
+\end{fig}
+\captionline{\kind{exact example}\enspace Count the choices before scaling. Three
+coefficients on the left, sixteen pairs on the right. Each open
+circle marks zero, the split graph.}
+\medskip
+Theorem 1.3 and \S3 leave a common nonzero scaling and field
+automorphisms. For odd $q$, every nonzero $a$ thus gives the same
+type. The split and carry graphs are distinct even at $n=2$
+(Corollary 3.1). See the separate Fano proof for the smallest $X$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Fold the line by squaring}{visual proof}
+For $q=2^j$, set the zero vector aside. If $a=0$, scaling leaves
+just $R$, the point at infinity. Otherwise divide by $a$. The remaining
+parameter $t=b/a$ is identified with $t^2$.
+\begin{fig}
+\node at(1.2,4.52){split};
+\node at(4,4.52){$R$};
+\node at(8.16,4.52){$f_{\rm Sp}+tR$};
+\draw[secondary!60](2.61,.71)--(2.61,4.91)(5.28,.71)--(5.28,4.91);
+\markdot{1.2}{2.89}
+\node at(4,2.89){$\infty$};
+\foreach \x/\s in {6.2/0,7.62/1,9.14/w,11/{w^2}}{
+ \node at(\x,2.89){$\s$};}
+\draw[solidline,->](9.39,3.07)to[bend left=42](10.73,3.07);
+\draw[solidline,->](10.73,2.71)to[bend left=42](9.39,2.71);
+\foreach \x/\num in {1.2/1,4/2,6.2/3,7.62/4,10.07/5}{
+ \node[blue]at(\x,1.13){$\num$};}
+\draw[blue](8.89,1.66)--(11.25,1.66);
+\end{fig}
+\captionline{\kind{exact example}\enspace In $\F_4$, $w^2=w+1$ and $w^4=w$.
+Squaring swaps the two entries at right. Count the five types along
+the bottom. The split graph and $t=0$ are different.}
+\medskip
+In general the $i$th power of squaring fixes the subfield of size
+$2^{\gcd(i,j)}$. Average the fixed-point counts to count the orbits.
+Adding the split graph and infinity gives
+\[
+ 2+\frac1j\sum_{i=0}^{j-1}2^{\gcd(i,j)}.
+\]
+\end{panel}
+\takeaway{For each rule there are two types over odd fields, four over the binary field and five over the field of four elements.}
+\end{document}
