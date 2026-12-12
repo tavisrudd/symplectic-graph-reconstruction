@@ -1,0 +1,23 @@
+{
+  "title": "Recognizing Symplectic Graphs from Affine Designs",
+  "description": "We recognize and classify two families of divisible design graphs assembled from ordinary affine spaces over a symplectic design. In symplectic rank at least three a double-perpendicular count forces compatible coordinates. Testing matched pairs alone suffices over fields with more than two elements. We give a binary counterexample, realize both symplectic ring constructions by explicit matchings and distinguish the dual numbers from the length-two Witt ring in every rank at least two.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "divisible design graphs",
+    "symplectic geometry",
+    "affine designs",
+    "finite rings",
+    "graph isomorphism"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

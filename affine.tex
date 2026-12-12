@@ -1,0 +1,545 @@
+\section{Affine invariance in the projective plane}\label{aff:plane}
+
+In dimension three write \(U=W\oplus k e_3\), where \(W=k^2\), and put
+\(\varphi(u+s e_3)=s\) for \(u\in W\). Take \(\PG(W)\) as the line
+at infinity. Its stabilizer acting trivially on \(U/W\) is
+\[
+ B=\left\{\begin{pmatrix}M&a\\0&1\end{pmatrix}
+       \mathrel{}\middle|\mathrel{} M\in\GL(W),\ a\in W\right\}
+   \cong \AGL_2(k).
+\]
+We identify a projective line with its two-dimensional vector space.
+Thus an affine line \(L\) has the form \(\langle a,x_0\rangle\) with
+\(L\cap W=\langle a\rangle\) and \(\varphi(x_0)=1\).
+
+\begin{theorem}\label{thm:plane}
+For every prime power \(q\), the carry word \(\kappa\) has nonzero
+class in \(E_3/C_3\), and
+\[
+ (E_3/C_3)^{B}=(E_3/C_3)^{\GL(U)}=k(\kappa+C_3).
+\]
+\end{theorem}
+
+An invariant class admits lifts of the affine transformations, but the
+lifts need not satisfy the affine group law. For \(q>2\) we select a
+group of lifts of the translations by requiring their centres to lie on
+a chosen lift of the line at infinity. Their \(p\)-th powers, where
+\(p=\operatorname{char} k\), give a single scalar. When it vanishes,
+the translation orbits supply a height that removes the whole word.
+The carry word gives scalar one. For \(q=2\) the sum over the seven
+lines detects the carry directly.
+
+\subsection{Lifting the affine action}
+
+Put \(E=E_3\) and \(C=C_3\). A word \(w\in E\) assigns to each \(L\)
+a class \(w_L\) of homogeneous maps \(\gamma\colon L\to U/L\) of
+degree one, modulo linear maps. A height \(h\) assigns to \(v\ne0\)
+an element of \(U/\langle v\rangle\), with \(h(sv)=s h(v)\) for
+\(s\in k^\times\). We write \(h_L\) for its reduction modulo \(L\)
+on \(L\), extended by zero at the origin. Thus
+\((\delta h)_L=[h_L]\) and \(C=\im\delta\).
+We use the actions
+\[
+ (g\cdot h)(v)=g h(g^{-1}v),\qquad
+ (g\cdot w)_L=g\,w_{g^{-1}L}\,g^{-1}.
+\]
+In particular \(\delta\) is equivariant. By Lemma~\ref{lem:heightkernel},
+\[
+ K=\ker\delta \cong \End(U)/k\id,\qquad
+ A\longmapsto (v\longmapsto Av\bmod\langle v\rangle),
+\]
+with the conjugation action on endomorphisms.
+
+Let \(I\) be the inverse image in \(E\) of \((E/C)^B\), and let
+\(I_0=\{w\in I:w_W=0\}\). We have \(I=I_0+C\). Indeed,
+\(\varphi\) identifies \(U/W\) with \(k\). Given a representative
+\(\gamma\) of \(w_W\), take \(H(z)=\varphi(\gamma(z))e_3\bmod
+\langle z\rangle\) on \(W\setminus\{0\}\) and \(H=0\) elsewhere.
+Then \(w-\delta H\in I_0\).
+
+To interpret the freedom in a lift, give \(w\) the following incidence
+structure. Its points are pairs \((v,c)\) with \(v\ne0\) and
+\(c\in U/\langle v\rangle\), where \((sv,sc)\sim(v,c)\) for
+\(s\in k^\times\). Its lines are pairs \((L,\gamma)\) with
+\([\gamma]=w_L\). Incidence means \(v\in L\) and
+\(c\bmod L=\gamma(v)\). The group of pairs
+\[
+ \widetilde A_w=\{(g,h):g\in\GL(U),\ \delta h=w-g\cdot w\}
+\]
+has product \((g,h)(g',h')=(gg',h+g\cdot h')\) and acts by
+\[
+ (v,c)\longmapsto(gv,gc+h(gv)),\qquad
+ (L,\gamma)\longmapsto(gL,g\gamma g^{-1}+h_{gL}).
+\]
+The equation for \(\delta h\) gives the required line class, and
+the two formulas preserve incidence. Projection \(\pi\) to \(g\) has
+kernel \(K\), identified with the pairs \((1,h)\). Conjugation by
+\((g,h)\) on \(K\) acts by \(g\). Subtracting a height \(H\) from
+the point coordinates and \(H_L\) from the line representatives gives
+an isomorphism \(S_H\) to the structure for \(w-\delta H\), with
+\begin{equation}\label{aff:shift}
+ S_H(g,h)S_H^{-1}=(g,h-H+g\cdot H).
+\end{equation}
+
+Fix \(w\in I_0\). We can now choose \(\widetilde\ell_\infty=(W,0)\)
+as our lifted line at infinity. Write \(\tau_a x=x+\varphi(x)a\)
+for \(a\in W\), and \(T=\{\tau_a:a\in W\}\). Choose a generator
+\(\xi\) of \(k^\times\), and put \(D=\diag(\xi,\xi,1)\) and
+\(N=T\langle D\rangle\).
+
+\begin{lemma}\label{aff:infinity}
+The stabilizer \(\widetilde B\) of \(\widetilde\ell_\infty\) in
+\(\pi^{-1}(B)\) maps onto \(B\), with kernel
+\(K_B=\{A\in\End(U):AW\subseteq W\}/k\id\).
+For \((g,h)\in\widetilde B\) put \(\eta(g,h)=h|_W\), with values
+at \(z\ne0\) in \(W/\langle z\rangle\). On
+\(\widetilde N=\widetilde B\cap\pi^{-1}(N)\), \(\eta\) is additive,
+and its kernel fixes \(\widetilde\ell_\infty\) pointwise. For
+\(b\in\widetilde B\) with linear part \(M\) and \(n\in\widetilde N\),
+\[
+ \eta(bnb^{-1})=M\cdot\eta(n).
+\]
+There is a lift \(\widehat D\in\widetilde N\) of \(D\) with
+\(\eta(\widehat D)=0\) and \(\widehat D^{q-1}=1\).
+\end{lemma}
+
+\begin{proof}
+Each \(g\in B\) has some lift \((g,h)\) since \(w\in I\).
+As \(w_W=0\), the map \(\lambda=\varphi\circ h|_W\) is linear.
+Subtracting the height of \(u+s e_3\mapsto\lambda(u)e_3\) leaves
+\(\delta h\) unchanged and makes \(h_W=0\). This is precisely the
+condition to stabilize \((W,0)\), giving also the assertion about \(K_B\).
+
+On the space of homogeneous assignments \(y(z)\in W/\langle z\rangle\),
+\(M\) acts by \(y(z)\mapsto M y(M^{-1}z)\). The product law gives
+\(\eta(bb')=\eta(b)+M\cdot\eta(b')\).
+Scalars act trivially by homogeneity, which gives additivity on
+\(\widetilde N\) and cancellation of the terms from \(b,b^{-1}\)
+in the conjugation formula. Indeed \(N\) is normal in \(B\), as it
+is the inverse image of the scalar subgroup. If \(g|_W=s\id\),
+then \((g,h)\in\widetilde N\) sends each point \((z,c)\) of
+\(\widetilde\ell_\infty\) to \((sz,sc+h(sz))\sim(z,c+h(z))\).
+Thus pointwise fixation is equivalent to \(\eta=0\).
+
+Take any lift \(d_0\in\widetilde N\) of \(D\). Then
+\(\widehat D=d_0^q\) lies over \(D^q=D\), and
+\(\eta(\widehat D)=q\eta(d_0)=0\).
+Since \(d_0^{q-1}\in K_B\) and \(pK_B=0\), we have
+\(\widehat D^{q-1}=1\).
+\end{proof}
+
+For \(u\in U\) denote by \(k_u\in K\) the height of
+\(x\mapsto\varphi(x)u\). Put
+\(K_1=\{k_b:b\in W\}\) and \(K_2=\{k_{m e_3}:m\in k\}\).
+The image of \(K_B\) under \(\eta\) consists of all assignments
+\(z\mapsto Az\bmod\langle z\rangle\) for \(A\in\End(W)\).
+Such an assignment vanishes precisely when \(A\) is scalar, as one
+sees on a basis and its sum. Subtracting that scalar on \(U\) gives
+\begin{equation}\label{aff:kernel}
+ K_B\cap\ker\eta=K_1\oplus K_2.
+\end{equation}
+
+\subsection{The translation group and its powers}
+
+Assume \(q>2\) until the binary case at the end. Let
+\(F=\widetilde N\cap\pi^{-1}(T)\cap\ker\eta\). This group is
+normal in \(\widetilde B\) by Lemma~\ref{aff:infinity}.
+For any lift \(f\in\widetilde N\) of \(\tau_a\), the commutator
+\(\widehat D f\widehat D^{-1}f^{-1}\) belongs to \(F\) and lies
+over \(\tau_{(\xi-1)a}\). Since \(\xi\ne1\), we have \(\pi(F)=T\).
+Conjugation by a lift of \(g\in B\) sends \(k_u\) to \(k_{gu}\).
+In particular, conjugation by a lift of \(\tau_a\) fixes \(K_1\)
+pointwise and sends \(k_{m e_3}\) to \(k_{m e_3+ma}\).
+Thus \(K_1\) is central in \(F\), and \(F/K_1\) is a central
+extension of \(W\cong T\) by the image of \(K_2\).
+
+\begin{lemma}\label{aff:commutators}
+Let \(V=k\) with trivial action or \(V=W\) with its natural action.
+Every \(\GL(W)\)-equivariant alternating biadditive map
+\(c\colon W\times W\to V\) is zero.
+\end{lemma}
+
+\begin{proof}
+Fix independent \(a,b\). For \(V=k\), scaling \(b\) while fixing
+\(a\) makes \(s\mapsto c(a,sb)\) constant on \(k^\times\).
+An additive function with this property vanishes. Indeed, take two
+nonzero elements whose sum is nonzero, possible for \(q>2\).
+The common value equals twice itself.
+For \(V=W\), write \(c(a,sb)=\alpha(s)a+\beta(s)b\).
+The same scalings make the additive function \(\alpha\) constant on
+\(k^\times\), so \(c(a,b)\in\langle b\rangle\).
+Interchanging the arguments and using \(c(b,a)=-c(a,b)\) puts
+\(c(a,b)\) in \(\langle a\rangle\) as well.
+If \(a\ne0\) and \(b\in\langle a\rangle\), choose
+\(u\notin\langle a\rangle\). Then
+\(c(a,b)=c(a,b+u)-c(a,u)=0\). Additivity covers \(a=0\).
+\end{proof}
+
+\begin{lemma}\label{aff:translations}
+There is an abelian normal subgroup \(\widetilde T\) of
+\(\widetilde B\) contained in \(F\), of order \(q^4\), with
+\(\pi(\widetilde T)=T\) and \(\widetilde T\cap K=K_1\).
+There is a scalar \(t_w\in k\) such that
+\begin{equation}\label{aff:power}
+ f^p=k_{t_w a}\qquad
+ (f\in\widetilde T,\ \pi(f)=\tau_a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a central extension of an abelian group, the commutator
+\(xyx^{-1}y^{-1}\) depends only on the images of \(x,y\) in the
+quotient. It is alternating and biadditive there, since commutators
+are central and hence the commutator of a product is the product of
+the two commutators in either variable.
+
+Apply this to \(\overline F=F/K_1\). Conjugating by lifts of
+\(\diag(M,1)\) acts by \(M\) on \(W\) and trivially on
+\(\overline K_2\cong k\), the image of \(K_2\).
+Lemma~\ref{aff:commutators} gives commutativity of \(\overline F\).
+Let \(\rho\) be conjugation by \(\widehat D\) on \(\overline F\).
+The endomorphism \(r\mapsto\rho(r)r^{-1}\) kills \(\overline K_2\)
+and induces multiplication by \(\xi-1\) on \(W\).
+Its image \(J\) therefore maps onto \(W\), and any image element
+over zero comes from \(\overline K_2\) and is trivial. Hence
+\(\overline F=\overline K_2\times J\).
+Take \(\widetilde T\) to be the inverse image of \(J\) in \(F\).
+Its kernel over \(T\) is \(K_1\) by \eqref{aff:kernel}, giving the
+asserted order.
+
+The group \(\widetilde B\) normalizes \(K_1\). For \(b\in\widetilde B\)
+write \(b\widehat D b^{-1}=\widehat D f'\). Then \(f'\) projects
+to a translation since \(\xi\id\) is central in \(\GL(W)\), and
+\(\eta(f')=0\) by Lemma~\ref{aff:infinity}. Thus \(f'\in F\) and
+acts trivially by conjugation on the abelian group \(\overline F\).
+Consequently the action of \(b\) on \(\overline F\) commutes with
+\(\rho\), so preserves \(J\). This proves normality of \(\widetilde T\).
+
+Now \(\widetilde T\) is a central extension of \(W\) by
+\(K_1\cong W\), with the natural action on both copies of \(W\).
+Lemma~\ref{aff:commutators} again kills the commutator.
+Since \(T\) and \(K_1\) have exponent \(p\), the power \(f^p\)
+lies in \(K_1\) and is independent of the lift in \(\widetilde T\).
+It defines an additive equivariant map \(P\colon W\to W\) by
+\(f^p=k_{P(a)}\). For \(a\ne0\), a shear fixing \(a\) and sending a
+complementary basis vector \(b\) to \(b+a\) has fixed space
+\(\langle a\rangle\). Thus \(P(a)\in\langle a\rangle\), and
+transitivity on nonzero vectors makes the coefficient independent
+of \(a\).
+\end{proof}
+
+\subsection{Centres of lifted translations}
+
+The construction of \(\widetilde T\) used a dilation. To compare the
+powers for different words we need a description by linear equations.
+The position of the centre supplies it.
+
+\begin{definition}\label{aff:centre}
+Let \(f\in F\) lie over \(\tau_a\), with \(a\ne0\).
+A \emph{centre} of \(f\) is a point \((a,v)\),
+\(v\in U/\langle a\rangle\), such that \(f\) fixes every lifted
+line through \((a,v)\) over an affine line.
+\end{definition}
+
+\begin{lemma}\label{aff:criterion}
+Every \(f\in F\) over \(\tau_a\) with \(a\ne0\) has a unique centre.
+It lies on \(\widetilde\ell_\infty\) if and only if
+\(f\in\widetilde T\). Conjugation by \(\widetilde B\) transports
+centres by its action on points.
+\end{lemma}
+
+\begin{proof}
+Fix an affine line \(L\) containing \(a\). The lines over \(L\) through
+\((a,0)\) form a set \(\Lambda_L\) of representatives \(\gamma\)
+with \(\gamma(a)=0\). One can always arrange this value by adding a
+linear map. Two such representatives differ by a unique map
+\(x\mapsto\varphi(x)e\) with \(e\in U/L\), since
+\(\ker(\varphi|_L)=\langle a\rangle\).
+
+Every element of \(F\) over some \(\tau_{sa}\), \(s\in k\), fixes
+\((a,0)\) and preserves \(L\). It preserves differences in \(\Lambda_L\)
+because \(\tau_{sa}\) fixes \(\varphi\) and induces the identity on \(U/L\).
+Thus it acts on \(\Lambda_L\) by addition of
+\(\varphi|_L\,\varepsilon_L(f)\) for a parameter
+\(\varepsilon_L(f)\in U/L\). These parameters add under composition,
+and \(\varepsilon_L(k_u)=u\bmod L\) for every \(u\in U\).
+
+Now let \(\pi(f)=\tau_a\). Starting from \(\gamma\in\Lambda_L\),
+we obtain all lines over \(L\) through \((a,v)\) by adding linear
+maps \(\lambda\) with \(\lambda(a)=v\bmod L\).
+The change in the representative \(\gamma+\lambda\) under \(f\) at
+\(x\in L\) is
+\[
+ \varphi(x)\varepsilon_L(f)+\lambda(x-\varphi(x)a)-\lambda(x)
+   =\varphi(x)\bigl(\varepsilon_L(f)-(v\bmod L)\bigr).
+\]
+Hence \((a,v)\) is a centre precisely when
+\begin{equation}\label{aff:parameters}
+ \varepsilon_L(f)=v\bmod L
+ \qquad\text{for every affine \(L\) containing \(a\)}.
+\end{equation}
+Two distinct such lines intersect in \(\langle a\rangle\), so the
+reductions determine \(v\) uniquely.
+
+To obtain a lift with all parameters zero, complete \(a\) to a basis
+\(a,b\) of \(W\). Let \(\chi\) scale \(a\) by \(\xi\) and fix
+\(b,e_3\). Choose a lift \(\widetilde\chi\in\widetilde B\) fixing
+\((a,0)\). Indeed, any lift in \(\widetilde B\) sends this point to
+\((a,c)\) for some \(c\in W/\langle a\rangle\), and postcomposition
+by an element of \(K_B\) with value \(-c\) at \(a\) removes \(c\).
+Since \(\chi\) fixes \(\varphi\) and induces the identity on
+\(U/\langle a\rangle\), the lift acts by translations on each
+\(\Lambda_L\). Take \(f_0\in\widetilde T\) over
+\(\tau_{(\xi-1)^{-1}a}\). Then
+\[
+ f_a=\widetilde\chi f_0\widetilde\chi^{-1}f_0^{-1}
+       \in\widetilde T,\qquad \pi(f_a)=\tau_a
+\]
+by normality and the action of \(\chi\) on \(a\). The two translations
+on each \(\Lambda_L\) commute, so \(\varepsilon_L(f_a)=0\) for all \(L\).
+
+By \eqref{aff:kernel} every \(f\in F\) over \(\tau_a\) has the form
+\(k_{b'+m e_3}f_a\), with \(b'\in W\), \(m\in k\).
+Its centre by \eqref{aff:parameters} is
+\((a,b'+m e_3\bmod\langle a\rangle)\). This point is on
+\(\widetilde\ell_\infty\) precisely when \(m=0\), which is exactly
+the condition \(f\in\widetilde T\) by Lemma~\ref{aff:translations}.
+Finally, \(\widetilde B\) preserves incidence and the set of lines
+over affine lines, and conjugates \(\tau_a\) on the base to
+\(\tau_{Ma}\) for linear part \(M\). Uniqueness gives the assertion
+about conjugation.
+\end{proof}
+
+The condition on the centre affects even the power in \eqref{aff:power}.
+For \(w=0\) in characteristic two, the lift \((\tau_a,0)\) has
+centre \((a,0)\) and squares to the identity. For \(m\ne0\) the lift
+\(k_{m e_3}(\tau_a,0)\) has centre \((a,m e_3\bmod\langle a\rangle)\)
+off \(\widetilde\ell_\infty\), and its square is
+\(k_{m e_3}k_{m(e_3+a)}=k_{ma}\ne1\).
+
+\subsection{The scalar and the splitting of translations}
+
+\begin{lemma}\label{aff:linear}
+The map \(w\mapsto t_w\) on \(I_0\) is \(k\)-linear and vanishes
+on \(I_0\cap C\).
+\end{lemma}
+
+\begin{proof}
+Fix \(a\ne0\) in \(W\). For each affine \(L\) containing \(a\),
+choose a representative \(\gamma_{w,L}\) of \(w_L\) linearly in \(w\)
+by taking a linear section of the quotient defining the block.
+Write \(v_L\) for the reduction of \(v\in W/\langle a\rangle\)
+modulo \(L\). The pairs \((\tau_a,h)\) in \(\widetilde T\) with
+centre \((a,v)\) are exactly the solutions of
+\begin{align}
+ \delta h&=w-\tau_a\cdot w,\qquad h|_W=0,\label{aff:lift}\\
+ h_L&=\gamma_{w,L}-\gamma_{w,L}\circ\tau_a^{-1}
+          +\varphi|_L\bigl(v_L-\gamma_{w,L}(a)\bigr).\label{aff:lines}
+\end{align}
+Here \eqref{aff:lines} is imposed for every affine \(L\) containing \(a\).
+Indeed, \eqref{aff:lift} puts the lift in \(F\). To obtain a line
+through \((a,v)\), add a linear map with value
+\(v_L-\gamma_{w,L}(a)\) at \(a\) to \(\gamma_{w,L}\).
+Invariance of the result gives \eqref{aff:lines}, independently of the
+other values of the linear map. Lemma~\ref{aff:criterion} now gives
+the equivalence.
+
+The equations are jointly linear in \((w,h,v)\), and their solution
+space projects onto \(I_0\) by Lemmas~\ref{aff:translations}
+and~\ref{aff:criterion}. The product law gives
+\[
+ (\tau_a,h)^p=(1,N_a h),\qquad
+ N_a h=\sum_{i=0}^{p-1}\tau_a^i\cdot h .
+\]
+By \eqref{aff:power}, evaluation of \(N_a h\) at \(e_3\) gives
+\(t_w a\) in \(U/\langle e_3\rangle\cong W\) for every solution
+over \(w\). Thus this linear evaluation factors through the projection
+to \(I_0\). Since \(a\ne0\), \(t_w\) is linear in \(w\).
+
+If \(w=\delta H\in I_0\), then \(\varphi\circ H|_W\) is linear.
+Subtracting a kernel height as in Lemma~\ref{aff:infinity} makes
+\(H_W=0\). The pure translation \((\tau_a,0)\) for the zero word
+has centre \((a,0)\), since a linear representative vanishing at
+\(a\) is unchanged by precomposition with \(\tau_a^{-1}\).
+By \eqref{aff:shift} the lift
+\[
+ S_H^{-1}(\tau_a,0)S_H=(\tau_a,H-\tau_a\cdot H)
+\]
+for \(w\) fixes \(\widetilde\ell_\infty\) pointwise and has centre
+\((a,H(a))\) on it. Lemma~\ref{aff:criterion} puts it in
+\(\widetilde T\). Its \(p\)-th power is the identity, so \(t_w=0\).
+\end{proof}
+
+\begin{lemma}\label{aff:split}
+If \(w\in I_0\) and \(t_w=0\), then \(w\in C\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{aff:translations}, \(\widetilde T\) is now an abelian
+group of exponent \(p\). Write it additively as an \(\F_p\)-space.
+Conjugation by \(\widehat D\) gives an operator \(D_*\) with
+\(D_*^{q-1}=1\), inducing multiplication by \(\xi\) on \(W\).
+To make the centres compatible with scalar multiplication, average
+an \(\F_p\)-linear section \(\sigma_0\) of \(\widetilde T\to W\) by
+\[
+ \sigma(a)=\frac{1}{q-1}\sum_{i=0}^{q-2}D_*^{-i}\sigma_0(\xi^i a).
+\]
+Each summand projects to \(a\), and \(q-1\) is invertible in \(\F_p\).
+The section is additive, and cyclic reindexing gives
+\(\sigma(\xi a)=D_*\sigma(a)\).
+For \(a\ne0\) let \((a,v_a)\) be the centre of \(\sigma(a)\).
+Since \(\widehat D\) fixes \(\widetilde\ell_\infty\) pointwise,
+Lemma~\ref{aff:criterion} identifies the centres of \(\sigma(a)\)
+and \(\sigma(\xi^i a)\) as the same point. Thus
+\(v_{sa}=s v_a\) for every \(s\in k^\times\).
+
+Define \(H(a)=v_a\) on \(W\setminus\{0\}\), and define the affine
+values by the orbit of one point,
+\[
+ \sigma(b)(e_3,0)=(e_3+b,H(e_3+b))\qquad(b\in W).
+\]
+Homogeneous extension gives a height on all nonzero vectors.
+Write \(\sigma(a)=(\tau_a,h_a)\). Applying
+\(\sigma(a)\sigma(b)=\sigma(a+b)\) to \((e_3,0)\) yields
+\[
+ H(e_3+a+b)=\tau_a H(e_3+b)+h_a(e_3+a+b)
+             \pmod{\langle e_3+a+b\rangle}.
+\]
+Hence \(h_a-H+\tau_a\cdot H\) vanishes on affine points. It vanishes
+also on \(W\), where \(h_a|_W=0\) and \(H\) takes values in
+\(W/\langle z\rangle\) at \(z\). By \eqref{aff:shift}, \(S_H\) turns
+the section into pure translations, with centre \((a,0)\) for each
+\(a\ne0\), and preserves the zero block at \(W\).
+
+For an affine \(L=\langle a,x_0\rangle\), choose a representative
+\(\gamma\) of \((w-\delta H)_L\) with \(\gamma(a)=0\).
+For every \(s\ne0\) the lifted line contains \((sa,0)\), so
+\((\tau_{sa},0)\) fixes it. This translation acts trivially on
+\(U/L\), giving \(\gamma(x_0+sa)=\gamma(x_0)\) for all \(s\in k\).
+By homogeneity \(\gamma(rx_0+sa)=r\gamma(x_0)\) for \(r\ne0\),
+and the same holds for \(r=0\) since \(\gamma(a)=0\).
+Thus \(\gamma\) is linear. Every block vanishes, so \(w=\delta H\).
+\end{proof}
+
+\subsection{The carry and the binary plane}
+
+We now return to arbitrary \(q\). The carry has a geometric model
+in which a translation lifts to a matrix and its power can be read
+from a single column.
+
+\begin{lemma}\label{aff:model}
+Put \(\Lambda=W_2(k)\). The points and lines for \(\kappa\) identify
+with the free summands of ranks one and two in \(\Lambda^3\), with
+incidence given by inclusion. Every element of \(\GL_3(\Lambda)\)
+acts through a pair in \(\widetilde A_\kappa\). In particular
+\(\kappa+C\) is fixed by \(\GL(U)\).
+\end{lemma}
+
+\begin{proof}
+For a point \((v,c)\), choose a representative of \(c\) in \(U\)
+and a lift \(\tilde c\) of that representative. Assign to the point
+the summand generated by \([v]+p\tilde c\). Every generator of a
+rank-one summand has this form with \(v\ne0\), and any vector with
+nonzero reduction extends to a basis by lifting a complementary
+residue basis. Indeed a matrix with invertible reduction has unit
+determinant. Multiplication by \([s]\), \(s\in k^\times\), scales
+both \(v,c\) by \(s\), and multiplication by \(1+p\tilde r\)
+adds \(rv\) to the representative of \(c\). These factors generate
+all units, giving exactly the point equivalence.
+
+Fix a basis \(x,y\) of \(L\). Each rank-two summand \(M\) reducing
+to \(L\) has a basis
+\[
+ X=[x]+p\tilde b,\qquad Y=[y]+p\tilde c .
+\]
+Indeed, lifts in \(M\) of \(x,y\) have invertible change of basis
+modulo \(p\), hence over \(\Lambda\). Conversely every such pair
+spans a summand by completion to a basis. For \(v=sx+ry\), set
+\[
+ \gamma_M(v)=
+ \partial\bigl([s][x]+[r][y]-[v]\bigr)+sb+rc\pmod L .
+\]
+All vectors of \(M\) above \(v\) form the coset
+\([s]X+[r]Y+pM\), and \(\partial(pM)=L\).
+Thus \([v]+p\tilde u\in M\) precisely when
+\(u\bmod L=\gamma_M(v)\). This description is independent of the
+chosen basis. By the carry formula, \(\gamma_M\) is homogeneous
+with class \(\kappa_L\). Varying \(b,c\) supplies every linear
+correction on \(L\). Two choices give the same representative exactly
+when the changes in \(b,c\) lie in \(L\), in which case the changes in
+\(X,Y\) lie in \(pM\) and the new pair is again a basis of \(M\).
+This proves the line bijection and the incidence assertion.
+
+Let \(\Theta\in\GL_3(\Lambda)\) reduce to \(g\). Define
+\[
+ h(gv)=\partial\bigl(\Theta[v]-[gv]\bigr)\bmod\langle gv\rangle .
+\]
+Multiplicativity of the lift gives homogeneity. The point action is
+\((v,u)\mapsto(gv,gu+h(gv))\), so the membership criterion gives
+\(\gamma_{\Theta M}=g\gamma_M g^{-1}+h_{gL}\).
+Taking classes yields \(\delta h=\kappa-g\cdot\kappa\).
+Every \(g\) lifts by the determinant criterion.
+\end{proof}
+
+\begin{lemma}\label{aff:carry}
+We have \(\kappa\in I_0\). For \(q>2\), \(t_\kappa=1\).
+\end{lemma}
+
+\begin{proof}
+For \(M_\infty=\Lambda^2\oplus0\) the representative
+\(\gamma_{M_\infty}\) is zero modulo \(W\). This and
+Lemma~\ref{aff:model} give \(\kappa\in I_0\).
+For \(q>2\) and \(0\ne a\in W\), take
+\[
+ \Theta_a=\begin{pmatrix}I_2&[a]\\0&1\end{pmatrix}.
+\]
+It lifts \(\tau_a\) and fixes \(M_\infty\) pointwise.
+It stabilizes every summand containing \(([a],0)\), since it adds
+multiples of this vector. Its action therefore has centre \((a,0)\)
+on \(\widetilde\ell_\infty\) and belongs to \(\widetilde T\) by
+Lemma~\ref{aff:criterion}. The power
+\(\Theta_a^p=\left(\begin{smallmatrix}I_2&p[a]\\0&1\end{smallmatrix}\right)\)
+acts by \(k_a\), since the digit added at \(v\) is \(\varphi(v)a\).
+Equation~\eqref{aff:power} gives \(t_\kappa=1\).
+\end{proof}
+
+\begin{lemma}\label{aff:binary}
+For \(q=2\) we have \(E=C\oplus k\kappa\).
+\end{lemma}
+
+\begin{proof}
+Each of the seven lines \(L\) gives one coordinate in \(k\).
+Indeed, sum the three values of a representative on the nonzero
+vectors of \(L\) and apply the unique nonzero form on \(U/L\).
+The sum vanishes exactly for linear representatives, since for
+a basis \(x,y\) the third vector is \(x+y\).
+Thus \(\dim E=7\). The seven point heights have two coordinates
+each, so Lemma~\ref{lem:heightkernel} gives
+\(\dim C=14-(9-1)=6\).
+
+The sum of the seven line coordinates vanishes on \(C\).
+At each point \(x\) the three lines through \(x\) give the three
+distinct nonzero forms on \(U/\langle x\rangle\), whose sum is zero.
+For \(\kappa\) the coordinate on \(\langle x,y\rangle\) comes from
+\(\partial([x]+[y]-[x+y])\) modulo that line.
+Over \(\F_2\) this digit is the coordinatewise product of \(x,y\),
+since the only nonzero scalar carry comes from \(1+1\).
+On a line containing a coordinate point choose its basis vector as
+\(x\), so the product lies in the line. There are six such lines,
+as the three coordinate points each lie on three lines and each pair
+shares one line, with no line containing all three.
+On the remaining line \(x=(1,1,0)\) and \(y=(1,0,1)\) give
+\((1,0,0)\) outside the line. Hence the sum for \(\kappa\) is one,
+which proves the decomposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+For \(q>2\), take any \(B\)-fixed class and represent it by
+\(w\in I_0\). Lemmas~\ref{aff:linear} and~\ref{aff:carry} give
+\(t_{w-t_w\kappa}=0\), so Lemma~\ref{aff:split} gives
+\(w-t_w\kappa\in C\). The same scalar distinguishes \(\kappa\)
+from every element of \(I_0\cap C\). For \(q=2\),
+Lemma~\ref{aff:binary} gives the entire quotient.
+In both cases the whole group \(\GL(U)\) fixes the nonzero carry
+class by Lemma~\ref{aff:model}.
+\end{proof}

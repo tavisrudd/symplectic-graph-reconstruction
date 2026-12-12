@@ -1,0 +1,284 @@
+\section{Two graphs and a recognition question}
+
+Two rings of order four give a small puzzle. Take primitive four-vectors
+over $\Z/4\Z$ up to unit multiples. Join two classes if their standard
+symplectic pairing is nonzero. The result has 120 vertices, each with
+92 neighbours. Use the dual numbers $\F_2[\epsilon]/(\epsilon^2)$ instead.
+The same counts come out, down to the two possible numbers of common
+neighbours. Can one tell which ring was used?
+
+The graph remembers fifteen affine spaces of eight vertices each.
+What distinguishes the rings is how the spaces fit together.
+Corollary~\ref{cor:rings} gives the answer by a short calculation with
+the carry in addition.
+
+Bhowmik and Goryainov report a computational distinction in this example
+\cite[Introduction, Examples 1 and 2]{BG}. Kabanov finds small ring examples
+inside a construction with affine designs and asks whether the construction
+includes all of them \cite[\S\S5 and 7]{K}. We give the matchings explicitly
+for every ring in \cite{BG}. They also give a uniform answer to the partition
+problem in \cite[\S4, Problem 1]{BG}. We use the indicated preprint versions
+for both questions. The two ring constructions remain distinguishable over every
+finite residue field and in every symplectic rank at least two.
+
+The converse question takes us beyond rings. If we scramble the directions
+independently in every affine space and allow arbitrary bijections between
+their levels, how can we tell when the graph still has a description by
+symplectic coordinates?
+
+\subsection{The construction}
+Let $k=\F_q$ have characteristic $p$, let $d=2n\ge4$, and equip $V=k^d$
+with the form
+\[
+ \omega(x,y)=\sum_{i=1}^n(x_i y_{i+n}-x_{i+n} y_i).
+\]
+Write $N_j=(q^j-1)/(q-1)$. We use a nonzero vector to denote a projective
+point and write $\PP(U)$ for the set of points in a vector space $U$.
+The points of $\PP(V)$ are the \emph{residues}.
+Use the projective points of the symplectic vector space $V$ to index the rows and columns.
+The symmetric design matrix $A$ has entry one exactly for $x\perp t$, including the diagonal.
+Each row has $N_{d-1}$ ones. Any two different rows have $N_{d-2}$ common ones. Give every
+fibre $F_x$ the ordinary affine geometry of dimension $d-1$. Its hyperplanes have $N_{d-1}$
+parallel classes, with $q$ blocks each. Two blocks in different classes meet in $q^{d-3}$
+points. These are Kabanov's affine designs with parameter $r=q^{d-3}$.
+
+In each row choose \emph{any} bijection $\phi_x$ from $\mathbf P(x^\perp)$ to the directions
+of its parallel classes, viewed as projective points in the dual translation space of $F_x$.
+For each $x\perp t$ match the blocks of $\phi_x(t)$ bijectively to those of $\phi_t(x)$,
+inversely in reverse order, identically on the diagonal. Call a pair related by $D$ when its
+residues are orthogonal and its blocks are matched. Thus $D$ is reflexive.
+The simple graph $X$ joins exactly the pairs outside $D$.
+The graph $Y$ keeps just the edges of $X$ over orthogonal residues.
+In particular both use unmatched pairs within each fibre.
+
+To use Kabanov's matrix notation, number the directions separately in
+each fibre from $1$ to $N_{d-1}$. In row $x$, column $t$, enter the number
+of $\phi_x(t)$ when $x\perp t$ and zero otherwise. Only the support must
+be symmetric. The affine dimension called $d$ in \cite[\S5]{K} is
+$2e-1$ with $e=n$, one less than our $d$. Construction 1 of \cite{K}
+gives $Y$ by using unmatched blocks on the support of $A$. Construction 2
+fills the unsupported blocks and gives $X$.
+
+The diagonal matters here. A convention with zero diagonal blocks, as in
+the auxiliary construction in \cite[\S2.5]{IK}, would lose one direction
+in each fibre. We refer to the graphs just defined as gluings. We always
+specify which of $X,Y$ we are considering.
+
+For a set $S$ of vertices let $S^D$ be the vertices related by $D$ to
+every member of $S$. We will recover the residues and $D$ from the graph.
+The test asks when coordinates turn every
+matching into a translation of levels, with the shifts satisfying a
+linearity condition on each totally isotropic line. We give the precise
+coordinate rule in \S\ref{sec:pairs}.
+
+\begin{theorem}[Recognition and classification]\label{thm:recognition}
+Let $n\ge3$. A gluing admits the embedded pair-function presentation
+of Definition~\ref{def:embedded} if and only if
+\begin{equation}\label{eq:test}
+ |\{P,Q\}^{DD}|=q(q+1)
+\end{equation}
+for all vertices above distinct orthogonal residues.
+If $q>2$, it suffices to test pairs with $P\,D\,Q$.
+If $q=2$, there are gluings with six double perpendiculars for all such
+matched pairs and only four for unmatched pairs above the same residues.
+
+For each of $X$ and $Y$ the number of isomorphism types passing the full
+test is two for odd $q$ and
+\[
+ 2+\frac1j\sum_{i=0}^{j-1}2^{\gcd(i,j)}\qquad(q=2^j)
+\]
+for even $q$.
+\end{theorem}
+
+The hypotheses include the symplectic support and ordinary affine fibres.
+Common-neighbour parameters alone are outside the scope of this theorem.
+The main difficulty in \S\ref{sec:gluing} is to recover collinearity of
+directions even on lines where the test never compares two residues.
+Counting projections of the same lists of levels in two fibres supplies
+the missing ranks. Section~\ref{sec:classes} then reduces isomorphism to
+an algebraic calculation, proved in the remaining sections.
+
+\subsection{Recovering the fibres}
+There are $N_d$ fibres of size $s=q^{d-1}$. Put $u=q^{d-2}$ and $v=sN_d$.
+A row of $D$ meets $N_{d-1}$ fibres in $u$ vertices each. Two distinct
+vertices of one fibre share a level in exactly $N_{d-2}$ directions,
+the directions annihilating their difference. Their rows meet in
+$uN_{d-2}$ entries. Vertices over different residues have $N_{d-2}$
+common test fibres. In each, their tests have independent directions
+and meet in $q^{d-3}$ vertices. Hence both graphs are divisible design
+graphs, with the following degrees and common-neighbour counts for
+distinct vertices.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Graph & Degree & Same fibre & Different fibres\\
+\midrule
+$X$ & $v-uN_{d-1}$ & $v-2uN_{d-1}+uN_{d-2}$ & $v-2uN_{d-1}+q^{d-3}N_{d-2}$\\
+$Y$ & $(s-u)N_{d-1}$ & $(s-2u)N_{d-1}+uN_{d-2}$ & $(s-2u+q^{d-3})N_{d-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $Y$ take complements only inside the common test fibres. In each row of the table the
+same-fibre count is larger, since $s-2u\ge0$ and $u>q^{d-3}$. This recovers the partition
+from either graph, even for $q=2$. Between fibres, including a fibre with itself, the $X$
+block is incomplete exactly for $x\perp y$, and the $Y$ block is nonempty exactly then. Thus
+either graph recovers the other and $D$. The parameters even recover $q$ and $d$ within the
+construction, since $N_d-1=qN_{d-1}$ and $N_d-s=N_{d-1}$.
+For each residue $t$ the tests from all fibres recover every affine hyperplane
+as a subset of $F_t$. Thus the ordinary affine geometry required here can
+itself be checked from these sets.
+
+\subsection{Pair functions and the ring construction}\label{sec:pairs}
+
+\begin{definition}\label{def:embedded}
+A \emph{pair function} $f$ on orthogonal vector pairs is antisymmetric,
+vanishes on dependent pairs and satisfies $f(cx,ey)=ce f(x,y)$ for $c,e\in k$.
+Call $f$ \emph{embedded} and write $f\in Z_{\rm emb}$ if
+\[
+ t\longmapsto f(t,\alpha x+\beta y)-\alpha f(t,x)-\beta f(t,y)
+\]
+is linear on $L^\perp$ for every totally isotropic two-space
+$L=\langle x,y\rangle$ and all $\alpha,\beta\in k$.
+\end{definition}
+
+Vertices are $(x,a)$, $x\ne0$, $a\in V/kx$, modulo simultaneous scaling by $k^\times$. For
+calculations choose one representative of each projective point. Write $F_x$ for the fibre.
+Define the reflexive symmetric relation
+\[
+ (x,a)\ D_f\ (y,b)
+ \quad\Longleftrightarrow\quad
+ x\perp y\quad\text{and}\quad f(x,y)+\omega(a,y)+\omega(x,b)=0.
+\]
+These choices of representatives cancel in the equation. We call the
+resulting graphs $X_f,Y_f$. For the chosen representatives, label $\phi_x(t)$ by
+the functional $a\mapsto\omega(t,a)$. Match its level $u$ to level $u-f(x,t)$ of $\phi_t(x)$.
+The reverse rule is its inverse and the diagonal is the identity. This realizes $D_f$ in the
+construction above.
+
+For a finite commutative ring with identity and precisely three ideals
+as in \cite{BG}, take primitive vectors (at least one unit coordinate)
+modulo multiplication by units. For $X$ require a nonzero pairing, and
+for $Y$ require a nonzero pairing in the radical. In such a ring the unique proper nonzero ideal is the radical. Its square is zero by
+Nakayama's lemma, and each of its nonzero elements generates it. With residue field $k$,
+choose a generator $r$ of the radical and one lift $u_x$ of each representative. All
+vertices over $x$ are $[u_x+r\widetilde a]$ for $a\in V/kx$ as we verify below. For $x\perp
+t$ define $f(x,t)$ as the digit in the radical of the ring pairing of $u_x,u_t$ under
+$r\widetilde c\leftrightarrow c$. Extend by homogeneity. Alternation gives zero diagonal.
+The ring pairing of the lifted vertices has digit
+\[
+ f(x,t)-\omega(t,a)+\omega(x,b).
+\]
+Outside the support the pairing is a unit. Thus these choices supply the row labels and every
+bijection for \emph{all} $n\ge2$ and every ring in \cite{BG}. This proof needs neither a ring
+classification nor a graph isomorphism search.
+
+To verify the fibre description, write $K$ for the ring, radical $J=(r)$, $J^2=0$ and
+$K/J=k$. Identify $J^d$ with $V$ by $x\mapsto r\widetilde x$, independent of the lift. In the
+notation of \cite[\S3]{BG}, $C(H,u)$ is exactly the reduction fibre of $[u]$ for \emph{every}
+hyperplane $H$ complementary to the line spanned by $ru$ in $J^d$. Every vertex reducing to
+the same projective point has a representative $u+h$, $h\in J^d$. Rescaling by $1+rs$ moves
+$h$ by $sru$, giving a unique representative with $h\in H$. To implement \cite[\S4, Problem
+1]{BG}, normalize the first nonzero coordinate of each residue representative to one. Lift it
+with the same pivot equal to one, then take the hyperplane where the \emph{increment} has
+zero pivot coordinate.
+
+Even if all hyperplanes are required to be different, identify $V$ linearly with $E=\mathbf
+F_{q^d}$. Choose a $k$-linear functional $\ell$ with $\ell(1)=1$. For each projective $x$ use
+any lift $u_x$ of a representative and take
+\[
+ H_x=\{r\widetilde z:\ell(z/x)=0\}.
+\]
+This is well defined on projective $x$ and excludes $ru_x$. If two such kernels agree their
+functionals are proportional, and $\ell(cz)=0$ for every $z$ implies $c=0$. Hence the
+projective labels agree. All hyperplanes occur exactly once.
+
+For use below recall that in the length-two Witt ring $W_2(k)$ every
+element has a unique expression $[a]+p[b]$, where brackets denote the
+multiplicative Teichm\"uller section. The digit map
+$\partial:pW_2(k)\to k$ sends $p\widetilde b$ to $b$ for any lift
+$\widetilde b$. This is an isomorphism of $k$-modules since the ideal is
+square-zero with generator $p$. We apply brackets coordinatewise to vectors.
+Let $\widehat\omega$ be the same standard alternating form over this ring.
+For $k[\epsilon]/\epsilon^2$ write a vertex as $[x+\epsilon a]$. For $W_2(k)$ write it as
+$\langle [x]+p\widetilde a\rangle$ with inner brackets denoting Teichmüller lifts. The
+residual unit ambiguity is precisely the height quotient and simultaneous
+scaling. Put
+\[
+ f_{\rm Sp}(x,y)=\partial\widehat\omega([x],[y])\qquad(x\perp y).
+\]
+With the indicated lifts the dual numbers give $(X_0,Y_0)$, since pairing
+the constant lifts of orthogonal vectors gives zero. The Witt ring gives
+$(X_{f_{\rm Sp}},Y_{f_{\rm Sp}})$, also for nonprime $q$.
+
+\subsection{Which changes of coordinates are invisible?}
+For an invertible semilinear $g$ with
+$\omega(gx,gy)=m\,\tau(\omega(x,y))$, put
+\[
+ (g_* f)(gx,gy)=m\,\tau(f(x,y)).
+\]
+Write $B=\{\Phi_h\}$ with $\Phi_h(x,y)=\omega(h(x),y)+\omega(x,h(y))$ and heights $h(x)\in
+V/kx$ satisfying $h(cx)=ch(x)$ for $c\ne0$. Replacing $g$ by a scalar multiple gives the same
+transport.
+
+\begin{theorem}\label{thm:iso} At fixed $q,d$, $X_f\simeq X_{f'}$ iff $Y_f\simeq Y_{f'}$ iff
+\[
+ f'=\lambda g_* f-\Phi_h
+\]
+for some $\lambda\in k^\times$, $g$ as above and height $h$. Every isomorphism acts by
+$(x,a)\mapsto(gx,\lambda ga+h(gx))$.
+
+\end{theorem}
+\begin{proof} The induced residue permutation preserves orthogonality. Projective lines are
+double perpendiculars of distinct points, so the fundamental theorem of projective geometry
+gives a semilinear $g$. Pulling the form back and undoing the field automorphism gives a form
+with exactly the same orthogonal hyperplanes. Its representing endomorphism relative to
+$\omega$ fixes every point projectively and is scalar. Transport the source by $g$ and assume
+the residue map is the identity.
+
+In $F_x$ the neighbourhoods for $D$ cut by vertices of $F_y$, for a fixed $y\perp x$, are all
+level sets of $\omega(-,y)$. This holds also at $y=x$. These are all affine hyperplanes of
+the fibre, each parallel class individually preserved, since $x^\perp\simeq(V/kx)^*$. Hence
+each difference vector maps to a parallel vector, by intersecting all hyperplanes through the
+two points. A bijection with this property is a scalar plus translation. Subtract its value
+at zero, write the resulting map as $a\mapsto c_a a$ on nonzero vectors and compare two
+independent vectors using their difference. A third independent direction handles
+proportional vectors. This argument includes the binary case.
+
+For distinct orthogonal $x,y$ the two evaluations in the defining equation range
+independently over $k$. On the zero set their sum is fixed. Varying one and compensating with
+the other forces $\lambda_x=\lambda_y$. The residue orthogonality graph is connected since
+any two nonorthogonal points have a common perpendicular point. This gives one scalar.
+Substitution gives the stated sign and proves sufficiency.
+\end{proof}
+
+\subsection{Double perpendiculars in coordinates}
+\begin{proposition}\label{prop:double}
+For a pair function, the double count over distinct residues depends only
+on those residues. It is $q(q+1)$ over every distinct orthogonal pair
+exactly when $f\in Z_{\rm emb}$.
+\end{proposition}
+\begin{proof}
+Use $S^D$ for all vertices $D$-related to every vertex of $S$. Take vertices
+$P=(x,a),Q=(y,b)$ with different residues and set $L=\langle x,y\rangle$. For each $0\ne t\in
+L^\perp$ the common perpendicular vertices over $t$ solve two independent affine equations in
+their height $c$. Since every such $t$ occurs, the residue of any vertex in $\{P,Q\}^{DD}$
+lies in $(L^\perp)^\perp=L$. For $z=\alpha x+\beta y$ the remaining condition on height $e$
+is precisely
+\[
+ \omega(t,e-\alpha a-\beta b)
+ =-f(t,z)+\alpha f(t,x)+\beta f(t,y)
+ \qquad(t\in L^\perp).
+\]
+Consequently each projective $z$ contributes either zero or exactly $q$ vertices, according
+as the right side fails or succeeds to be linear in $t$. Here $V/L\simeq (L^\perp)^*$ and
+$|L/kz|=q$. The two endpoints always contribute.
+The full count is therefore equivalent to the linearity in
+Definition~\ref{def:embedded} on the chosen line. This proves the claim.
+\end{proof}
+
+One lifted pair over a basis of each totally isotropic line suffices
+once a pair function is given. Indeed, subtract the linear interpolant
+of the two basis values from $f(t,-)$ on the line. All remaining values
+are then linear in $t$ on $L^\perp$, so changing basis preserves the test.
+A failed line has at most $q^2$ double perpendiculars for the failing pair.

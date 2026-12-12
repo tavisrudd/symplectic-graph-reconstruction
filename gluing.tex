@@ -1,0 +1,173 @@
+\section{Recovering the directions and the matchings}\label{sec:gluing}
+
+We prove the converse in Theorem~\ref{thm:recognition}.
+Suppose first that the count holds for all pairs over distinct orthogonal
+residues. The first two steps use only the sizes and intersections of
+hyperplanes. In particular, we can compare linear dependence in two
+different fibres before we have coordinates relating them.
+
+\subsection{Step 1. Equality in the double-perpendicular bound}
+
+Let $x,y$ be distinct orthogonal residues, $L=\langle x,y\rangle$, $T=L^\perp$. In each $F_t$
+for $t\in\mathbf P(T)$ the common tests of $P\in F_x,Q\in F_y$ form the intersection of two
+independent affine hyperplanes. Each such intersection is nonempty, and there are no other
+test fibres. Thus the second perpendicular has residues only in $\mathbf P(L)$.
+
+For any such $z$, a vertex over $z$ in the second perpendicular must match the whole
+intersection in every $F_t$. This is impossible unless $\phi_t(z)$ lies on the projective
+line through $\phi_t(x),\phi_t(y)$. When possible it specifies one level in $F_z$ for each
+$t$. These $N_{d-2}$ distinct directions span vector rank at least $d-2$. Hence at most $q$
+choices of vertex survive in $F_z$. Equality in \eqref{eq:test} forces exactly $q$ in
+\emph{each} fibre. We have proved two facts.
+
+\begin{itemize}
+\item Each $\phi_t$ sends every totally isotropic projective line in $\mathbf P(t^\perp)$ to a line.
+\item For $z\in\mathbf P(L)$ the set $\phi_z(\mathbf P(T))$ is an entire projective
+hyperplane. Indeed the rank must be exactly $d-2$ and the cardinality is full. Varying $L$
+through $z$ gives every hyperplane of $\mathbf P(z^\perp)$ through the point $z$, by
+nondegeneracy on $z^\perp/kz$.
+\end{itemize}
+
+\subsection{Step 2. Transferring ranks of directions}
+
+For distinct $x,z\in\mathbf P(L)$ take a third point $y$ on the line and fix $Q\in F_y$. For
+each $t\in\mathbf P(T)$, choose linear coordinates for the three directions in $F_t$ labelled
+by $x,y,z$. The third functional is a linear combination of the first two, with \emph{both}
+coefficients nonzero. Thus when the matched $y$-level is fixed, changing the matched
+$x$-level permutes the $z$-levels bijectively. This remains true after composing with the
+arbitrary block bijections at the two ends.
+
+Choose an origin in each fibre. For each direction choose a nonzero linear functional
+defining it. Consider the list of values of a vertex in $F_x$ at its directions indexed by
+$t\in\mathbf P(T)$, and likewise in $F_z$. By \eqref{eq:test} the coordinatewise bijections
+just described carry the first set of lists into the second. Both have cardinality $q^{d-2}$
+by Step 1, so the inclusion is equality. The same cardinalities therefore agree on projection
+onto \emph{any} subset of coordinates. The cardinality on a subset is $q$ to the rank of that
+set of linear functionals. Thus on $\mathbf P(T)$ the labelled configurations $\phi_x,\phi_z$
+have the same rank on every subset.
+
+We will also use a sliced version. If the input coordinate $y$ is fixed and we fix the
+corresponding output coordinate, the input lists and the corresponding output lists have size
+$q^{d-3}$ each. On either side their projection onto a coordinate set $S$ has size
+$q^{\operatorname{rank}(S\cup\{y\})-1}$. Indeed the list before slicing is linear, and the
+nonzero evaluation at $y$ takes every value equally often, also after projection onto
+$S\cup\{y\}$. Thus if we know only the correspondence on a slice, injectivity and equality of
+the slice sizes still transfer ranks after adjoining $y$.
+
+\subsection{Step 3. Nonisotropic lines and field coordinates}
+
+Fix $x$ and a nonisotropic two-space $M\subset x^\perp$. Choose $z\in x^\perp\cap M^\perp$
+independent of $x$, possible since $d\ge6$. Then $L=\langle x,z\rangle$ is totally isotropic,
+$M\subset T$ and $M\cap L=0$ by nondegeneracy on $M$.
+
+Step 1 implies $\phi_x$ sends every projective subspace through $x$ to a subspace of the same
+dimension. Intersect hyperplanes through $x$, use bijectivity to preserve intersections and
+cardinality to read dimension. Thus $\phi_x(\mathbf P(M+kx))$ is a plane excluding
+$\phi_x(z)$. By the same reasoning $\phi_z(\mathbf P(M+kz))$ is a plane. Step 2 transfers its
+rank three to the image of $\mathbf P(M+kz)$ under $\phi_x$, which is also a plane by
+counting. The second plane contains $\phi_x(z)$. The two distinct planes contain all $q+1$
+images of $\mathbf P(M)$ in their intersection, which must therefore be a line.
+
+Now $\phi_x$ sends \emph{all} lines to lines. The fundamental theorem of projective geometry
+makes it semilinear. Change coordinates independently on each affine fibre to obtain
+$F_x=V/kx$ with directions $a\mapsto\omega(t,a)$. Explicitly, if $t\mapsto U_x(t)$ represents
+$\phi_x$ with field automorphism $\tau_x$, identify a translation vector $a$ with the
+functional $t\mapsto\tau_x^{-1}(U_x(t)(a))$ on $x^\perp$. This changes only the labelling of
+levels. Denote the still arbitrary level bijections by $\rho_{xt}$. Then $D$ is given on its
+support by
+\[
+ \omega(x,c)=\rho_{xt}(\omega(t,a))\quad ((x,a),(t,c)).
+\]
+
+\subsection{Step 4. Why the bijections must be affine}
+
+Use the representatives $z=\alpha x+\beta y$ of Step 2 with $\alpha\beta\ne0$. In the
+display, $t$ runs through the chosen representatives of the projective points of $T$. For
+$Q=(y,b)$ fixed, \eqref{eq:test} says that for each $a$ there is $e$ such that
+\[
+ \rho_{zt}(\omega(t,e))
+  =\alpha\rho_{xt}(\omega(t,a))+\beta\rho_{yt}(\omega(t,b)),
+  \qquad t\in\mathbf P(T).
+\]
+Each list $(\omega(t,a))_t$ is evaluation of a linear functional on $T$, and all functionals
+occur. The same holds for $e$. Thus the coordinatewise permutations from the equation give a
+bijection $T^*\to T^*$ preserving every hyperplane direction individually. As in the proof of
+Theorem~\ref{thm:iso} it is scalar plus translation. Write its scalar as $\lambda$. At $t=z$
+the left-hand bijection is the identity, so $\rho_{xz}$ is affine with slope
+$r_{xz}=\lambda/\alpha$. All distinct orthogonal $x,z$ occur this way.
+
+Comparing slopes in the same equation now yields
+\[
+ r_{xt}=r_{xz}r_{zt}\qquad(t\perp x,z).
+\]
+Include $r_{xx}=1$ and $r_{tx}=r_{xt}^{-1}$. Thus the product around each orthogonality
+triangle is one. Every closed walk has product one. Indeed the residue graph has diameter
+two. Joining its vertices to a fixed base by paths of length at most two decomposes the
+product into products around walks of length at most five. Each such walk has a common
+perpendicular point because $d\ge6$. Coning to it proves the claim by the triangle identity,
+even if the point is on the walk.
+
+Let $s_x$ be the product along any path from $x$ to the base. Then $r_{xt}=s_x/s_t$.
+Rescaling heights at $x$ by $s_x$ makes all slopes one. The shifts are now antisymmetric and
+zero on the diagonal. Write them as $-f(x,t)$ and extend from the chosen representatives by
+separate homogeneity. This gives the relation $D_f$. Apply
+Proposition~\ref{prop:double} to get $f\in Z_{\rm emb}$. \qed
+\subsection{The smaller test for more than two elements}
+Assume $q>2$ and impose the count only on matched pairs.
+
+For the positive assertion, Step 1 still applies since each orthogonal block has matched
+endpoints. In Step 2 keep $Q\in F_y$ fixed and let $P$ range over the matched hyperplane in
+$F_x$. The $y$-coordinate of the list is fixed, so it is fixed on the image side as well. The
+sliced argument in Step 2 therefore transfers ranks after adjoining $y$ to every set.
+
+In Step 3 choose three different points $u,v,w$ of $\mathbf P(M)$. In the image plane under
+$\phi_x$ let $w'$ on the line $wx$ map to the intersection of the image of that line with the
+secant joining $\phi_x(u),\phi_x(v)$. This secant misses $\phi_x(x)$ because $ux$ is totally
+isotropic and $v$ is outside it. For \emph{each} $y$ on $\mathbf P(L)$ other than $x,z$, rank
+transfer after adjoining $y$ gives
+\[
+ \phi_z(w')\in \langle\phi_z(u),\phi_z(v),\phi_z(y)\rangle.
+\]
+Here all labels are in $\mathbf P(T)$. The line $\phi_z(\mathbf P(L))$ meets the image plane
+of $M+kz$ only at $\phi_z(z)$, which is off the secant of $\phi_z(u),\phi_z(v)$ by the same
+argument. Thus the line and secant are disjoint. Two different choices of $y$ give distinct
+planes through the secant. Their intersection forces $\phi_z(w')$ onto that secant. It
+follows that $w'$ lies in $\mathbf P(M+kz)$, whose intersection with $wx$ is $w$. This proves
+the required collinearity.
+
+The map in Step 4 now acts on affine hyperplanes of $T^*$ with prescribed value at $y$.
+Translate each to the same vector space $(T/ky)^*$. Every hyperplane direction is still
+preserved since the remaining coordinates run through all nonzero directions of $T/ky$. Each
+$t\ne y$ is a nonconstant evaluation. The same comparison at $t=z$ makes $\rho_{xz}$ affine
+and gives the slope identity except at $y$. Choosing a different third point covers the
+missing coordinate.
+Rescaling along paths and using the height independence of the double count
+now give the same conclusion.
+
+\subsection{Why the smaller test fails over the binary field}
+Over $\mathbf F_2$ take as $F_x$ the vector space of functions on $x^\perp$ with
+\[
+ h(u+v)=h(u)+h(v)+h(x)\omega(u,v).
+\]
+Fix a quadratic refinement $Q$ of $\omega$. Every such function is uniquely $\ell+cQ$
+restricted to $x^\perp$, with $\ell$ linear there and $\ell(x)=c(1+Q(x))$. Uniqueness uses
+the nonzero polar form on $x^\perp/kx$. This gives dimension $d-1$. The nonzero vectors $t\in
+x^\perp$ label all nonzero functionals by evaluation. Indeed linear members separate distinct
+cosets of $kx$ and a member with $h(x)=1$ separates $t$ from $t+x$ and detects $x$.
+
+Match equal evaluations, so $(x,h_x)\,D\,(y,h_y)$ when $x\perp y$ and $h_x(y)=h_y(x)$. For
+distinct orthogonal $x,y$ put $z=x+y$. Over a common test residue $0\ne t\in T$ the two
+endpoint evaluation conditions force the value at $z$ to be the sum of the two values,
+because $x\perp y$. Thus the double test over $z$ requires
+\[
+ h_z|_T=(h_x+h_y)|_T.
+\]
+The prescribed function has polar coefficient $c=h_x(x)+h_y(y)$ on $T$ and value
+$c+h_x(y)+h_y(x)$ at $z$. Since $T/L$ has positive symplectic dimension for $n\ge3$, the
+coefficient is determined. It must equal the value at $z$. Conversely if equality holds,
+subtract $cQ$ and extend the resulting linear functional from $T$ to $z^\perp$, giving
+exactly two choices since the codimension is one. The same extension count at each endpoint
+gives two choices regardless of matching. Hence the double count is six on matched pairs and
+four on unmatched ones over the very same residues. By Proposition~\ref{prop:double} this
+graph has \emph{no} pair-function presentation, even outside $Z_{\rm emb}$, since there the
+count is independent of heights.

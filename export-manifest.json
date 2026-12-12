@@ -1,0 +1,167 @@
+{
+  "content_sha256": "7fed9801bb78f932151f8e7cea6e0cb0634de803a41b99c929b9668b9ad56ed3",
+  "excluded_path_count": 0,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 24,
+      "mode": "100644",
+      "path": ".gitignore",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "e15b3efa303391e358910382f32457df2a41173d42047452c6d4ea11997ab4f4",
+      "source_blob": "84a535d04c07f438d3f6b47fff70325a12c9cfa6"
+    },
+    {
+      "bytes": 1038,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "7ef0cb04fcabb6e46f6b831d8d09e8510d54d4bf63bb7deeb927038c9a49664c",
+      "source_blob": "cbe238a976f07af16f7bd63dee41fc4b3043133c"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 280,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "3d9ec5a59fffeb043530e61a11ca17579c59d8b9051bb2e25ff88eae9814ec8d",
+      "source_blob": "88ae92025cad9c4d66c6fc1ed8a1929260451e05"
+    },
+    {
+      "bytes": 517,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "26ab120a526f3399472826baf11b35f94c3830379b3830df8c292337b4481727",
+      "source_blob": null
+    },
+    {
+      "bytes": 2704,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "18ff8143fe0cef258bcfec554f2cb424fc5a8f0852189ef9ad68948b0dd7f9ed",
+      "source_blob": "84f75c6df257b343c5e935ad40cce9bc3fe0dc81"
+    },
+    {
+      "bytes": 24181,
+      "mode": "100644",
+      "path": "affine.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "40612b60118ee6b3b8525e74b89917dbbbbe518188ac8abb4dec99febd140195",
+      "source_blob": "9e8ccb271d456a3a3632df6393e3b98e6bf2aa63"
+    },
+    {
+      "bytes": 5203,
+      "mode": "100644",
+      "path": "classification.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "5656d3c71b9b10bf98f0d006b20ce3cbc8fecc58b71c932fd3b75d92693cad6c",
+      "source_blob": "e5d368d3c2993dc40257599dd1ad5ff1a0391758"
+    },
+    {
+      "bytes": 16103,
+      "mode": "100644",
+      "path": "embedded.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "11e88505b72ddc9ee250a31b81c4148f37a3c9fb33766b435e2f6c96374db170",
+      "source_blob": "3854a8a22d94facd639aa4bd6c0b1a761213f795"
+    },
+    {
+      "bytes": 567,
+      "mode": "100644",
+      "path": "flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 2629,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
+      "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
+    },
+    {
+      "bytes": 10772,
+      "mode": "100644",
+      "path": "gluing.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "8e317f81e3dcb43423e55d265577ef326e655a640f9cb350eb8a61ec5126f36c",
+      "source_blob": "9376922e3559e18a7246d18f32f142910af23844"
+    },
+    {
+      "bytes": 458523,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "c36eb8f065b76fbd634f1dbf0779236d3f71a3f555bec9a6234950dc4fdd30d9",
+      "source_blob": "b90fabc460c6ff9a55d6fd64086e455b39e6a46a"
+    },
+    {
+      "bytes": 4219,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "6f650924718ebcad60f772b1a9ebccd7329b5cfd795b28b8b81dbc6a1293bd82",
+      "source_blob": "c9252d7ba851c3d461203727ee05f52e81b71334"
+    },
+    {
+      "bytes": 17647,
+      "mode": "100644",
+      "path": "projective.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "444d16a50dfb70abc9c195fba5889e4ff9384a846850659af63d8233c24b4e3a",
+      "source_blob": "e2a2bc1e2bef6594d4c711c71cbf0904f520240a"
+    },
+    {
+      "bytes": 15438,
+      "mode": "100644",
+      "path": "reconstruction.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "449be16bf76df792c8c3932a4bc8ce1782e93bbebfb174511d93fa70b10a0b17",
+      "source_blob": "0435c49a61c847740b853e4a3dd4a9ef605614d6"
+    },
+    {
+      "bytes": 1405,
+      "mode": "100644",
+      "path": "verification/build.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "5f08c91ec9fe3172fd1dcfde3e1b1bd8d509a2bdd2559f9aa265ec5647bc0e2c",
+      "source_blob": "c9e1cbb5c2d6d55cd69c7d90ef30603aef505f7c"
+    }
+  ],
+  "github": "tavisrudd/symplectic-graph-reconstruction",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "symplectic-graph-reconstruction",
+  "schema_version": 1
+}

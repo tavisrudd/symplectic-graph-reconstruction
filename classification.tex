@@ -1,0 +1,108 @@
+\section{Separating and counting the graphs}\label{sec:classes}
+
+\subsection{The two rings}
+\begin{corollary}\label{cor:rings}
+For every $n\ge2$, in each of the two constructions the graphs over
+$k[\epsilon]/(\epsilon^2)$ and $W_2(k)$ are nonisomorphic.
+\end{corollary}
+\begin{proof}
+The common-neighbour counts agree. Theorem~\ref{thm:iso} asks whether
+changing the origin in every fibre can absorb the digit of the pairing.
+To rule this out it suffices to show $f_{\rm Sp}\notin B$.
+Suppose $f_{\rm Sp}=\Phi_h$. For independent $x,y$ put
+$L=\langle x,y\rangle$, with no orthogonality assumption on $x,y$.
+For every $t\in L^\perp$, take the equation at $(t,x+y)$ and subtract
+the equations at $(t,x)$ and $(t,y)$. Bilinearity over $W_2(k)$ gives
+\[
+ -\omega\big(t,\partial([x]+[y]-[x+y])\big)
+ =\omega\big(t,h(x+y)-h(x)-h(y)\big).
+\]
+Thus modulo $L$ the negative carry is the defect of $h$ on every line.
+Lemma~\ref{lem:carry-nonzero} rules this out already in three coordinates.
+Its proof uses only the height calculation just before it.
+\end{proof}
+
+\subsection{The extra parameter in characteristic two}
+Suppose $p=2$. Choose a quadratic form $Q$ with polar form $\omega$
+and a bilinear form $A$ with $A(x,x)=Q(x)$. Put
+\[
+ R(x,y)=\sqrt{Q(x)}\sqrt{Q(y)}+A(x,y).
+\]
+The square roots are unique. For example take $Q(a,b)=a\cdot b$ and
+$A((a,b),(c,e))=a\cdot e$ in the two coordinate halves.
+Here is the algebraic input to the classification.
+
+\begin{theorem}\label{thm:embedded}
+For $n\ge3$ we have
+\[
+ Z_{\rm emb}=
+ \begin{cases}
+ B\oplus k f_{\rm Sp} & (p\ne2),\\
+ B\oplus k f_{\rm Sp}\oplus k R & (p=2).
+ \end{cases}
+\]
+The height map $\Phi:h\mapsto\Phi_h$ has kernel of dimension $n(2n+1)$.
+In characteristic two the class of $R$ modulo $B$ is independent of
+$Q,A$. For the quadratic form
+$\widehat Q=\sum_{i=1}^n X_i X_{i+n}+Z^2$ over $W_2(k)$ the digit
+$f_{\rm O}$ of its polar pairing on singular lifts, defined in
+\S\ref{emb:section}, satisfies $f_{\rm O}\equiv f_{\rm Sp}+R\bmod B$.
+\end{theorem}
+
+The last statement concerns a choice of lifts of residue points.
+We make no identification of the vertex set with the whole quadric.
+We prove the theorem in \S\ref{emb:section}, using the projective
+calculation of \S\S\ref{sec:projective} and~\ref{aff:plane}.
+
+There is a direct way to detect the exceptional coefficient.
+In characteristic two, for $f=a f_{\rm Sp}+b R+\Phi_h$ and a nonisotropic line, the count is
+exactly $2q$ if $b\ne0$, versus $q(q+1)$ if $b=0$. For $\alpha\beta\ne0$ the extra term up to
+sign is $b\sqrt{\alpha\beta\omega(x,y)}\sqrt{Q(t)}$, nonlinear because $L^\perp$ is
+nondegenerate of dimension at least two. Thus the graph detects the exceptional coefficient's
+vanishing without recovering coordinates.
+Indeed the calculation for the two rings shows that the carry and
+height terms give linear functions of $t$ even on these lines.
+
+\subsection{The action on the coefficients}
+On the quotient by $B$, transport acts on the coefficients of the two displayed generators by
+$\tau$ alone. Here are the checks.
+
+
+Write $g=M\tau$. Take any invertible lift $\widetilde M$ over the length-two Witt ring. With
+$J$ the standard symplectic matrix, let $E$ be the digit of $\widetilde M^tJ\widetilde
+M-[m]J$. For $u=gx$ define $H$ by $\widetilde M[\tau x]=[u]+p\widetilde{H(u)}$. Here the
+digit sends $p[c]$ to $c$. Thus $H$ is homogeneous and the field automorphism acts on digits
+by $\tau$. Evaluate the same lifted pairing by expanding either the vectors or the matrix.
+For $v=gy$, $x\perp y$, this gives
+  \[
+  f_{\rm Sp}(u,v)+\Phi_H(u,v)
+   =m\tau(f_{\rm Sp}(x,y))+(M^{-1}u)^t E(M^{-1}v).
+  \]
+The matrix difference is alternating over the ring, hence so is $E$, even in characteristic
+two. Write the resulting alternating matrix as $U-U^t$ with $U$ triangular. Taking
+$\omega(Tu,v)=u^tUv$ gives this term as $\Phi_T$. Thus $g_*[f_{\rm Sp}]=[f_{\rm Sp}]$.
+
+In characteristic two use $Q'(gx)=m\tau Q(x)$ and $A'(gx,gy)=m\tau A(x,y)$. They are
+admissible for $\omega$ and the product of the two square roots picks up $m$. Apply the
+choice independence of Theorem~\ref{thm:embedded}. Thus $g_*[R]=[R]$.
+
+By Theorem~\ref{thm:iso} we can also multiply all coefficients by a common
+nonzero scalar. For $n\ge3$ the isomorphism types passing
+\eqref{eq:test} therefore have the following representatives in each family.
+\[
+\begin{array}{ll}
+p\ne2 & 0,\ f_{\rm Sp},\\
+p=2 & 0,\ R,\ f_{\rm Sp}+tR\quad
+       (t\text{ runs over representatives of Frobenius orbits in }k).
+\end{array}
+\]
+Every field automorphism occurs by entrywise transport. For $q=2^j$
+the $i$th power of Frobenius fixes $2^{\gcd(i,j)}$ elements, giving
+the count in Theorem~\ref{thm:recognition} by orbit counting.
+In particular the four binary types are $0,f_{\rm Sp},R,f_{\rm Sp}+R$.
+
+The kernel of the graph automorphism action on residue points has size $q^{n(2n+1)}$ for a
+nonzero class, and $q-1$ times that for zero. Indeed the isomorphism equation fixes the
+scalar to one for a nonzero class, and for each admissible scalar the solutions form a torsor
+under $\ker\Phi$. The image is exactly the stabilizer in the projective semisimilitude group
+of the projectivized class, with all elements allowed at zero.

@@ -1,0 +1,366 @@
+\section{Projective words and exterior checks}
+\label{sec:projective}
+
+A word records how a projective line lifts, up to a linear change
+on that line. The ring models belong to the classical geometry of
+Hjelmslev spaces. For the higher-rank coordinatization theorem see
+L\"uck \cite[(3.14) and Satz~4]{Luck}. We give an elementary argument
+with the point and line coordinates fixed. In the plane it will extract
+a scalar from powers of translations. For the classical restrictions on
+translation groups of uniform Hjelmslev planes see
+Drake \cite[Theorem~2.6]{Drake}.
+
+\subsection{Line defects and the carry}
+
+Let $k=\F_q$ have characteristic $p$, and let $V$ be an $r$-dimensional
+$k$-space. Lines and planes in $\PG(V)$ are represented by two- and
+three-dimensional vector subspaces of $V$, respectively. For $k$-spaces
+$L$ and $M$, let $Q(L;M)$ be the space of degree-one homogeneous maps
+$g\colon L\to M$, modulo the linear maps. Here homogeneity means
+$g(tx)=tg(x)$ for all $t\in k$, including $t=0$. Write
+\[
+  \Delta g(x,y)=g(x+y)-g(x)-g(y).
+\]
+This defect is zero on dependent pairs. For a line $L$ with basis $u,v$,
+each class in $Q(L;M)$ has a unique representative vanishing at $u,v$,
+obtained by subtracting the linear interpolant of the two values. The
+values of this representative at $u+cv$, for $c\in k^\times$, determine
+it by homogeneity. Thus the defects $\Delta g(u,cv)$ identify $Q(L;M)$
+with $M^{q-1}$.
+
+The space of projective words and its subspace of coboundaries are
+\[
+  E_V=\bigoplus_{\dim L=2} Q(L;V/L),
+  \qquad C_V=\im\delta.
+\]
+A point height is a homogeneous assignment $h(x)\in V/\langle x\rangle$
+for $x\ne0$, extended by zero at the origin. The map $\delta$ sends $h$
+to the classes of $x\mapsto h(x)\bmod L$ on each line $L$. We write
+$E_r,C_r$ for these spaces on $k^r$. The defect $d(x,y)$ of a word
+$d\in E_V$ is the defect of its block on $L=\langle x,y\rangle$ for
+independent $x,y$, and takes values in $V/L$.
+
+For a plane $P$ let $\delta_0^P$ send a homogeneous scalar map on $P$
+to its classes on the lines of $P$. An exterior check at $P$ and
+$a\in\ann(P)\subseteq V^*$ requires that $a\circ d|_P$ belong to
+$\im\delta_0^P$. The contraction is well defined on $V/L$ for every
+$L\subseteq P$. Write $\mathrm{ext}_V$ for the linear map collecting
+these contractions modulo $\im\delta_0^P$, and $\mathrm{ext}_r$ for the map
+on $k^r$. Each coboundary passes the checks, because $a\circ h$ is a
+homogeneous scalar primitive on $P$.
+
+Fix coordinates and write $[x]$ for the coordinatewise Teichm\"uller
+lift to $W_2(k)$. The kernel of reduction is the square-zero ideal
+$pW_2(k)$, and we use the digit $\partial(p\tilde x)=x$, where
+$\tilde x$ is any lift of $x$. The digit is additive and satisfies
+$\partial(bz)=\bar b\,\partial(z)$ for $z\in pW_2(k)$ and $b\in W_2(k)$.
+On a line $L$ with basis $u,v$, define the carry block $\kappa_L$ by the
+homogeneous representative
+\[
+  su+tv \longmapsto
+     \partial\bigl([s][u]+[t][v]-[su+tv]\bigr)\pmod L .
+\]
+Multiplicativity of the Teichm\"uller lift gives homogeneity. In taking
+the defect on two vectors of $L$, the carries of the two scalar
+coordinates multiply $u,v$ and vanish modulo $L$. The result is
+\begin{equation}
+  \kappa(x,y)=\partial\bigl([x]+[y]-[x+y]\bigr)\pmod{\langle x,y\rangle}.
+  \label{eq:projective-carry}
+\end{equation}
+In particular the block is independent of the basis of $L$. For
+$a\in\ann(P)$, lift $a$ to a row $\tilde a$ over $W_2(k)$. On $P$ the
+scalar map $x\mapsto-\partial(\tilde a[x])$ is defined and homogeneous.
+Its defect is $a\circ\kappa|_P$ by \eqref{eq:projective-carry}, so the
+carry passes every exterior check.
+
+For an injection $i\colon U\to V$ with retraction $\pi\colon V\to U$,
+the internal projection of a word on $V$ to $U$ pulls back the inputs by
+$i$ and applies $\pi$ to the values. On a line $L\subseteq U$ the value
+map is $V/iL\to U/L$. Internal projection sends a coboundary to the
+coboundary of the projected height. In particular, for
+$V=U\oplus\langle e\rangle$ write $d^{U,e}$ for projection along $e$
+of the blocks on lines in $U$.
+
+To compare carries in different coordinates, lift the matrix of $i$
+to $\tilde i$ and put $b_i(x)=\partial(\tilde i[x]-[ix])$. This map is
+homogeneous, since $[tx]=[t][x]$ and
+$\partial([t]z)=t\partial(z)$. For independent $x,y\in U$, substitution
+into \eqref{eq:projective-carry} gives
+\begin{equation}
+  \pi\kappa_V(ix,iy)
+  =\kappa_U(x,y)+\Delta(\pi b_i)(x,y)\pmod{\langle x,y\rangle}.
+  \label{eq:projective-coordinate-change}
+\end{equation}
+Indeed the three lifted input terms contribute
+$-b_i(x)-b_i(y)+b_i(x+y)$ in addition to the digit of
+$\tilde i([x]+[y]-[x+y])$. Thus the carry class is intrinsic and pulls
+back to the carry class under internal projection. For a coordinate
+inclusion with coordinate projection, the coordinate matrix lift gives
+$b_i=0$, so the identity holds for the words themselves. For
+$g\in\GL(V)$ the action used here is transport of a block by $g$ on its
+values and by $g^{-1}$ on its inputs. The map $\delta$ is equivariant
+for this action and the corresponding transport of point heights.
+
+\begin{theorem}
+\label{thm:projective}
+For every finite field $k$ and every $r\ge4$,
+\[
+  \ker(\mathrm{ext}_r)= C_r\oplus k\kappa .
+\]
+\end{theorem}
+
+The proof completes a word by first integrating its scalar contractions.
+If its internal projection to a hyperplane is a coboundary, the scalar
+contractions let us remove the blocks on that hyperplane and then integrate
+the remaining blocks using lines through a complementary point. In
+dimension four, projection between planes forces the internal class to
+be invariant under the affine group of a plane. Theorem~\ref{thm:plane}
+identifies these invariant classes.
+
+\subsection{The kernel on point heights}
+
+\begin{lemma}
+\label{lem:heightkernel}
+For $r\ge3$, a height $h$ lies in $\ker\delta$ if and only if
+$h(x)=Ax\bmod\langle x\rangle$ for some $A\in\End(V)$. The map $A$
+is unique modulo scalars.
+\end{lemma}
+
+\begin{proof}
+Linear maps give zero word. Conversely, choose a basis $e_1,\dots,e_r$
+and subtract the height of a linear map taking $e_i$ to a representative
+of $h(e_i)$. We then have $h(e_i)=0$. Represent the normalized height
+by a homogeneous map $H\colon V\to V$, choosing one lift per projective
+point. The condition $\delta h=0$ says that
+$\Delta H(x,y)\in\langle x,y\rangle$ for independent $x,y$.
+Splitting off a nonzero coordinate and inducting on the size of the
+support of $x$ shows that $H(x)$ lies in the span of the coordinate
+vectors in that support.
+
+For $i\ne j$ and $x_i x_j\ne0$, the difference
+$H_i(x)/x_i-H_j(x)/x_j$ is unchanged by adding a multiple of $x$
+to the representative. It depends only on $s=x_j/x_i$. Indeed, split
+$x$ into $x_i e_i+x_j e_j$ and the remaining coordinates. If the
+remainder is nonzero, its height has zero $i,j$ coordinates, and the
+line defect adds the same scalar to both ratios. Homogeneity on
+$\langle e_i,e_j\rangle$ now gives the assertion. Denote the difference
+by $F_{ij}(s)$. At a vector with coordinates $1,s,st$ in distinct
+positions $i,j,\ell$, subtraction of the ratios gives
+\[
+  F_{i\ell}(st)=F_{ij}(s)+F_{j\ell}(t)
+  \qquad (s,t\in k^\times).
+\]
+Subtract the diagonal map with diagonal entries $H_i(e_1+\cdots+e_r)$.
+This makes every $F_{ij}(1)$ zero. Setting each argument in turn to
+$1$ now makes the three functions in the displayed identity equal.
+The common function is a homomorphism $k^\times\to(k,+)$ and must
+vanish because $q-1$ is prime to $p$. Every ordered pair belongs to
+such a triple. All the ratios on the support of each $x$ are therefore
+equal, so the remaining height is zero. Finally, an endomorphism
+inducing zero height preserves each coordinate point and each point
+$\langle e_i+e_j\rangle$. It is diagonal by the first condition and
+scalar by the second.
+\end{proof}
+
+\begin{lemma}\label{lem:carry-nonzero}
+For $r\ge3$ the carry word $\kappa$ does not belong to $C_r$.
+\end{lemma}
+
+\begin{proof}
+Project to a
+coordinate three-space along its coordinate complement. This sends
+coboundaries to coboundaries and $\kappa$ to $\kappa_3$. If
+$\kappa_3=\delta h$, the height defect vanishes on pairs with disjoint
+coordinate supports by \eqref{eq:projective-carry}. The proof of
+Lemma~\ref{lem:heightkernel} only uses such pairs, so $h$ comes from a
+linear map. But on $x=e_1+e_3$, $y=e_2+te_3$, the carry is the digit of
+$[1]+[t]-[1+t]$ times $e_3$ modulo $\langle x,y\rangle$, which misses
+$e_3$. That digit is nonzero for some $t\in\F_p$, since summing
+$[1]+[t]-[1+t]$ over $t\in\F_p$ gives $p[1]\ne0$. This contradicts
+$\delta h=0$.
+\end{proof}
+
+\subsection{Scalar integration and the hyperplane step}
+
+\begin{lemma}
+\label{lem:projective-integration}
+Let $W,M$ be $k$-spaces. Suppose a family of classes in $Q(L;M)$,
+one for each line $L\subseteq W$, is induced on every plane of $W$
+by a homogeneous map to $M$. Then it is induced by a single
+homogeneous map $W\to M$.
+\end{lemma}
+
+\begin{proof}
+Let $c(x,y)\in M$ be the given defect on independent pairs and zero
+on dependent pairs. This is symmetric and satisfies
+\[
+ c(x,y)+c(x+y,z)=c(y,z)+c(x,y+z).
+\]
+If $x,y,z$ span a plane, all terms are defects of its primitive.
+If they span a line, all terms are defects of a representative on
+that line. In dimension at most one the terms vanish. Thus the rule
+\[
+  (x,a)+(y,b)=(x+y,a+b+c(x,y))
+\]
+defines an abelian group on $W\times M$ with zero $(0,0)$ and inverse
+$(-x,-a)$ for $(x,a)$. The rule $t(x,a)=(tx,ta)$ distributes over this
+sum by homogeneity of the defect. It distributes over addition of
+scalars because $c(sx,tx)=0$. The scalar identity and multiplicative
+law hold componentwise, so $W\times M$ is a $k$-space for these
+operations. Its projection to $W$ has a linear section $x\mapsto(x,g(x))$.
+Linearity gives $\Delta g=c$, which recovers every block.
+\end{proof}
+
+In particular, if $d$ passes the exterior checks and $a\ne0$, the
+scalar word $a\circ d$ on the lines of $\ker a$ has a homogeneous
+primitive on all of $\ker a$. If $V=U\oplus\langle e\rangle$, then
+$d^{U,e}$ passes the exterior checks in $U$. In fact, every functional
+on $U$ annihilating a plane in $U$ extends to one on $V$ annihilating
+that plane by setting its value at $e$ to zero.
+
+\begin{proposition}
+\label{prop:projective-hyperplane}
+Let $\dim V\ge4$ and $V=U\oplus\langle e\rangle$. Suppose
+$d\in\ker(\mathrm{ext}_V)$ and $d^{U,e}\in C_U+k\kappa_U$. Then
+$d\in C_V+k\kappa_V$.
+\end{proposition}
+
+\begin{proof}
+Use coordinates adapted to $U$ and $e$, which is allowed by
+\eqref{eq:projective-coordinate-change}. Subtract the carry
+multiple and a coboundary whose heights are the prescribed internal
+heights on $U$ and zero off $U$. Now $d^{U,e}=0$.
+Let $\varepsilon|_U=0$ and $\varepsilon(e)=1$. Apply
+Lemma~\ref{lem:projective-integration} to the scalar word
+$\varepsilon\circ d$ on $U$. Subtract the coboundary of $ge$, where
+$g$ is the scalar primitive on $U$ extended by zero off $U$. The
+internal projection and the contraction by $\varepsilon$ now both
+vanish on each $U$-line, so $d$ vanishes there.
+
+Each projective point off $U$ other than $\langle e\rangle$ lies on
+exactly one line through $e$. On such a line $\langle e,u\rangle$,
+$u\in U$, represent its block by the homogeneous map vanishing at
+$e,u$. At every other point of the line lift the representative
+from $V/\langle e,u\rangle$ to the point-height quotient, extending
+homogeneously. The resulting coboundary cancels all blocks on lines
+through $e$ and vanishes on $U$-lines.
+
+For a plane $K$ and $a\in\ann(K)$, let $g$ be a primitive of
+$a\circ d|_K$. Its restriction to $K\cap U$ is linear, since the
+blocks there vanish. Subtract a linear functional on $K$ extending
+that restriction. If $e\in K$, also prescribe its value at $e$ to
+be $g(e)$ before the subtraction. The two prescriptions are compatible
+since $e\notin U$. The resulting primitive vanishes on $K\cap U$
+and, when $e\in K$, at $e$.
+
+Consider a line $M$ neither in $U$ nor through $e$ and put
+$P=M+\langle e\rangle$. For each $a\in\ann(P)$ the normalized
+primitive vanishes on every line of $P$ through $e$. On each such
+line it is linear and vanishes at $e$ and at the intersection with
+$U$. These lines cover $P$, so $a\circ d_M=0$.
+The common kernel of the functionals induced by $\ann(P)$ on $V/M$
+is $P/M=k(e\bmod M)$. Apply this to the unique representative of
+$d_M$ vanishing at a basis of $M$. All its values lie in this common
+kernel. Hence $d_M=f_M(e\bmod M)$ for a unique $f_M\in Q(M;k)$.
+Set $f_M=0$ for lines in $U$.
+
+On any plane $P'$ missing $e$, choose $a\in\ann(P')$ with $a(e)=1$.
+The normalized primitive for $a$ induces $f_M$ on each line of $P'$
+and vanishes on $P'\cap U$. For independent $u,u'\in U$ put
+$D(u,u')$ equal to the defect of $f$ at $(e+u,u'-u)$ on their line.
+This line lies in a plane missing $e$ obtained by adjoining a vector
+of $U$ outside $\langle u,u'\rangle$. On any such plane with
+primitive $g$ we have
+\[
+  D(u,u')=g(e+u')-g(e+u)-g(u'-u)=g(e+u')-g(e+u).
+\]
+In particular $D$ is antisymmetric, using the same plane for the two
+orientations. For three independent vectors in $U$, their translates
+by $e$ span a plane missing $e$, so the sum of $D$ around the triangle
+is zero. For a triangle of pairwise independent vectors spanning a
+two-space, split the triangle through a vertex outside that two-space.
+The three resulting triangles have independent vertices, and the added
+edges cancel. This uses $\dim U\ge3$.
+
+The graph of independent pairs on $U\setminus\{0\}$ is connected
+and complete multipartite with one-spaces as parts. A chordless
+cycle of length at least five would force the third and fourth
+vertices both to lie in the part of the first, contrary to their
+adjacency. A chordless four-cycle alternates between two parts and
+splits into triangles by joining it to a vertex in a third part.
+Splitting cycles along chords now shows that the sum of $D$ along
+every cycle is zero. Integrating along paths from a fixed vertex
+gives a potential $\alpha$ with $D(u,u')=\alpha(u')-\alpha(u)$.
+
+Define a homogeneous scalar map $A$ on $V$ by setting it to zero on
+$U$ and $\langle e\rangle$, and setting
+$A(s(e+u))=s\alpha(u)$ for $s\ne0$ and $u\in U\setminus\{0\}$.
+Every remaining line has a basis $e+u,v$ with $u,v\in U$ independent.
+For $c\in k^\times$ the edge $(u,u+cv)$ gives
+$\Delta A(e+u,cv)=D(u,u+cv)$, the corresponding defect of $f_M$.
+These defects determine the block, so $\delta(Ae)$ equals $d$
+there. It vanishes on $U$-lines by the value of $A$ there and on
+lines through $e$ because $e$ lies in the line. This accounts for
+every block of the normalized word.
+\end{proof}
+
+\subsection{Perspectivities and completion of the proof}
+
+Suppose $\dim V=4$ and $d$ passes the exterior checks. For each plane
+$U$, write $\rho_U(d)=[d^{U,e}]\in E_U/C_U$ with $e\notin U$.
+This is independent of the complementary point. To see this,
+normalize $\varepsilon\in\ann(U)$ by $\varepsilon(e)=1$ and rescale
+a second complement to $e'=e+u_0$ with $u_0\in U$. The projection
+along $e$ minus the projection along $e'$ is
+$x\mapsto\varepsilon(x)u_0$. If $g$ is the scalar
+primitive of $\varepsilon\circ d$ on $U$, the difference of the
+internal words is therefore $\delta_U(gu_0)$. Also, $\rho_U$
+annihilates every coboundary by the internal projection formula.
+
+Let $U,U'$ be planes and $e\notin U\cup U'$. The projection
+$\pi\colon U'\to U$ along $e$ is an isomorphism, called a
+perspectivity here. Subtract a coboundary so that $d$ vanishes on
+the lines through $e$, by the construction in
+Proposition~\ref{prop:projective-hyperplane}. This subtraction
+preserves both internal classes. For a line $L'\subseteq U'$ put
+$L=\pi L'$ and $K=L+\langle e\rangle=L'+\langle e\rangle$.
+Choose a nonzero $a\in\ann(K)$ and normalize its primitive $g$ on
+$K$ by subtracting a linear functional so that $g(e)=0$.
+The restriction of $g$ to each line through $e$ is linear, since
+its defect there is zero. Hence $g(x+se)=g(x)$ for $x\in L$, $s\in k$.
+The functional $a$ identifies both $U/L$ and $U'/L'$ with $k$:
+each plane meets $K$ exactly in the indicated line. These
+identifications commute with $\pi$ since $a(e)=0$. Thus the two
+projected blocks correspond under $\pi$, and we obtain
+\[
+  \rho_{U'}(d)=\pi^*\rho_U(d).
+\]
+Here $\pi^*$ pulls inputs back by $\pi$ and values back by
+$\pi^{-1}$.
+
+To see which automorphisms of $U$ this permits, choose $e_1\notin U$
+and $t\in U^*$ nonzero, and let $U'$ be the graph
+$\{x+t(x)e_1:x\in U\}$. For $v\in U$ with $1-t(v)\ne0$ set
+$e_2=e_1+v$. Both $e_1,e_2$ lie outside $U$ and $U'$. Write $\pi_i$
+for projection $U'\to U$ along $e_i$. Then
+\[
+  (\pi_2\pi_1^{-1})(x)=x-t(x)v .
+\]
+Naturality for both projections implies invariance of $\rho_U(d)$
+under this automorphism. Taking $t$ to be a coordinate functional,
+with $v$ a multiple of another coordinate vector, gives each
+elementary coordinate addition. Taking $v$ a multiple of the
+coordinate vector dual to $t$ gives each nonzero coordinate
+rescaling. These maps generate $\GL(U)$ by row elimination.
+In particular $\rho_U(d)$ is fixed by the subgroup $\AGL_2(k)$
+acting on a plane with a chosen affine chart, via the matrices
+$\left(\begin{smallmatrix}B&b\\0&1\end{smallmatrix}\right)$.
+Theorem~\ref{thm:plane} therefore gives
+$\rho_U(d)\in k[\kappa_U]$, and
+Proposition~\ref{prop:projective-hyperplane} proves
+$\ker(\mathrm{ext}_4)=C_4+k\kappa$.
+
+For $r>4$, projection to a hyperplane preserves the exterior checks.
+Induction and Proposition~\ref{prop:projective-hyperplane} then give
+$\ker(\mathrm{ext}_r)=C_r+k\kappa$. Directness follows from
+Lemma~\ref{lem:carry-nonzero}. This proves Theorem~\ref{thm:projective}.

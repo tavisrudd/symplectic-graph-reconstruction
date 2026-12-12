@@ -1,0 +1,379 @@
+\section{From isotropic lines to projective lines}\label{emb:section}
+
+We prove Theorem~\ref{thm:embedded}. Let $V=k^d$ with $d=2n$ and
+$n\geq 3$, in symplectic coordinates. A line will mean the two-dimensional
+vector space representing a projective line. The defining test for
+$Z_{\rm emb}$ concerns totally isotropic lines. To apply the projective
+theorem we need the same test on every line. The link is that we can
+take differences of a pair function in either order. This gives a test
+on a nonsingular line by using isotropic lines in its perpendicular.
+In characteristic two it leaves one coefficient undetermined, which we
+can read off from two perpendicular hyperbolic pairs.
+
+\subsection{Line defects}
+
+Write $\Delta_{x,y}g=g(x+y)-g(x)-g(y)$. For a basis $x,y$ of a line
+$L$, put
+\[
+ G^f_{x,y}(t)=f(t,x+y)-f(t,x)-f(t,y),\qquad t\in L^\perp .
+\]
+The test on $L$ asks that $G^f_{x,y}$ be linear for every basis.
+For a fixed basis $x,y$ it suffices to test $G^f_{x,cy}$ for
+$c\in k^\times$. Indeed, for $w=ax+by$ subtract the linear interpolant
+in the second argument to obtain
+\begin{equation}\label{emb:interpolation}
+ f(t,w)-a f(t,x)-b f(t,y)
+ =
+ \begin{cases}
+ aG^f_{x,(b/a)y}(t) & ab\ne 0,\\
+ 0 & ab=0.
+ \end{cases}
+\end{equation}
+Every defect on $L$ is a difference of three such remainders, since
+the interpolant cancels. Write $Z_{\rm all}$ for the subspace of
+$Z_{\rm emb}$ passing the test on every line.
+
+Both $\Phi_h$ and $f_{\rm Sp}$ belong to $Z_{\rm all}$. Alternation
+of the two symplectic forms gives antisymmetry and zero diagonal.
+The height formula is independent of representatives on orthogonal
+pairs, and $[sx]=[s][x]$ gives homogeneity for the lifted formula.
+For $t\in L^\perp$ we have
+\begin{align}
+ G^{\Phi_h}_{x,y}(t)
+   &=\omega\bigl(t,h(x+y)-h(x)-h(y)\bigr),\label{emb:height-defect}\\
+ G^{f_{\rm Sp}}_{x,y}(t)
+   &=\omega\bigl(t,\partial([x+y]-[x]-[y])\bigr).\label{emb:carry-defect}
+\end{align}
+In the first formula we may take any height representatives, since
+the changes lie in $L$. In the second, the difference of lifts lies
+in the digit ideal, so pairing it with $[t]$ and taking the digit
+uses only the reduction $t$ in the first argument.
+
+Suppose $p=2$. Write $r(x)=\sqrt{Q(x)}$, where $Q$ has polar form
+$\omega$, and take $A$ bilinear with $A(x,x)=Q(x)$. The inverse of
+squaring on $k$ is a field automorphism. Hence $r$ is homogeneous of
+degree one and $\Delta_{x,y}r=\sqrt{\omega(x,y)}$. The function
+$R(x,y)=r(x)r(y)+A(x,y)$ vanishes on the diagonal, and
+$R(x,y)+R(y,x)=\omega(x,y)$ vanishes on orthogonal pairs. Its defect is
+\begin{equation}\label{emb:quadratic-defect}
+ G^R_{x,y}(t)=r(t)\sqrt{\omega(x,y)} .
+\end{equation}
+In particular $R\in Z_{\rm emb}$.
+
+\subsection{Additivity on orthogonal pairs}
+
+\begin{lemma}\label{emb:scalar}
+Let $U$ be a nondegenerate symplectic space of dimension at least four.
+Suppose $g:U\to k$ is homogeneous of degree one and additive on
+orthogonal pairs. In odd characteristic $g$ is linear. In characteristic
+two, for any quadratic form $Q_U$ with polar form $\omega|_U$, there
+are a unique linear form $\ell$ and a unique $C\in k$ with
+$g=\ell+C\sqrt{Q_U}$.
+\end{lemma}
+
+\begin{proof}
+Split $U$ into mutually perpendicular hyperbolic planes $H_i$.
+Orthogonal additivity gives $g(\sum_i u_i)=\sum_i g(u_i)$ for
+$u_i\in H_i$. Take $u,v\in H_i$ and choose $u',v'\in H_j$, $j\ne i$,
+with $\omega(u',v')=-\omega(u,v)$. Such a pair exists for each
+prescribed pairing by scaling one member of a hyperbolic basis.
+The vectors $u+u'$ and $v+v'$ are orthogonal. Evaluating $g$ on their
+sum first by this pair and then by the two planes gives
+\[
+ \Delta_{u,v}g=-\Delta_{u',v'}g .
+\]
+Keeping the second pair fixed shows that the defect on $H_i$ depends
+only on $a=\omega(u,v)$. Denote it by $b_i(a)$. We have
+$b_i(a)=-b_j(-a)$ and $b_i(s^2a)=s b_i(a)$ by homogeneity.
+
+In odd characteristic $s=-1$ gives $b_i=0$. In characteristic two
+all the $b_i$ agree, and taking $a=1$ gives $b_i(t)=C\sqrt t$ for
+$C=b_i(1)$. Thus in the latter case subtracting $C\sqrt{Q_U}$ kills
+the defect on every $H_i$ and preserves orthogonal additivity.
+In either case the resulting function is linear on each summand and
+hence on $U$. A hyperbolic pair has $\sqrt{Q_U}$-defect one, which
+proves uniqueness.
+\end{proof}
+
+\begin{proposition}\label{emb:extension}
+In odd characteristic $Z_{\rm emb}=Z_{\rm all}$. In characteristic
+two $Z_{\rm emb}=Z_{\rm all}\oplus kR$.
+\end{proposition}
+
+\begin{proof}
+Let $f\in Z_{\rm emb}$. If $L=\langle x,y\rangle$ and
+$M=\langle u,v\rangle$ are perpendicular lines, then
+\begin{equation}\label{emb:mixed}
+ \Delta_{u,v}G^f_{x,y}=-\Delta_{x,y}G^f_{u,v}.
+\end{equation}
+Indeed the two differences act on separate arguments and commute.
+Interchanging the arguments gives the minus sign by antisymmetry.
+All nine values are defined, since every vector of $M$ is orthogonal
+to every vector of $L$.
+
+Let $L$ be nonsingular, so $L^\perp$ is nondegenerate of dimension
+$2n-2\geq4$. For independent orthogonal $u,v\in L^\perp$ the line
+$M$ is totally isotropic. Thus $G^f_{u,v}$ is linear on $M^\perp$,
+which contains $L$, and the right side of \eqref{emb:mixed} vanishes.
+Dependent pairs give zero defect by homogeneity. Lemma~\ref{emb:scalar}
+now applies to $G^f_{x,y}$ on $L^\perp$. This proves the assertion
+in odd characteristic, since every line is either nonsingular or
+totally isotropic.
+
+In characteristic two the lemma gives
+\[
+ G^f_{x,y}=\ell_{x,y}+c_{x,y}r|_{L^\perp}
+\]
+with $\ell_{x,y}$ linear. If $M$ is also nonsingular,
+\eqref{emb:mixed} becomes
+\[
+ c_{x,y}\sqrt{\omega(u,v)}=c_{u,v}\sqrt{\omega(x,y)} .
+\]
+Consequently $c_{x,y}/\sqrt{\omega(x,y)}$ is independent of the basis
+of $L$, by comparison with one fixed hyperbolic pair in $L^\perp$.
+Its value agrees on perpendicular nonsingular lines.
+
+To see that the value is global, first take nonsingular lines $L,N$
+meeting in a nonzero vector. Their common perpendicular has codimension
+at most one in $L^\perp$. A hyperplane in a nondegenerate symplectic
+space is the perpendicular of a point and has that point as radical.
+Thus the common perpendicular has form rank at least $2n-4\geq2$ and
+contains a nonsingular line perpendicular to both. For arbitrary $L,N$
+take nonzero $x\in L$, $y\in N$ and choose $z$ outside
+$x^\perp\cup y^\perp$. This is possible even over $\F_2$. For
+distinct hyperplanes, choose in each a vector outside the other.
+Their sum lies in neither hyperplane. Now consecutive lines in
+\[
+ L,\quad \langle x,z\rangle,\quad \langle z,y\rangle,\quad N
+\]
+are nonsingular and meet nontrivially. The preceding argument gives
+one value $\gamma$ on all nonsingular lines.
+
+By \eqref{emb:quadratic-defect}, $f-\gamma R$ belongs to $Z_{\rm all}$.
+For perpendicular hyperbolic pairs with
+$\omega(x,y)=\omega(u,v)=1$, the functional
+$f\mapsto\Delta_{u,v}G^f_{x,y}$ vanishes on $Z_{\rm all}$ and takes
+the value one on $R$. This proves directness.
+\end{proof}
+
+\subsection{The projective word of a pair function}
+
+For $f\in Z_{\rm all}$ each defect is a linear form on $L^\perp$.
+The symplectic pairing gives an isomorphism
+\[
+ V/L\longrightarrow (L^\perp)^*,\qquad
+ D\longmapsto \omega(\,\cdot\,,D)|_{L^\perp},
+\]
+since $(L^\perp)^\perp=L$ and both spaces have dimension $d-2$.
+We use it to assemble the defects into a projective word in the sense
+of Theorem~\ref{thm:projective}.
+
+A word assigns to each line $L$ a homogeneous map $L\to V/L$ of
+degree one, taken modulo linear maps. Its defect at a basis $x,y$ of
+$L$ is the difference $\Delta_{x,y}$ of any representative. For the
+word $w_f$, choose a basis $x,y$ on each $L$ and define the
+representative $m_L$ by
+\[
+ \omega(t,m_L(ax+by))=f(t,ax+by)-a f(t,x)-b f(t,y)
+ \qquad(t\in L^\perp).
+\]
+Equation~\eqref{emb:interpolation} gives linearity in $t$, and
+uniqueness gives homogeneity in $ax+by$. A change of basis changes
+only the linear interpolant, so the class of $m_L$ is well defined.
+In particular, for every basis $u,v$ of $L$,
+\begin{equation}\label{emb:word}
+ \omega(t,w_f(u,v))=G^f_{u,v}(t)\qquad(t\in L^\perp).
+\end{equation}
+These defects determine the word, since a homogeneous map with zero
+defects is additive also on dependent pairs and hence linear.
+
+The coboundary $\delta h$ of a height is the word given on $L$ by
+$w\mapsto h(w)\bmod L$, extended by zero at $0$. The carry word
+$\kappa$ has defect $\partial([u]+[v]-[u+v])\bmod L$. Thus
+\eqref{emb:height-defect} and \eqref{emb:carry-defect} give
+\begin{equation}\label{emb:images}
+ w_{\Phi_h}=\delta h,\qquad w_{f_{\rm Sp}}=-\kappa .
+\end{equation}
+
+\begin{lemma}\label{emb:exterior}
+For $f\in Z_{\rm all}$ there are a height $h$ and a unique $a\in k$
+such that $w_f=\delta h+a\kappa$.
+\end{lemma}
+
+\begin{proof}
+Fix a projective plane, represented by a three-space $P\subset V$,
+and a functional $\alpha$ vanishing on $P$. The exterior check asks
+whether applying $\alpha$ to the blocks on all $L\subset P$ gives the
+restrictions of a single homogeneous scalar function on $P$, modulo
+a linear function on each line. Write $\alpha=\omega(t,\cdot)$ with
+$t\in P^\perp$. The required scalar function is $w\mapsto f(t,w)$
+on $P$. Indeed $t\in L^\perp$ for every such $L$, and the formula
+for $m_L$ subtracts just the linear interpolant on $L$.
+This proves every exterior check. Theorem~\ref{thm:projective}
+identifies their common kernel in vector dimension $d\geq4$ with
+$C_d\oplus k\kappa$, where $C_d=\im\delta$. Here $d=2n\geq6$.
+\end{proof}
+
+\subsection{Pair functions with zero word}
+
+\begin{lemma}\label{emb:alternating}
+The functions $f\in Z_{\rm all}$ with $w_f=0$ are precisely the
+restrictions of alternating bilinear forms on $V$ to orthogonal pairs.
+They all belong to $B$.
+\end{lemma}
+
+\begin{proof}
+Fix $t\ne0$. By \eqref{emb:word} the map $y\mapsto f(t,y)$ is
+additive on independent pairs in $t^\perp$, and homogeneity gives
+additivity on dependent pairs. The resulting linear form has a unique
+representation
+\[
+ f(t,y)=\omega(h_0(t),y)\quad(y\in t^\perp),\qquad
+ h_0(t)\in V/\langle t\rangle,
+\]
+since the kernel of restriction under the pairing is $\langle t\rangle$.
+Uniqueness makes $h_0$ homogeneous. The diagonal condition gives
+$\omega(h_0(t),t)=0$.
+
+By antisymmetry we also have $f(t,x)=\omega(t,h_0(x))$ for nonzero
+orthogonal $t,x$. Thus for independent $x,y$,
+\[
+ \omega\bigl(t,h_0(x+y)-h_0(x)-h_0(y)\bigr)=0
+ \qquad(t\in\langle x,y\rangle^\perp).
+\]
+Taking the perpendicular again gives $\Delta h_0(x,y)\in\langle x,y\rangle$, hence $\delta h_0=0$.
+Lemma~\ref{lem:heightkernel} yields $h_0(x)=Tx\bmod\langle x\rangle$.
+The bilinear form $\beta(x,y)=\omega(Tx,y)$ agrees with $f$ on
+orthogonal pairs. In particular $\beta(x,x)=0$ for every $x$, so
+$\beta$ is alternating, including in characteristic two.
+
+Conversely, any alternating bilinear form has zero defects. To express
+it as a height change, let $S$ be the bilinear form given by the
+strictly upper triangular part of its matrix in a fixed basis. Then
+$\beta(x,y)=S(x,y)-S(y,x)$. Define $T'$ by $\omega(T'x,y)=S(x,y)$.
+We obtain
+\begin{equation}\label{emb:triangular}
+ \beta(x,y)=\omega(T'x,y)+\omega(x,T'y)
+\end{equation}
+on all pairs. Its restriction is $\Phi_h$ for the height induced by
+$T'$, with no division by two.
+\end{proof}
+
+\begin{remark}\label{emb:diagonal}
+In characteristic two one can measure exactly what the zero diagonal
+excludes. Temporarily allow values on dependent pairs subject to
+homogeneity, keeping symmetry and the isotropic line tests. Put
+$b(x)=f(x,x)$. For independent orthogonal $x,y$, expansion in both
+arguments gives
+\[
+ b(x+y)-b(x)-b(y)
+ =G^f_{x,y}(x+y)+G^f_{x,y}(x)+G^f_{x,y}(y)=0,
+\]
+since $\langle x,y\rangle\subseteq\langle x,y\rangle^\perp$.
+Also $b(sx)=s^2b(x)$, which gives additivity on dependent pairs.
+Lemma~\ref{emb:scalar} applied to $\sqrt b$ yields exactly the possible
+diagonals $b=\ell^2+cQ$, with $\ell\in V^*$ and $c\in k$. Each occurs
+for $f(x,y)=\ell(x)\ell(y)+cA(x,y)$. The squares of the coordinate
+forms span the space of squares of linear forms and are independent
+by evaluation on the basis. The polar form of $Q$ is nonzero, so
+allowing these diagonals adds $d+1$ dimensions even over $\F_2$.
+\end{remark}
+
+\subsection{The decomposition and the orthogonal model}
+
+\begin{proof}[Proof of Theorem~\ref{thm:embedded}]
+For $f\in Z_{\rm all}$ use Lemma~\ref{emb:exterior} to write
+$w_f=\delta h+a\kappa$. By \eqref{emb:images} the function
+$f-\Phi_h+a f_{\rm Sp}$ has zero word, so it lies in $B$ by
+Lemma~\ref{emb:alternating}. Conversely, if $a f_{\rm Sp}\in B$,
+then $-a\kappa\in C_d$ by \eqref{emb:images}, forcing $a=0$ by
+Theorem~\ref{thm:projective}. Therefore
+\[
+ Z_{\rm all}=B\oplus k f_{\rm Sp}.
+\]
+Proposition~\ref{emb:extension} gives the asserted direct sum for
+$Z_{\rm emb}$ in both characteristics.
+
+For the dimension count, $\Phi_h=0$ implies $\delta h=0$ by
+\eqref{emb:images}. By Lemma~\ref{lem:heightkernel}, $h$ comes
+from an endomorphism $T$ unique modulo scalars. Consider the linear
+map from endomorphisms to alternating forms given by
+\[
+ T\longmapsto \beta_T,\qquad
+ \beta_T(x,y)=\omega(Tx,y)+\omega(x,Ty).
+\]
+It is onto by \eqref{emb:triangular}. The condition $\Phi_h=0$
+says that $\beta_T$ vanishes on orthogonal pairs. Writing
+$\beta_T(x,y)=\omega(Ux,y)$, we obtain $Ux\in(x^\perp)^\perp
+=\langle x\rangle$ for every nonzero $x$. Hence $U$ is scalar.
+Conversely each multiple of $\omega$ vanishes on orthogonal pairs.
+Thus $\ker\Phi$ is the space of infinitesimal symplectic similitudes
+$\{T:\beta_T\in k\omega\}$ modulo $k\id_V$. Taking the inverse image
+of the line $k\omega$ adds one dimension to the kernel of
+$T\mapsto\beta_T$, and the scalar quotient removes one, also when
+$p=2$. The height space has $d-1$ dimensions per projective point.
+Consequently, with $N=(q^d-1)/(q-1)$,
+\[
+ \dim\ker\Phi=d^2-\binom d2=n(2n+1),\qquad
+ \dim B=(d-1)N-n(2n+1).
+\]
+
+It remains to identify the orthogonal class when $p=2$. Write
+$x=(a,b)$, $y=(u,v)$ in symplectic coordinates and put
+\[
+ Q_0(x)=a\cdot b,\qquad r_0(x)=\sqrt{Q_0(x)},\qquad
+ A_0(x,y)=a\cdot v .
+\]
+Denote the corresponding pair function by $R_0$. On the free module
+of rank $d+1$ over $W_2(k)$ take the quadratic form
+\[
+ \widehat Q(X,Z)=\sum_{i=1}^n X_i X_{n+i}+Z^2 .
+\]
+In the residue field each $x\ne0$ has exactly one singular extension
+$(x,r_0(x))$, since squaring is bijective. The polar form reduces
+to $\omega$ on the first $d$ coordinates.
+
+To lift the singular points, put
+$\widehat x=([x]+2\widetilde h(x),[r_0(x)])$, where
+$\widetilde h(x)$ lifts a vector representative of $h(x)$. Then
+\[
+ \partial\widehat Q(\widehat x)
+ =\partial\widehat Q([x],[r_0(x)])+\omega(x,h(x)).
+\]
+Indeed all products of two corrections vanish, and a correction to
+the last coordinate also leaves its square unchanged. The functional
+$\omega(x,\cdot)$ is onto for $x\ne0$, so we can make this digit
+zero. Choose a solution for each projective representative and extend
+by $\widehat{sx}=[s]\widehat x$ for $s\ne0$. This gives singular
+lifts and a homogeneous height.
+
+Let $\widehat B$ be the polar form of $\widehat Q$ and
+$\widehat\omega$ the standard lifted alternating form. Their difference
+is
+\[
+ \widehat B((X,Z),(Y,Z'))-\widehat\omega(X,Y)
+ =2\left(\sum_{i=1}^n X_{n+i}Y_i+ZZ'\right).
+\]
+Taking the digit on orthogonal pairs gives
+\begin{align*}
+ f_{\rm O}(x,y)
+ &=\partial\widehat B(\widehat x,\widehat y)\\
+ &=f_{\rm Sp}(x,y)+\Phi_h(x,y)+b\cdot u+r_0(x)r_0(y)\\
+ &=f_{\rm Sp}(x,y)+\Phi_h(x,y)+R_0(x,y),
+\end{align*}
+since $b\cdot u=a\cdot v$ on those pairs. Changing the lifts affects
+only the height term.
+
+Finally, for any admissible $Q,A$, the function $\ell=r+r_0$ is
+linear because the two square roots have identical defects and are
+homogeneous. Expanding gives
+\[
+ R+R_0=r_0\otimes\ell+\ell\otimes r_0+
+ \bigl(A+A_0+\ell\otimes\ell\bigr).
+\]
+Choose $w$ with $\omega(\cdot,w)=\ell$. The first two terms give
+$\Phi_h$ for $h(x)=r_0(x)w\bmod\langle x\rangle$. The bracket is
+bilinear with diagonal $Q+Q_0+\ell^2=0$, hence belongs on orthogonal
+pairs to $B$ by Lemma~\ref{emb:alternating}. This proves
+$f_{\rm O}\equiv f_{\rm Sp}+R\pmod B$ independently of the choices.
+\end{proof}
