@@ -1,5 +1,7 @@
 # Recognizing Symplectic Graphs from Affine Designs
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25136068-blue.svg)](https://doi.org/10.5281/zenodo.25136068) · Originally published 2026-12-12 ([10.5281/zenodo.25136069](https://doi.org/10.5281/zenodo.25136069))
+
 Tavis Rudd · Working notes · December 2026
 
 [Read the paper (PDF)](main.pdf) · [Build instructions](#build) · [GitHub repository](https://github.com/tavisrudd/symplectic-graph-reconstruction)
@@ -33,7 +35,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Recognizing Symplectic Graphs from Affine Designs*, working notes, December 2026.
+Tavis Rudd, *Recognizing Symplectic Graphs from Affine Designs*, working notes, December 2026, DOI [10.5281/zenodo.25136068](https://doi.org/10.5281/zenodo.25136068).
 
 ## License
 
