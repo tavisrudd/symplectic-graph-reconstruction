@@ -1,5 +1,5 @@
 {
-  "content_sha256": "5acc5217a9a5c2971b3be13d228349460f5fa93d43206054c9cbe26343ee3a19",
+  "content_sha256": "f56b8cd7e87b4fc38d573afe9f82537d7150ec2fcb31760e7a6a17fbf1134e9c",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -45,7 +45,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "e7a3bd613aef759f57ce9ce931858260dfdcf2502eedd873e3d1cfab2d1bc58f",
+      "sha256": "10df80cbe956e7f58a628de8c9257b854c8e644f122482ee593c64e793db1010",
       "source_blob": null
     },
     {
@@ -157,13 +157,13 @@
       "source_blob": "3413ebb561e8ae10f3f4a904e7e466e86c1c1f35"
     },
     {
-      "bytes": 185142,
+      "bytes": 182381,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "d04cb687bd249a534287644e91b1fa178ba37a4a7d92d814f44f1899260871cf",
-      "source_blob": "a4c1c6bd0cb824cc129ca34c03ad147c810ef520"
+      "sha256": "8d98e7cf160e315016c13cdfa504863f1c5771964ce68d5062704023be8d934e",
+      "source_blob": "f1971997cf2f946755f8de618ef5a883603bd431"
     },
     {
       "bytes": 332731,
@@ -211,31 +211,31 @@
       "source_blob": "20721de5716f4e84549e62199e01be88d6a6f294"
     },
     {
-      "bytes": 684886,
+      "bytes": 684693,
       "mode": "100644",
       "path": "visual_proof/fano-proof.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "7b1eba6af7823a060c3d92d92e1847d1f5674bf05c5210b21ba3ea6494c53919",
-      "source_blob": "82e177231fcbf3c48a57ce79dc54f1502502404d"
+      "sha256": "27631a497515de77b4116983544253babf9f57c5d0d59d4e658934d9653414df",
+      "source_blob": "8b939d83475c5390291e484def02bb688094de1a"
     },
     {
-      "bytes": 15898,
+      "bytes": 15882,
       "mode": "100644",
       "path": "visual_proof/fano-proof.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "eadfb1f3ccea1c3da70dab833608cced9f64a0bc24181926cf3a9200145a9ea3",
-      "source_blob": "c2bea95c5c0ba21fcf7f206ba3bfc58c649aad5f"
+      "sha256": "dd2ea1c72cfb98cf35250881a7a5672bd284013d378ce590c92d316a20c71811",
+      "source_blob": "50578de79d435189f83dabfb84811700ee9e8abe"
     },
     {
-      "bytes": 140940,
+      "bytes": 138202,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "cbc1fdcdfc7a6d21cd5cad9b9b29b7d6b5a2f458b04083ab19747e3c9a90d5f0",
-      "source_blob": "593c4445908b91b262ea8d51891def593be189bb"
+      "sha256": "27f2909c26b441a40e530d253d9043df347d0a9cc247f8562001ec6fbc2c35bd",
+      "source_blob": "57dd99776f8bcd4d0374975dda8bbe859742d529"
     },
     {
       "bytes": 345592,
@@ -301,22 +301,22 @@
       "source_blob": "6b5d743b861a28ddb5a05ac9a119215a03a71a0b"
     },
     {
-      "bytes": 719224,
+      "bytes": 719032,
       "mode": "100644",
       "path": "visual_proof/recognition-guide.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "f24ba8a59d7cfdd20f2d2ae553bfb075528a0aad1f9528ee30bd13e395505201",
-      "source_blob": "90b12941a49fe657e0d4630c7586bcb1d61977b4"
+      "sha256": "c1626a6358358658058ee07fe2e8ec31bcc144b85252d82cf0521a51c2485b17",
+      "source_blob": "4e7f60a140a2d067a78a7a3909609f0f678f4d51"
     },
     {
-      "bytes": 24981,
+      "bytes": 24965,
       "mode": "100644",
       "path": "visual_proof/recognition-guide.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "f6385e3fbd6939d67038971a8b8ebafd904ad5146a1c756dec6676898eeb9733",
-      "source_blob": "4e8434bccfd499f99ae2e231523ef9afd2a9b84b"
+      "sha256": "8888c58c57a9ac0b10a5cd3595ab3e903d84eeb36555cdaa4dda3e27f2949964",
+      "source_blob": "02dac0f2ebb5c45cd8fada1b5ada97afd811bfe8"
     }
   ],
   "github": "tavisrudd/symplectic-graph-reconstruction",
