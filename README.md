@@ -4,7 +4,7 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Read the paper (PDF)](main.pdf) · [Recognition guide](visual_proof/recognition-guide.pdf) · [Fano proof](visual_proof/fano-proof.pdf) · [Build instructions](#build) · [GitHub repository](https://github.com/tavisrudd/symplectic-graph-reconstruction)
+[Read the paper (PDF)](https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf) · [Recognition guide](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf) · [Fano proof](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf) · [Build instructions](#build) · [GitHub repository](https://github.com/tavisrudd/symplectic-graph-reconstruction)
 
 Two rings of order four give graphs on 120 vertices. Each vertex has 92 neighbours, and even the common-neighbour counts agree. Can you tell which ring was used?
 
@@ -22,19 +22,19 @@ Sections 1–3 give the construction, recognition proof and classification. Sect
 
 ## When do the pieces fit?
 
-[Open the recognition guide (PDF)](visual_proof/recognition-guide.pdf). Try covering the last column on plate 3. The entries change, but the number of distinct rows stays the same. That small observation lets us recover a line the test never visits.
+[Open the recognition guide (PDF)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf). Try covering the last column on plate 3. The entries change, but the number of distinct rows stays the same. That small observation lets us recover a line the test never visits.
 
-[![Cover. The third box can lose both of its vertices.](visual_proof/pages/page-1.png)](visual_proof/recognition-guide.pdf)
+[![Cover. The third box can lose both of its vertices.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf)
 
 <p>
 <a id="recognition-thumbnails" name="recognition-thumbnails"></a><a name="user-content-recognition-thumbnails"></a>
-<a href="#user-content-recognition-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to recognition plate 1"></a>
-<a href="#user-content-recognition-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to recognition plate 2"></a>
-<a href="#user-content-recognition-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to recognition plate 3"></a>
-<a href="#user-content-recognition-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to recognition plate 4"></a>
-<a href="#user-content-recognition-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to recognition plate 5"></a>
-<a href="#user-content-recognition-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to recognition plate 6"></a>
-<a href="#user-content-recognition-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to recognition plate 7"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to recognition plate 1"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to recognition plate 2"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to recognition plate 3"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to recognition plate 4"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to recognition plate 5"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to recognition plate 6"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to recognition plate 7"></a>
 </p>
 
 <details>
@@ -42,47 +42,47 @@ Sections 1–3 give the construction, recognition proof and classification. Sect
 
 <a id="recognition-plate-1" name="recognition-plate-1"></a><a name="user-content-recognition-plate-1"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 1. Matching parallel levels determines the edge blocks in each graph.](visual_proof/pages/page-2.png)](visual_proof/recognition-guide.pdf)
+[![Plate 1. Matching parallel levels determines the edge blocks in each graph.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=2)
 
 <a id="recognition-plate-2" name="recognition-plate-2"></a><a name="user-content-recognition-plate-2"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 2. Two cuts leave at most q survivors per point of a line.](visual_proof/pages/page-3.png)](visual_proof/recognition-guide.pdf)
+[![Plate 2. Two cuts leave at most q survivors per point of a line.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=3)
 
 <a id="recognition-plate-3" name="recognition-plate-3"></a><a name="user-content-recognition-plate-3"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 3. Hiding one column leaves four distinct triples on both sides, so both ranks are two.](visual_proof/pages/page-4.png)](visual_proof/recognition-guide.pdf)
+[![Plate 3. Hiding one column leaves four distinct triples on both sides, so both ranks are two.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=4)
 
 <a id="recognition-plate-4" name="recognition-plate-4"></a><a name="user-content-recognition-plate-4"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 4. Intersecting two planes recovers a missing line.](visual_proof/pages/page-5.png)](visual_proof/recognition-guide.pdf)
+[![Plate 4. Intersecting two planes recovers a missing line.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=5)
 
 <a id="recognition-plate-5" name="recognition-plate-5"></a><a name="user-content-recognition-plate-5"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 5. Comparing slopes around triangles leaves shifts whose defects must be linear.](visual_proof/pages/page-6.png)](visual_proof/recognition-guide.pdf)
+[![Plate 5. Comparing slopes around triangles leaves shifts whose defects must be linear.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=6)
 
 <a id="recognition-plate-6" name="recognition-plate-6"></a><a name="user-content-recognition-plate-6"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 6. The binary example passes every matched test and fails the unmatched ones.](visual_proof/pages/page-7.png)](visual_proof/recognition-guide.pdf)
+[![Plate 6. The binary example passes every matched test and fails the unmatched ones.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=7)
 
 <a id="recognition-plate-7" name="recognition-plate-7"></a><a name="user-content-recognition-plate-7"></a>[↑ Thumbnails](#user-content-recognition-thumbnails)
 
-[![Plate 7. Squaring folds the four-element field into three orbits, giving five graph types with the split type and infinity.](visual_proof/pages/page-8.png)](visual_proof/recognition-guide.pdf)
+[![Plate 7. Squaring folds the four-element field into three orbits, giving five graph types with the split type and infinity.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf#page=8)
 
 </details>
 
 ## Can a graph remember a carry?
 
-[Open the Fano proof (PDF)](visual_proof/fano-proof.pdf). Return to the two 120-vertex graphs. An isomorphism would have to solve seven equations. Add them by point instead of by line and every unknown disappears.
+[Open the Fano proof (PDF)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf). Return to the two 120-vertex graphs. An isomorphism would have to solve seven equations. Add them by point instead of by line and every unknown disappears.
 
-[![Cover. The Fano plane on the seven nonzero binary triples.](visual_proof/fano-pages/page-1.png)](visual_proof/fano-proof.pdf)
+[![Cover. The Fano plane on the seven nonzero binary triples.](visual_proof/fano-pages/page-1.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf)
 
 <p>
 <a id="fano-thumbnails" name="fano-thumbnails"></a><a name="user-content-fano-thumbnails"></a>
-<a href="#user-content-fano-plate-1"><img src="visual_proof/fano-pages/page-2.png" width="150" alt="Go to Fano plate 1"></a>
-<a href="#user-content-fano-plate-2"><img src="visual_proof/fano-pages/page-3.png" width="150" alt="Go to Fano plate 2"></a>
-<a href="#user-content-fano-plate-3"><img src="visual_proof/fano-pages/page-4.png" width="150" alt="Go to Fano plate 3"></a>
-<a href="#user-content-fano-plate-4"><img src="visual_proof/fano-pages/page-5.png" width="150" alt="Go to Fano plate 4"></a>
-<a href="#user-content-fano-plate-5"><img src="visual_proof/fano-pages/page-6.png" width="150" alt="Go to Fano plate 5"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=2"><img src="visual_proof/fano-pages/page-2.png" width="150" alt="Go to Fano plate 1"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=3"><img src="visual_proof/fano-pages/page-3.png" width="150" alt="Go to Fano plate 2"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=4"><img src="visual_proof/fano-pages/page-4.png" width="150" alt="Go to Fano plate 3"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=5"><img src="visual_proof/fano-pages/page-5.png" width="150" alt="Go to Fano plate 4"></a>
+<a href="https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=6"><img src="visual_proof/fano-pages/page-6.png" width="150" alt="Go to Fano plate 5"></a>
 </p>
 
 <details>
@@ -90,23 +90,23 @@ Sections 1–3 give the construction, recognition proof and classification. Sect
 
 <a id="fano-plate-1" name="fano-plate-1"></a><a name="user-content-fano-plate-1"></a>[↑ Thumbnails](#user-content-fano-thumbnails)
 
-[![Plate 1. The pairing digit decides which four-by-four blocks are edges.](visual_proof/fano-pages/page-2.png)](visual_proof/fano-proof.pdf)
+[![Plate 1. The pairing digit decides which four-by-four blocks are edges.](visual_proof/fano-pages/page-2.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=2)
 
 <a id="fano-plate-2" name="fano-plate-2"></a><a name="user-content-fano-plate-2"></a>[↑ Thumbnails](#user-content-fano-thumbnails)
 
-[![Plate 2. Common-neighbour counts of 76 and 70 recover the fibres.](visual_proof/fano-pages/page-3.png)](visual_proof/fano-proof.pdf)
+[![Plate 2. Common-neighbour counts of 76 and 70 recover the fibres.](visual_proof/fano-pages/page-3.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=3)
 
 <a id="fano-plate-3" name="fano-plate-3"></a><a name="user-content-fano-plate-3"></a>[↑ Thumbnails](#user-content-fano-thumbnails)
 
-[![Plate 3. Three independent tests force a translation of the binary heights.](visual_proof/fano-pages/page-4.png)](visual_proof/fano-proof.pdf)
+[![Plate 3. Three independent tests force a translation of the binary heights.](visual_proof/fano-pages/page-4.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=4)
 
 <a id="fano-plate-4" name="fano-plate-4"></a><a name="user-content-fano-plate-4"></a>[↑ Thumbnails](#user-content-fano-thumbnails)
 
-[![Plate 4. The three equations on one line leave a single carry digit.](visual_proof/fano-pages/page-5.png)](visual_proof/fano-proof.pdf)
+[![Plate 4. The three equations on one line leave a single carry digit.](visual_proof/fano-pages/page-5.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=5)
 
 <a id="fano-plate-5" name="fano-plate-5"></a><a name="user-content-fano-plate-5"></a>[↑ Thumbnails](#user-content-fano-thumbnails)
 
-[![Plate 5. Every height cancels and only the dashed line contributes a carry, forcing zero to equal one.](visual_proof/fano-pages/page-6.png)](visual_proof/fano-proof.pdf)
+[![Plate 5. Every height cancels and only the dashed line contributes a carry, forcing zero to equal one.](visual_proof/fano-pages/page-6.png)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf#page=6)
 
 </details>
 
