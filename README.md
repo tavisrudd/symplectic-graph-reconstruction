@@ -20,7 +20,7 @@ When the field has more than two elements we can restrict the test to matched pa
 
 Sections 1–3 give the construction, recognition proof and classification. Sections 4–6 prove the algebraic results used to count the types.
 
-## When do the pieces fit?
+## Recognizing symplectic graphs from affine matchings
 
 [Open the recognition guide (PDF)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/recognition-guide.pdf). Try covering the last column on plate 3. The entries change, but the number of distinct rows stays the same. That small observation lets us recover a line the test never visits.
 

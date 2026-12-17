@@ -7,7 +7,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When Do the Pieces Fit?},
+\hypersetup{pdftitle={Recognizing symplectic graphs from affine matchings},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Recognizing Symplectic Graphs from Affine Designs},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -59,7 +59,7 @@
 \mono{VISUAL GUIDE / SYMPLECTIC GRAPHS}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}When do the\\pieces fit?\par}
+{\sizeat{36}{40}Recognizing\\symplectic graphs\\from affine matchings\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to recognition\\and classification\par}
 \vspace{32pt}
@@ -97,7 +97,7 @@ third box. What would it mean if all three boxes always filled?}
 \hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{THE MATCHINGS}{How much can we scramble?}
+\plate{1}{THE MATCHINGS}{Either graph determines the matchings}
 {At each point of a symplectic space put an affine space. Each pair of orthogonal points gets to play its own matching game.}
 \begin{panel}
 \sub{Cut each fibre into parallel levels}{illustration}
@@ -162,7 +162,7 @@ nonempty $Y$ blocks, give orthogonality. Their gaps give $D$.
 \end{panel}
 \takeaway{Within this construction either graph remembers the matchings. Can one system of coordinates explain them all?}
 
-\plate{2}{DOUBLE PERPENDICULARS}{Put a ceiling on each box}
+\plate{2}{DOUBLE PERPENDICULARS}{At most $q$ vertices survive in each fibre}
 {From here on take symplectic rank $n\ge3$. Pick $P,Q$ above distinct orthogonal residues $x,y$. They need not match.}
 \begin{panel}
 \sub{First collect the common tests}{local argument}
@@ -216,7 +216,7 @@ hyperplane in the dual of $F_z$.
 \end{panel}
 \takeaway{The test in Theorem 1.1 asks for exactly $q(q+1)$ survivors over every such pair.}
 
-\plate{3}{TRANSFERRING RANK}{Cover a column. Count what is left.}
+\plate{3}{TRANSFERRING RANK}{Counting distinct rows recovers the rank in both fibres}
 {Assume the full count always holds. Fix $Q$ over $y$ and a third point $z$ on $L$. Let $P$ move through $F_x$.}
 \begin{panel}
 \sub{One entry at a time}{exact example}
@@ -285,7 +285,7 @@ have rank two on both sides.
 \end{panel}
 \takeaway{We can compare linear dependence in two fibres before we can compare their coordinates.}
 
-\plate{4}{THE MISSING LINES}{Find a line that the test never visits}
+\plate{4}{THE MISSING LINES}{Two planes recover a line outside the test}
 {Write $\phi_x(t)$ for the direction assigned to $t$ in $F_x$. The test uses only totally isotropic lines. We need $\phi_x$ to preserve every line.}
 \begin{panel}
 \sub{One plane comes for free}{local argument}
@@ -340,7 +340,7 @@ The fundamental theorem of projective geometry now applies.
 \end{panel}
 \takeaway{We can choose coordinates in every fibre so that the label $t$ means the functional $a\mapsto\omega(t,a)$.}
 
-\plate{5}{THE MATCHINGS REVISITED}{Can every arrow become a translation?}
+\plate{5}{THE MATCHINGS REVISITED}{The graph passes exactly when shifts with linear defects describe the matchings}
 {Take $z=\alpha x+\beta y$ with both coefficients nonzero. Keep $Q=(y,b)$ fixed. Write $\rho_{xt}$ for the matching from $x$ to $t$ in our new coordinates.}
 \begin{panel}
 \sub{Multiply along a triangle}{local argument}
@@ -411,7 +411,7 @@ and sufficient for the full count. The heights have dropped out.
 \end{panel}
 \takeaway{The graph passes precisely when its matchings can be written as shifts with linear defects.}
 
-\plate{6}{THE SHORTER TEST}{What if we only test pairs that match?}
+\plate{6}{THE SHORTER TEST}{Testing matched pairs suffices exactly when $q>2$}
 {Matching fixes one entry in each list. The smaller test still works for $q>2$. At $q=2$ a single missing entry can hide an entire obstruction.}
 \begin{panel}
 \sub{A second way to pin a level}{from the paper}
@@ -474,7 +474,7 @@ in two ways.
 \end{panel}
 \takeaway{Six survivors for every matched pair can conceal four for every unmatched pair above the same two residues.}
 
-\plate{7}{CLASSIFICATION}{How many graphs pass?}
+\plate{7}{CLASSIFICATION}{Each rule gives two types for odd $q$, four over $\F_2$ and five over $\F_4$}
 {Fix $n\ge3$ and choose either adjacency rule, $X$ or $Y$. Moving the origin of a fibre changes the recorded shifts without changing the graph.}
 \begin{panel}
 \sub{What survives a change of origin?}{from the paper}
