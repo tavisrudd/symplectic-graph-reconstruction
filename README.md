@@ -70,7 +70,7 @@ Sections 1–3 give the construction, recognition proof and classification. Sect
 
 </details>
 
-## Can a graph remember a carry?
+## Two nonisomorphic symplectic graphs on 120 vertices
 
 [Open the Fano proof (PDF)](https://tavisrudd.github.io/symplectic-graph-reconstruction/visual_proof/fano-proof.pdf). Return to the two 120-vertex graphs. An isomorphism would have to solve seven equations. Add them by point instead of by line and every unknown disappears.
 

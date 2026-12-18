@@ -1,5 +1,5 @@
 {
-  "content_sha256": "26278d3a1ddef6edde8770c1aa444012f196fc386d508ab1e793575751ec4ae0",
+  "content_sha256": "36a52e06c40ca8eae81bf9555f4048b9f796f2df25d1fca5897c3f45082ae8a9",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -53,17 +53,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "41896c8cf8b60ec8e2ef099c2787536b2b16f1b6ac2d823e67fc5c8a0fedd24c",
+      "sha256": "039c6e4f1fef60644e771d05cb453e036f3143446830cd0432b7ac041d398d21",
       "source_blob": null
     },
     {
-      "bytes": 11629,
+      "bytes": 11651,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "05c4d553afa43a6992b5402e0c87c96899cad535b643b8828e61593bf1abd2bc",
-      "source_blob": "c3baef028458cd529a7572b898de0e46f3c597ef"
+      "sha256": "46c681a26efd9476e1ef8f802bdf6c16c91df3acd7b073cf6e3d6c8867af48fb",
+      "source_blob": "9e8916441f32c808d598d16ba761e03c3f7f2c2f"
     },
     {
       "bytes": 24181,
@@ -165,49 +165,49 @@
       "source_blob": "3413ebb561e8ae10f3f4a904e7e466e86c1c1f35"
     },
     {
-      "bytes": 182381,
+      "bytes": 203724,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "8d98e7cf160e315016c13cdfa504863f1c5771964ce68d5062704023be8d934e",
-      "source_blob": "f1971997cf2f946755f8de618ef5a883603bd431"
+      "sha256": "27791d5e6d49f3598d37f632b144d2292d50b8860023f1e7d92b8882d63c66ba",
+      "source_blob": "5365c487a1c195e79d4dad97fe41edfe8378c259"
     },
     {
-      "bytes": 332731,
+      "bytes": 339521,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-2.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "59bdc4112fa4f52e3797ecbe5ed396deaf1458627ff3ef6c0cc2a13c44d2e144",
-      "source_blob": "9e6276de0f8a60ccb615b65814ec5282f7c5bb21"
+      "sha256": "695c147a0a0a6de5151a22cab981963547bbda2eaeb7007b3f756d860aecae38",
+      "source_blob": "c83ce5131d7725176665335a71b35cc5b1728860"
     },
     {
-      "bytes": 308284,
+      "bytes": 314449,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-3.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "d36830fd64c8e7381b0e44581def344f1720ab8e497f32240d8f37491a379fac",
-      "source_blob": "ec91462723ea26043abeb7a16b3df1aa3afad942"
+      "sha256": "7ff370d50970c7665a67e3ebf314182d4d15ede17a789c91e0a47c22c2390548",
+      "source_blob": "a71c966ba5496554a63a4cc7eea6dff043894ea6"
     },
     {
-      "bytes": 288611,
+      "bytes": 293557,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-4.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "55a76b683ed6fe90bf72cddbbf5436b359dfc423dd5db9a1a027fa0da27b2df7",
-      "source_blob": "475f5a3456fd5b7b3fdf5181d6cfa98e737edc55"
+      "sha256": "9ce2515a098046d29fac3dd4efd4167f55a35f52a50168b6b2da8e278caa343c",
+      "source_blob": "8060679b9dc989eefce58ad25c5f6e8587d3ee5d"
     },
     {
-      "bytes": 267755,
+      "bytes": 272796,
       "mode": "100644",
       "path": "visual_proof/fano-pages/page-5.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "30ac69257892eac4566d035325d50a54b28ecf6f5f97c51bc6a9fed3adfeefb9",
-      "source_blob": "12463682f0bb7893b63a5bace52d7ed74913828a"
+      "sha256": "6199c4abc43174cc351f5ab1c06820b61d312920d74f8539562503297e0a855b",
+      "source_blob": "e19940452ae0faaba7ff9464867b800c586667a4"
     },
     {
       "bytes": 267850,
@@ -219,22 +219,22 @@
       "source_blob": "20721de5716f4e84549e62199e01be88d6a6f294"
     },
     {
-      "bytes": 684693,
+      "bytes": 684837,
       "mode": "100644",
       "path": "visual_proof/fano-proof.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "27631a497515de77b4116983544253babf9f57c5d0d59d4e658934d9653414df",
-      "source_blob": "8b939d83475c5390291e484def02bb688094de1a"
+      "sha256": "bcbd3b07fdabcda8628024a475f18b0da3fcd7311cc6a77612c1cdc7bbd66737",
+      "source_blob": "613d32c05d52eed8b9df15fc6ecfcc487cd5b43c"
     },
     {
-      "bytes": 15882,
+      "bytes": 16071,
       "mode": "100644",
       "path": "visual_proof/fano-proof.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "dd2ea1c72cfb98cf35250881a7a5672bd284013d378ce590c92d316a20c71811",
-      "source_blob": "50578de79d435189f83dabfb84811700ee9e8abe"
+      "sha256": "6b7b935ad9b4f6c22c5792cd8d4fb549fcc3af8293fcab0de88b88e815fdf8af",
+      "source_blob": "a164d14366330f49b44dd21f2876b94b69928b51"
     },
     {
       "bytes": 162645,
