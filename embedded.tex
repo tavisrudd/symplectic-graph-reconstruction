@@ -10,7 +10,7 @@ on a nonsingular line by using isotropic lines in its perpendicular.
 In characteristic two it leaves one coefficient undetermined, which we
 can read off from two perpendicular hyperbolic pairs.
 
-\subsection{Line defects}
+\subsection{Line defects}\label{emb:defects}
 
 Write $\Delta_{x,y}g=g(x+y)-g(x)-g(y)$. For a basis $x,y$ of a line
 $L$, put
@@ -60,7 +60,7 @@ $R(x,y)+R(y,x)=\omega(x,y)$ vanishes on orthogonal pairs. Its defect is
 \end{equation}
 In particular $R\in Z_{\rm emb}$.
 
-\subsection{Additivity on orthogonal pairs}
+\subsection{Additivity on orthogonal pairs}\label{emb:additivity}
 
 \begin{lemma}\label{emb:scalar}
 Let $U$ be a nondegenerate symplectic space of dimension at least four.
@@ -100,7 +100,7 @@ In odd characteristic $Z_{\rm emb}=Z_{\rm all}$. In characteristic
 two $Z_{\rm emb}=Z_{\rm all}\oplus kR$.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\uses{emb:scalar,emb:quadratic-defect}
 Let $f\in Z_{\rm emb}$. If $L=\langle x,y\rangle$ and
 $M=\langle u,v\rangle$ are perpendicular lines, then
 \begin{equation}\label{emb:mixed}
@@ -156,7 +156,7 @@ $f\mapsto\Delta_{u,v}G^f_{x,y}$ vanishes on $Z_{\rm all}$ and takes
 the value one on $R$. This proves directness.
 \end{proof}
 
-\subsection{The projective word of a pair function}
+\subsection{The projective word of a pair function}\label{emb:words}
 
 For $f\in Z_{\rm all}$ each defect is a linear form on $L^\perp$.
 The symplectic pairing gives an isomorphism
@@ -200,7 +200,7 @@ For $f\in Z_{\rm all}$ there are a height $h$ and a unique $a\in k$
 such that $w_f=\delta h+a\kappa$.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\uses{thm:projective,emb:word,emb:interpolation}
 Fix a projective plane, represented by a three-space $P\subset V$,
 and a functional $\alpha$ vanishing on $P$. The exterior check asks
 whether applying $\alpha$ to the blocks on all $L\subset P$ gives the
@@ -214,7 +214,7 @@ identifies their common kernel in vector dimension $d\geq4$ with
 $C_d\oplus k\kappa$, where $C_d=\im\delta$. Here $d=2n\geq6$.
 \end{proof}
 
-\subsection{Pair functions with zero word}
+\subsection{Pair functions with zero word}\label{emb:zero}
 
 \begin{lemma}\label{emb:alternating}
 The functions $f\in Z_{\rm all}$ with $w_f=0$ are precisely the
@@ -222,7 +222,7 @@ restrictions of alternating bilinear forms on $V$ to orthogonal pairs.
 They all belong to $B$.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\uses{emb:word,lem:heightkernel}
 Fix $t\ne0$. By \eqref{emb:word} the map $y\mapsto f(t,y)$ is
 additive on independent pairs in $t^\perp$, and homogeneity gives
 additivity on dependent pairs. The resulting linear form has a unique
@@ -279,7 +279,7 @@ by evaluation on the basis. The polar form of $Q$ is nonzero, so
 allowing these diagonals adds $d+1$ dimensions even over $\F_2$.
 \end{remark}
 
-\subsection{The decomposition and the orthogonal model}
+\subsection{The decomposition and the orthogonal model}\label{emb:decomposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:embedded}]
 For $f\in Z_{\rm all}$ use Lemma~\ref{emb:exterior} to write
@@ -318,6 +318,7 @@ Consequently, with $N=(q^d-1)/(q-1)$,
  \dim B=(d-1)N-n(2n+1).
 \]
 
+\ReaderScope{emb:orthogonal}{The orthogonal model}%
 It remains to identify the orthogonal class when $p=2$. Write
 $x=(a,b)$, $y=(u,v)$ in symplectic coordinates and put
 \[
@@ -375,5 +376,5 @@ Choose $w$ with $\omega(\cdot,w)=\ell$. The first two terms give
 $\Phi_h$ for $h(x)=r_0(x)w\bmod\langle x\rangle$. The bracket is
 bilinear with diagonal $Q+Q_0+\ell^2=0$, hence belongs on orthogonal
 pairs to $B$ by Lemma~\ref{emb:alternating}. This proves
-$f_{\rm O}\equiv f_{\rm Sp}+R\pmod B$ independently of the choices.
+$f_{\rm O}\equiv f_{\rm Sp}+R\pmod B$ independently of the choices.\ReaderScopeEnd
 \end{proof}

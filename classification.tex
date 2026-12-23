@@ -1,12 +1,13 @@
 \section{Separating and counting the graphs}\label{sec:classes}
 
-\subsection{The two rings}
-\begin{corollary}\label{cor:rings}
+\subsection{The two rings}\label{cls:rings}
+\begin{corollary}\label{cor:rings}\uses{sec:pairs}
 For every $n\ge2$, in each of the two constructions the graphs over
 $k[\epsilon]/(\epsilon^2)$ and $W_2(k)$ are nonisomorphic.
 \end{corollary}
+\ReaderInteractive{fano-parity}
 \begin{proof}
-The common-neighbour counts agree. Theorem~\ref{thm:iso} asks whether
+The common-neighbour counts agree.\uses{thm:iso,lem:carry-nonzero} Theorem~\ref{thm:iso} asks whether
 changing the origin in every fibre can absorb the digit of the pairing.
 To rule this out it suffices to show $f_{\rm Sp}\notin B$.
 Suppose $f_{\rm Sp}=\Phi_h$. For independent $x,y$ put
@@ -22,7 +23,7 @@ Lemma~\ref{lem:carry-nonzero} rules this out already in three coordinates.
 Its proof uses only the height calculation just before it.
 \end{proof}
 
-\subsection{The extra parameter in characteristic two}
+\subsection{The extra parameter in characteristic two}\label{cls:parameter}
 Suppose $p=2$. Choose a quadratic form $Q$ with polar form $\omega$
 and a bilinear form $A$ with $A(x,x)=Q(x)$. Put
 \[
@@ -32,7 +33,7 @@ The square roots are unique. For example take $Q(a,b)=a\cdot b$ and
 $A((a,b),(c,e))=a\cdot e$ in the two coordinate halves.
 Here is the algebraic input to the classification.
 
-\begin{theorem}\label{thm:embedded}
+\begin{theorem}\label{thm:embedded}\uses{def:embedded}
 For $n\ge3$ we have
 \[
  Z_{\rm emb}=
@@ -48,6 +49,7 @@ $\widehat Q=\sum_{i=1}^n X_i X_{i+n}+Z^2$ over $W_2(k)$ the digit
 $f_{\rm O}$ of its polar pairing on singular lifts, defined in
 \S\ref{emb:section}, satisfies $f_{\rm O}\equiv f_{\rm Sp}+R\bmod B$.
 \end{theorem}
+\uses{emb:exterior,emb:images,emb:alternating,emb:extension,thm:projective,lem:heightkernel,emb:triangular}
 
 The last statement concerns a choice of lifts of residue points.
 We make no identification of the vertex set with the whole quadric.
@@ -63,7 +65,9 @@ vanishing without recovering coordinates.
 Indeed the calculation for the two rings shows that the carry and
 height terms give linear functions of $t$ even on these lines.
 
-\subsection{The action on the coefficients}
+\subsection{The action on the coefficients}\label{cls:action}
+\ReaderPartOf{thm:recognition}
+\ReaderPlate{7}
 On the quotient by $B$, transport acts on the coefficients of the two displayed generators by
 $\tau$ alone. Here are the checks.
 
@@ -99,7 +103,7 @@ p=2 & 0,\ R,\ f_{\rm Sp}+tR\quad
 Every field automorphism occurs by entrywise transport. For $q=2^j$
 the $i$th power of Frobenius fixes $2^{\gcd(i,j)}$ elements, giving
 the count in Theorem~\ref{thm:recognition} by orbit counting.
-In particular the four binary types are $0,f_{\rm Sp},R,f_{\rm Sp}+R$.
+In particular the four binary types are $0,f_{\rm Sp},R,f_{\rm Sp}+R$.\proves{thm:recognition}\uses{def:embedded,eq:test,prop:double,thm:iso,thm:embedded}
 
 The kernel of the graph automorphism action on residue points has size $q^{n(2n+1)}$ for a
 nonzero class, and $q-1$ times that for zero. Indeed the isomorphism equation fixes the

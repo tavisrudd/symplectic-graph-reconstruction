@@ -1,0 +1,3694 @@
+% Scoped symbol definitions for symplectic-graph-reconstruction.
+
+% --- sec:puzzle ---
+\ReaderSymbol{sec:puzzle}{\Z}
+  {Integers}
+  {Ring}
+  {The ring of integers, so that $\Z/4\Z$ is the ring of integers modulo four.}
+  {}
+  {sec:puzzle}
+\ReaderSymbol{sec:puzzle}{\F_2}
+  {Binary field}
+  {Finite field}
+  {The field with two elements.}
+  {}
+  {sec:puzzle}
+\ReaderSymbol{sec:puzzle}{\epsilon}
+  {Dual number}
+  {Ring element}
+  {The generator of the dual numbers, with $\epsilon^2=0$.}
+  {}
+  {sec:puzzle}
+
+% --- rec:construction ---
+\ReaderSymbol{rec:construction}{k}
+  {Base field}
+  {Finite field}
+  {The finite field $k=\F_q$ of characteristic $p$.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{k}{\F_q}
+\ReaderSymbol{rec:construction}{q}
+  {Field order}
+  {Prime power}
+  {The number of elements of the base field.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{p}
+  {Characteristic}
+  {Prime}
+  {The characteristic of the base field.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{d}
+  {Dimension}
+  {Even integer}
+  {The dimension $d=2n$ of the symplectic space.}
+  {$d\ge4$ in the construction.}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{n}
+  {Symplectic rank}
+  {Integer}
+  {Half the dimension of the symplectic space.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{V}
+  {Symplectic space}
+  {Vector space}
+  {The space $V=k^d$ with the form $\omega$.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{V}{k^d}
+\ReaderSymbol{rec:construction}{\omega}
+  {Symplectic form}
+  {Alternating form}
+  {The standard form $\sum_{i}(x_iy_{i+n}-x_{i+n}y_i)$ on $V$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{x}
+  {Vectors and residues}
+  {Nonzero vector}
+  {A nonzero vector of $V$, used to name a projective point, called a residue. It indexes a fibre.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{x}{y}
+\ReaderSymbol{rec:construction}{x_i}
+  {Coordinate}
+  {Field element}
+  {A coordinate of $x$ or $y$ in the symplectic basis.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{x_i}{y_i}
+\ReaderAlias{rec:construction}{x_i}{x_{i+n}}
+\ReaderAlias{rec:construction}{x_i}{y_{i+n}}
+\ReaderSymbol{rec:construction}{i}
+  {Coordinate index}
+  {Integer}
+  {Runs from $1$ to $n$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{t}
+  {Residue}
+  {Projective point}
+  {A second residue, indexing a column of the design matrix.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{j}
+  {Index of a count}
+  {Integer}
+  {The exponent in $N_j=(q^j-1)/(q-1)$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{N_j}
+  {Point count}
+  {Integer}
+  {$N_j=(q^j-1)/(q-1)$, the number of points of a projective space of vector dimension $j$.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{N_j}{N_{d-1}}
+\ReaderAlias{rec:construction}{N_j}{N_{d-2}}
+\ReaderSymbol{rec:construction}{\PP}
+  {Set of points}
+  {Operation}
+  {$\PP(U)$ is the set of projective points of the vector space $U$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{\mathbf P}
+  {Set of points}
+  {Operation}
+  {$\mathbf P(U)$ is the set of projective points of $U$, the same operation as the blackboard letter used just before.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{U}
+  {Vector space}
+  {Vector space}
+  {Any vector space whose set of projective points is taken.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{A}
+  {Design matrix}
+  {Zero-one matrix}
+  {The symmetric matrix on the points of $V$ with entry one exactly for $x\perp t$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{F_x}
+  {Fibre}
+  {Affine space}
+  {The affine space of dimension $d-1$ placed over the residue $x$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{r}
+  {Design parameter}
+  {Integer}
+  {$r=q^{d-3}$, the number of points in which blocks of different parallel classes meet.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{\phi_x}
+  {Matching of directions}
+  {Bijection}
+  {The chosen bijection from $\mathbf P(x^\perp)$ to the directions of the parallel classes of $F_x$.}
+  {}
+  {rec:construction}
+\ReaderAlias{rec:construction}{\phi_x}{\phi_t}
+\ReaderSymbol{rec:construction}{D}
+  {Matched relation}
+  {Reflexive relation}
+  {Two vertices are related when their residues are orthogonal and their blocks are matched.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{X}
+  {First graph}
+  {Simple graph}
+  {Joins exactly the pairs outside the relation $D$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{Y}
+  {Second graph}
+  {Simple graph}
+  {Keeps the edges of $X$ over orthogonal residues.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{e}
+  {Design exponent}
+  {Integer}
+  {The integer with $2e-1$ the affine dimension in Kabanov, so $e=n$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{S}
+  {Vertex set}
+  {Set of vertices}
+  {Any set of vertices.}
+  {}
+  {rec:construction}
+\ReaderSymbol{rec:construction}{S^D}
+  {Common relatives}
+  {Set of vertices}
+  {The vertices related by $D$ to every member of $S$.}
+  {}
+  {rec:construction}
+
+% --- rec:fibres ---
+\ReaderUse{rec:fibres}{rec:construction}{q}
+\ReaderUse{rec:fibres}{rec:construction}{d}
+\ReaderUse{rec:fibres}{rec:construction}{D}
+\ReaderUse{rec:fibres}{rec:construction}{X}
+\ReaderUse{rec:fibres}{rec:construction}{Y}
+\ReaderUse{rec:fibres}{rec:construction}{N_j}
+\ReaderUse{rec:fibres}{rec:construction}{t}
+\ReaderUse{rec:fibres}{rec:construction}{x}
+\ReaderSymbol{rec:fibres}{s}
+  {Fibre size}
+  {Integer}
+  {$s=q^{d-1}$ vertices in each fibre.}
+  {}
+  {rec:fibres}
+\ReaderSymbol{rec:fibres}{u}
+  {Row multiplicity}
+  {Integer}
+  {$u=q^{d-2}$, the number of vertices a row of $D$ meets in one fibre.}
+  {}
+  {rec:fibres}
+\ReaderSymbol{rec:fibres}{v}
+  {Vertex count}
+  {Integer}
+  {$v=sN_d$ vertices in the graph.}
+  {}
+  {rec:fibres}
+\ReaderSymbol{rec:fibres}{N_d}
+  {Number of fibres}
+  {Integer}
+  {$(q^d-1)/(q-1)$.}
+  {}
+  {rec:fibres}
+\ReaderSymbol{rec:fibres}{F_t}
+  {Fibre}
+  {Affine space}
+  {The fibre over the residue $t$.}
+  {}
+  {rec:fibres}
+
+% --- thm:recognition ---
+\ReaderUse{thm:recognition}{rec:construction}{n}
+\ReaderUse{thm:recognition}{rec:construction}{q}
+\ReaderUse{thm:recognition}{rec:construction}{D}
+\ReaderSymbol{thm:recognition}{P}
+  {Test vertices}
+  {Vertex}
+  {Two vertices over distinct orthogonal residues.}
+  {}
+  {thm:recognition}
+\ReaderAlias{thm:recognition}{P}{Q}
+\ReaderSymbol{thm:recognition}{P\,D\,Q}
+  {Matched pair}
+  {Relation}
+  {The vertices $P$ and $Q$ are related by $D$, that is, matched.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{j}
+  {Degree of the field}
+  {Integer}
+  {The exponent in $q=2^j$.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{i}
+  {Frobenius index}
+  {Integer}
+  {Runs from $0$ to $j-1$.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{X}
+  {First graph}
+  {Simple graph}
+  {The graph joining the pairs outside $D$.}
+  {}
+  {rec:construction}
+\ReaderSymbol{thm:recognition}{Y}
+  {Second graph}
+  {Simple graph}
+  {The edges of $X$ over orthogonal residues.}
+  {}
+  {rec:construction}
+
+% --- sec:pairs ---
+\ReaderUse{sec:pairs}{rec:construction}{k}
+\ReaderUse{sec:pairs}{rec:construction}{q}
+\ReaderUse{sec:pairs}{rec:construction}{p}
+\ReaderUse{sec:pairs}{rec:construction}{n}
+\ReaderUse{sec:pairs}{rec:construction}{V}
+\ReaderUse{sec:pairs}{rec:construction}{\omega}
+\ReaderUse{sec:pairs}{sec:puzzle}{\epsilon}
+\ReaderUse{sec:pairs}{rec:construction}{X}
+\ReaderUse{sec:pairs}{rec:construction}{Y}
+\ReaderUse{sec:pairs}{rec:construction}{F_x}
+\ReaderUse{sec:pairs}{rec:construction}{\phi_x}
+\ReaderUse{sec:pairs}{rec:construction}{t}
+\ReaderSymbol{sec:pairs}{f}
+  {Pair function}
+  {Function on orthogonal pairs}
+  {A function on pairs of orthogonal vectors, antisymmetric, zero on dependent pairs and homogeneous in each argument.}
+  {}
+  {def:embedded}
+\ReaderSymbol{sec:pairs}{x}
+  {Vectors}
+  {Nonzero vector}
+  {Vectors of $V$, nonzero where they name residues.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{x}{y}
+\ReaderSymbol{sec:pairs}{c}
+  {Residue digit or element}
+  {Element of $k$ or $E$}
+  {The digit of a radical element $r\widetilde c$, and in the hyperplane step an element of $E$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{a}
+  {Heights}
+  {Class in $V/kx$}
+  {The second component of a vertex, taken modulo the line of its residue; in the Witt ring expansion, field elements.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{a}{b}
+\ReaderSymbol{sec:pairs}{D_f}
+  {Relation of a pair function}
+  {Reflexive relation}
+  {$(x,a)$ and $(y,b)$ are related when $x\perp y$ and $f(x,y)+\omega(a,y)+\omega(x,b)=0$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{X_f}
+  {Graphs of a pair function}
+  {Simple graphs}
+  {The two graphs built from the relation $D_f$.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{X_f}{Y_f}
+\ReaderSymbol{sec:pairs}{u}
+  {Level}
+  {Field element}
+  {A level of the functional labelling a direction; in the ring argument, a representative vector of a residue.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{K}
+  {Ring}
+  {Finite commutative ring}
+  {A finite commutative ring with identity and exactly three ideals.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{J}
+  {Radical}
+  {Ideal}
+  {The unique proper nonzero ideal $J=(r)$, with $J^2=0$.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{J}{J^2}
+\ReaderSymbol{sec:pairs}{r}
+  {Radical generator}
+  {Ring element}
+  {A chosen generator of the radical.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{u_x}
+  {Lifted representative}
+  {Primitive vector}
+  {A chosen lift to the ring of the representative of a residue.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{u_x}{u_t}
+\ReaderSymbol{sec:pairs}{\widetilde a}
+  {Lift}
+  {Element or vector over the ring}
+  {Any lift of the named residue field element or vector.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{\widetilde a}{\widetilde b}
+\ReaderAlias{sec:pairs}{\widetilde a}{\widetilde c}
+\ReaderAlias{sec:pairs}{\widetilde a}{\widetilde x}
+\ReaderAlias{sec:pairs}{\widetilde a}{\widetilde z}
+\ReaderSymbol{sec:pairs}{s}
+  {Unit correction}
+  {Ring element}
+  {The ring element in the unit $1+rs$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{h}
+  {Increment}
+  {Vector in $J^d$}
+  {The part of a lift added to $u$ inside the radical.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{H}
+  {Complementary hyperplane}
+  {Hyperplane}
+  {A hyperplane of $J^d$ complementary to the line spanned by $ru$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{C}
+  {Fibre of a hyperplane}
+  {Set of vertices}
+  {The set $C(H,u)$ of Bhowmik and Goryainov.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{E}
+  {Extension of the base field}
+  {Finite field}
+  {The field $E=\mathbf F_{q^d}$, identified linearly with $V$.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{E}{\mathbf F_{q^d}}
+\ReaderSymbol{sec:pairs}{\ell}
+  {Linear functional}
+  {Functional over $k$}
+  {A $k$-linear functional on $E$ with $\ell(1)=1$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{H_x}
+  {Chosen hyperplane}
+  {Hyperplane}
+  {$\{r\widetilde z:\ell(z/x)=0\}$, a different hyperplane for each residue.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{W_2}
+  {Witt ring}
+  {Construction}
+  {$W_2(k)$ is the ring of Witt vectors of length two over $k$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{\partial}
+  {Digit map}
+  {Isomorphism}
+  {Sends $p\widetilde b$ in $pW_2(k)$ to $b$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{\widehat\omega}
+  {Lifted form}
+  {Alternating form}
+  {The standard alternating form over the Witt ring.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{\widehat\omega}{\widehat \omega}
+\ReaderSymbol{sec:pairs}{f_{\rm Sp}}
+  {Carry pair function}
+  {Pair function}
+  {The digit $\partial\widehat\omega([x],[y])$ on orthogonal pairs.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{X_0}
+  {Dual number graphs}
+  {Simple graphs}
+  {The graphs of the zero pair function, given by the dual numbers.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{X_0}{Y_0}
+\ReaderSymbol{sec:pairs}{X_{f_{\rm Sp}}}
+  {Witt ring graphs}
+  {Simple graphs}
+  {The graphs of the carry pair function, given by the Witt ring.}
+  {}
+  {sec:pairs}
+\ReaderAlias{sec:pairs}{X_{f_{\rm Sp}}}{Y_{f_{\rm Sp}}}
+
+% --- def:embedded ---
+\ReaderUse{def:embedded}{sec:pairs}{f}
+\ReaderSymbol{def:embedded}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Arbitrary orthogonal vectors of $V$ as arguments of a pair function; in the line test, a basis of $L$.}
+  {}
+  {sec:pairs}
+\ReaderAlias{def:embedded}{x}{y}
+\ReaderSymbol{def:embedded}{t}
+  {Test vector}
+  {Vector of $L^\perp$}
+  {A vector of $L^\perp$; the expression is required to be linear in it.}
+  {}
+  {rec:construction}
+\ReaderSymbol{def:embedded}{c}
+  {Scalars}
+  {Field elements}
+  {Scalars multiplying the two arguments.}
+  {}
+  {sec:pairs}
+\ReaderAlias{def:embedded}{c}{e}
+\ReaderSymbol{def:embedded}{L}
+  {Isotropic two-space}
+  {Totally isotropic space}
+  {A totally isotropic two-space $\langle x,y\rangle$.}
+  {}
+  {def:embedded}
+\ReaderSymbol{def:embedded}{\alpha}
+  {Coefficients}
+  {Field elements}
+  {Coefficients of a combination of the basis vectors.}
+  {}
+  {sec:pairs}
+\ReaderAlias{def:embedded}{\alpha}{\beta}
+\ReaderSymbol{def:embedded}{Z_{\rm emb}}
+  {Embedded pair functions}
+  {Vector space}
+  {The pair functions that pass the linearity condition on every totally isotropic two-space.}
+  {}
+  {def:embedded}
+\ReaderUse{def:embedded}{rec:construction}{k}
+
+% --- rec:coords ---
+\ReaderUse{rec:coords}{rec:construction}{k}
+\ReaderUse{rec:coords}{rec:construction}{V}
+\ReaderUse{rec:coords}{rec:construction}{\omega}
+\ReaderUse{rec:coords}{sec:pairs}{f}
+\ReaderSymbol{rec:coords}{x}
+  {Vectors}
+  {Nonzero vector}
+  {Nonzero vectors naming residues.}
+  {}
+  {sec:pairs}
+\ReaderAlias{rec:coords}{x}{y}
+\ReaderAlias{rec:coords}{x}{z}
+\ReaderUse{rec:coords}{sec:pairs}{a}
+\ReaderSymbol{rec:coords}{g}
+  {Semilinear similitude}
+  {Semilinear map}
+  {An invertible semilinear map with $\omega(gx,gy)=m\,\tau(\omega(x,y))$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{m}
+  {Multiplier}
+  {Field element}
+  {The scalar by which $g$ multiplies the form.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{\tau}
+  {Field automorphism}
+  {Automorphism of $k$}
+  {The automorphism that goes with the semilinear map $g$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{g_*}
+  {Transport}
+  {Operation on pair functions}
+  {$(g_*f)(gx,gy)=m\,\tau(f(x,y))$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{B}
+  {Height changes}
+  {Vector space}
+  {The pair functions $\Phi_h$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{\Phi_h}
+  {Coboundary pair function}
+  {Pair function}
+  {$\Phi_h(x,y)=\omega(h(x),y)+\omega(x,h(y))$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{h}
+  {Height}
+  {Homogeneous assignment}
+  {Gives $h(x)\in V/kx$ with $h(cx)=ch(x)$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{rec:coords}{c}
+  {Scalar}
+  {Field element}
+  {A nonzero scalar.}
+  {}
+  {rec:coords}
+
+% --- thm:iso ---
+\ReaderUse{thm:iso}{sec:pairs}{X_f}
+\ReaderUse{thm:iso}{rec:coords}{g}
+\ReaderUse{thm:iso}{rec:coords}{h}
+\ReaderUse{thm:iso}{rec:coords}{\Phi_h}
+\ReaderSymbol{thm:iso}{X_{f'}}
+  {Compared graphs}
+  {Simple graphs}
+  {The two graphs of the pair function $f'$.}
+  {}
+  {rec:coords}
+\ReaderAlias{thm:iso}{X_{f'}}{Y_{f'}}
+\ReaderSymbol{thm:iso}{f'}
+  {Second pair function}
+  {Pair function}
+  {The pair function of the second graph.}
+  {}
+  {rec:coords}
+\ReaderSymbol{thm:iso}{\lambda}
+  {Scalar}
+  {Nonzero field element}
+  {A common scalar factor.}
+  {}
+  {rec:coords}
+\ReaderSymbol{thm:iso}{q}
+  {Fixed sizes}
+  {Integers}
+  {The field order and dimension, the same for both graphs.}
+  {}
+  {rec:coords}
+\ReaderAlias{thm:iso}{q}{d}
+
+% --- proof-thm:iso ---
+\ReaderSymbol{proof-thm:iso}{x}
+  {Vectors}
+  {Nonzero vector}
+  {Nonzero vectors naming residues.}
+  {}
+  {sec:pairs}
+\ReaderAlias{proof-thm:iso}{x}{y}
+\ReaderAlias{proof-thm:iso}{x}{z}
+\ReaderUse{proof-thm:iso}{sec:pairs}{a}
+\ReaderUse{proof-thm:iso}{rec:coords}{g}
+\ReaderUse{proof-thm:iso}{rec:construction}{D}
+\ReaderUse{proof-thm:iso}{rec:construction}{F_x}
+\ReaderSymbol{proof-thm:iso}{F_y}
+  {Fibre}
+  {Affine space}
+  {The fibre over the residue $y$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{proof-thm:iso}{c_a}
+  {Ratio of a vector}
+  {Nonzero scalar}
+  {The factor with which the map sends the nonzero vector $a$ to $c_a a$.}
+  {}
+  {rec:coords}
+\ReaderSymbol{proof-thm:iso}{\lambda_x}
+  {Fibre scalar}
+  {Nonzero field element}
+  {The scalar part of the map on one fibre; shown to be the same for all.}
+  {}
+  {rec:coords}
+\ReaderAlias{proof-thm:iso}{\lambda_x}{\lambda_y}
+\ReaderAlias{proof-thm:iso}{\lambda_x}{\lambda}
+
+% --- rec:double ---
+\ReaderUse{rec:double}{rec:construction}{k}
+\ReaderUse{rec:double}{rec:construction}{q}
+\ReaderUse{rec:double}{rec:construction}{V}
+\ReaderUse{rec:double}{rec:construction}{\omega}
+\ReaderUse{rec:double}{sec:pairs}{f}
+\ReaderUse{rec:double}{def:embedded}{Z_{\rm emb}}
+\ReaderSymbol{rec:double}{x}
+  {Vectors}
+  {Nonzero vector}
+  {Nonzero vectors naming residues.}
+  {}
+  {sec:pairs}
+\ReaderAlias{rec:double}{x}{y}
+\ReaderAlias{rec:double}{x}{z}
+\ReaderSymbol{rec:double}{t}
+  {Test vector}
+  {Vector of $L^\perp$}
+  {A vector of $L^\perp$, naming a test residue when nonzero.}
+  {}
+  {rec:construction}
+\ReaderUse{rec:double}{def:embedded}{L}
+\ReaderUse{rec:double}{sec:pairs}{a}
+\ReaderUse{rec:double}{def:embedded}{\alpha}
+\ReaderSymbol{rec:double}{P}
+  {Test vertices}
+  {Vertex}
+  {Two vertices $(x,a)$ and $(y,b)$ over different residues.}
+  {}
+  {rec:double}
+\ReaderAlias{rec:double}{P}{Q}
+\ReaderSymbol{rec:double}{S}
+  {Vertex set}
+  {Set of vertices}
+  {Any set of vertices.}
+  {}
+  {rec:double}
+\ReaderSymbol{rec:double}{S^D}
+  {Common relatives}
+  {Set of vertices}
+  {All vertices $D$-related to every vertex of $S$.}
+  {}
+  {rec:double}
+\ReaderSymbol{rec:double}{D}
+  {Relation of a pair function}
+  {Reflexive relation}
+  {The relation $D_f$ of the pair function.}
+  {}
+  {rec:double}
+\ReaderSymbol{rec:double}{c}
+  {Height over a test residue}
+  {Class in $V/kt$}
+  {The height of a common perpendicular vertex over $t$.}
+  {}
+  {rec:double}
+\ReaderSymbol{rec:double}{e}
+  {Height over z}
+  {Class in $V/kz$}
+  {The height of a candidate vertex over $z$.}
+  {}
+  {rec:double}
+\ReaderSymbol{rec:double}{q^2}
+  {Bound}
+  {Integer}
+  {The square of the field order.}
+  {}
+  {rec:double}
+
+% --- sec:gluing ---
+\ReaderUse{sec:gluing}{rec:construction}{k}
+\ReaderUse{sec:gluing}{rec:construction}{q}
+\ReaderUse{sec:gluing}{rec:construction}{d}
+\ReaderUse{sec:gluing}{rec:construction}{V}
+\ReaderUse{sec:gluing}{rec:construction}{\omega}
+\ReaderSymbol{sec:gluing}{x}
+  {Residues}
+  {Projective points}
+  {Residues, also used as chosen representative vectors.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{x}{y}
+\ReaderAlias{sec:gluing}{x}{z}
+\ReaderSymbol{sec:gluing}{t}
+  {Test residue}
+  {Residue or vector}
+  {A residue orthogonal to the residues under discussion, or its representative vector: a point of $\mathbf P(T)$ in Steps 1, 2 and 4, and of $x^\perp$ in Step 3.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{L}
+  {Isotropic line}
+  {Totally isotropic space}
+  {The totally isotropic two-space $\langle x,y\rangle$ or $\langle x,z\rangle$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{T}
+  {Perpendicular}
+  {Subspace}
+  {$T=L^\perp$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{M}
+  {Nonisotropic two-space}
+  {Subspace}
+  {A nonisotropic two-space inside $x^\perp$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{P}
+  {Test vertices}
+  {Vertex}
+  {Vertices $P\in F_x$ and $Q\in F_y$.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{P}{Q}
+\ReaderSymbol{sec:gluing}{F_x}
+  {Fibre}
+  {Affine space}
+  {The affine fibre over the named residue.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{F_x}{F_y}
+\ReaderAlias{sec:gluing}{F_x}{F_z}
+\ReaderAlias{sec:gluing}{F_x}{F_t}
+\ReaderSymbol{sec:gluing}{\phi_x}
+  {Matching of directions}
+  {Bijection}
+  {The bijection from the points orthogonal to a residue to the directions of its fibre.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{\phi_x}{\phi_z}
+\ReaderAlias{sec:gluing}{\phi_x}{\phi_t}
+\ReaderSymbol{sec:gluing}{\mathbf P}
+  {Set of points}
+  {Operation}
+  {The projective points of a vector space.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{N_{d-2}}
+  {Point count}
+  {Integer}
+  {$(q^{d-2}-1)/(q-1)$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{S}
+  {Coordinate set}
+  {Set of directions}
+  {A set of coordinates onto which the lists of levels are projected.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{u}
+  {Points of the line}
+  {Projective points}
+  {Three different points of $\mathbf P(M)$.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{u}{v}
+\ReaderAlias{sec:gluing}{u}{w}
+\ReaderSymbol{sec:gluing}{w'}
+  {Secant point}
+  {Projective point}
+  {The point of the line $wx$ whose image lies on the secant.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{e}
+  {Third height}
+  {Height}
+  {The height over $z$ matched by the pair of heights.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{a}
+  {Heights}
+  {Height}
+  {Heights of vertices in their fibres.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{a}{b}
+\ReaderAlias{sec:gluing}{a}{c}
+\ReaderSymbol{sec:gluing}{U_x}
+  {Representing map}
+  {Semilinear map}
+  {The map $t\mapsto U_x(t)$ representing $\phi_x$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{\tau_x}
+  {Field automorphism}
+  {Automorphism of $k$}
+  {The automorphism that goes with $U_x$, and its inverse.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{\tau_x}{\tau_x^{-1}}
+\ReaderSymbol{sec:gluing}{\rho_{xt}}
+  {Level bijection}
+  {Bijection}
+  {The still arbitrary bijection between the levels of the two named fibres.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{\rho_{xt}}{\rho_{zt}}
+\ReaderAlias{sec:gluing}{\rho_{xt}}{\rho_{yt}}
+\ReaderAlias{sec:gluing}{\rho_{xt}}{\rho_{xz}}
+\ReaderSymbol{sec:gluing}{\alpha}
+  {Coefficients}
+  {Nonzero field elements}
+  {The coefficients in $z=\alpha x+\beta y$.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{\alpha}{\beta}
+\ReaderSymbol{sec:gluing}{T^*}
+  {Dual of the perpendicular}
+  {Dual space}
+  {The linear functionals on $T$.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{\lambda}
+  {Scalar}
+  {Field element}
+  {The scalar part of the induced bijection.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{r_{xz}}
+  {Slope}
+  {Nonzero field element}
+  {The slope of the affine level bijection between two fibres.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{r_{xz}}{r_{xt}}
+\ReaderAlias{sec:gluing}{r_{xz}}{r_{zt}}
+\ReaderAlias{sec:gluing}{r_{xz}}{r_{xx}}
+\ReaderAlias{sec:gluing}{r_{xz}}{r_{tx}}
+\ReaderAlias{sec:gluing}{r_{xz}}{r_{xt}^{-1}}
+\ReaderSymbol{sec:gluing}{s_x}
+  {Path product}
+  {Nonzero field element}
+  {The product of slopes along a path to the base residue.}
+  {}
+  {sec:gluing}
+\ReaderAlias{sec:gluing}{s_x}{s_t}
+\ReaderSymbol{sec:gluing}{f}
+  {Shift}
+  {Pair function}
+  {Minus the shift of a level bijection, extended by homogeneity.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{D_f}
+  {Relation of a pair function}
+  {Reflexive relation}
+  {The relation given by the pair function.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{D}
+  {Matched relation}
+  {Reflexive relation}
+  {The matching of blocks over orthogonal residues.}
+  {}
+  {sec:gluing}
+\ReaderSymbol{sec:gluing}{Z_{\rm emb}}
+  {Embedded pair functions}
+  {Vector space}
+  {The pair functions linear on every totally isotropic two-space.}
+  {}
+  {def:embedded}
+
+% --- glu:binary ---
+\ReaderUse{glu:binary}{rec:construction}{k}
+\ReaderUse{glu:binary}{rec:construction}{d}
+\ReaderUse{glu:binary}{rec:construction}{n}
+\ReaderUse{glu:binary}{rec:construction}{\omega}
+\ReaderUse{glu:binary}{sec:gluing}{x}
+\ReaderSymbol{glu:binary}{t}
+  {Evaluation vector}
+  {Nonzero vector of $x^\perp$}
+  {Labels a functional by evaluation; in the double test it lies in $T$, as a common test residue.}
+  {}
+  {sec:gluing}
+\ReaderUse{glu:binary}{sec:gluing}{T}
+\ReaderUse{glu:binary}{sec:gluing}{L}
+\ReaderUse{glu:binary}{sec:gluing}{F_x}
+\ReaderSymbol{glu:binary}{h}
+  {Binary function}
+  {Function}
+  {A function with $h(u+v)=h(u)+h(v)+h(x)\omega(u,v)$.}
+  {}
+  {glu:binary}
+\ReaderSymbol{glu:binary}{h_x}
+  {Binary functions}
+  {Function on a perpendicular}
+  {Elements of the fibre in the binary example, functions on $x^\perp$ and so on.}
+  {}
+  {glu:binary}
+\ReaderAlias{glu:binary}{h_x}{h_y}
+\ReaderAlias{glu:binary}{h_x}{h_z}
+\ReaderSymbol{glu:binary}{\ell}
+  {Linear part}
+  {Linear functional}
+  {The linear part of $h=\ell+cQ$.}
+  {}
+  {glu:binary}
+\ReaderSymbol{glu:binary}{Q}
+  {Quadratic refinement}
+  {Quadratic form}
+  {A quadratic form whose polar form is $\omega$.}
+  {}
+  {glu:binary}
+\ReaderSymbol{glu:binary}{u}
+  {Vectors}
+  {Vectors in a perpendicular}
+  {Two vectors of $x^\perp$.}
+  {}
+  {glu:binary}
+\ReaderAlias{glu:binary}{u}{v}
+\ReaderSymbol{glu:binary}{c}
+  {Coefficient}
+  {Element of $\mathbf F_2$}
+  {The coefficient of $Q$, and the polar coefficient of the prescribed function.}
+  {}
+  {glu:binary}
+
+% --- sec:classes ---
+\ReaderUse{sec:classes}{rec:construction}{k}
+\ReaderUse{sec:classes}{rec:construction}{q}
+\ReaderUse{sec:classes}{rec:construction}{p}
+\ReaderUse{sec:classes}{rec:construction}{\omega}
+\ReaderUse{sec:classes}{sec:pairs}{f_{\rm Sp}}
+\ReaderUse{sec:classes}{sec:pairs}{W_2}
+\ReaderUse{sec:classes}{sec:pairs}{\partial}
+\ReaderUse{sec:classes}{rec:coords}{B}
+\ReaderUse{sec:classes}{rec:coords}{\Phi_h}
+\ReaderSymbol{sec:classes}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Two vectors; independent where the line they span is used.}
+  {}
+  {sec:classes}
+\ReaderAlias{sec:classes}{x}{y}
+\ReaderSymbol{sec:classes}{t}
+  {Perpendicular vector}
+  {Vector}
+  {A vector of $L^\perp$.}
+  {}
+  {sec:classes}
+\ReaderSymbol{sec:classes}{L}
+  {Two-space}
+  {Subspace}
+  {The two-space $\langle x,y\rangle$, isotropic or not.}
+  {}
+  {sec:classes}
+\ReaderSymbol{sec:classes}{h}
+  {Height}
+  {Homogeneous assignment}
+  {A height with $f_{\rm Sp}=\Phi_h$, assumed for contradiction.}
+  {}
+  {sec:classes}
+\ReaderSymbol{sec:classes}{Q}
+  {Quadratic form}
+  {Quadratic form}
+  {A quadratic form with polar form $\omega$.}
+  {Characteristic two.}
+  {cls:parameter}
+\ReaderSymbol{sec:classes}{A}
+  {Bilinear form}
+  {Bilinear form}
+  {A bilinear form with $A(x,x)=Q(x)$.}
+  {Characteristic two.}
+  {cls:parameter}
+\ReaderSymbol{sec:classes}{R}
+  {Exceptional pair function}
+  {Pair function}
+  {$R(x,y)=\sqrt{Q(x)}\sqrt{Q(y)}+A(x,y)$.}
+  {Characteristic two.}
+  {cls:parameter}
+\ReaderSymbol{sec:classes}{a}
+  {Coefficients}
+  {Field elements}
+  {Coefficients of $f_{\rm Sp}$ and $R$, or the two halves of a coordinate vector.}
+  {}
+  {sec:classes}
+\ReaderAlias{sec:classes}{a}{b}
+\ReaderSymbol{sec:classes}{c}
+  {Coordinate halves}
+  {Coordinate vectors}
+  {The two halves of a second coordinate vector.}
+  {}
+  {sec:classes}
+\ReaderAlias{sec:classes}{c}{e}
+\ReaderSymbol{sec:classes}{\alpha}
+  {Coefficients}
+  {Nonzero field elements}
+  {Coefficients of a vector of the line.}
+  {}
+  {sec:classes}
+\ReaderAlias{sec:classes}{\alpha}{\beta}
+
+% --- cor:rings ---
+\ReaderUse{cor:rings}{rec:construction}{n}
+\ReaderUse{cor:rings}{rec:construction}{k}
+\ReaderUse{cor:rings}{sec:puzzle}{\epsilon}
+\ReaderUse{cor:rings}{sec:pairs}{W_2}
+
+% --- thm:embedded ---
+\ReaderUse{thm:embedded}{rec:construction}{n}
+\ReaderUse{thm:embedded}{rec:construction}{k}
+\ReaderUse{thm:embedded}{rec:construction}{p}
+\ReaderUse{thm:embedded}{rec:coords}{B}
+\ReaderUse{thm:embedded}{rec:coords}{\Phi_h}
+\ReaderUse{thm:embedded}{sec:pairs}{f_{\rm Sp}}
+\ReaderUse{thm:embedded}{sec:pairs}{W_2}
+\ReaderUse{thm:embedded}{sec:classes}{R}
+\ReaderUse{thm:embedded}{sec:classes}{Q}
+\ReaderUse{thm:embedded}{sec:classes}{A}
+\ReaderSymbol{thm:embedded}{Z_{\rm emb}}
+  {Embedded pair functions}
+  {Vector space}
+  {The pair functions linear on every totally isotropic two-space.}
+  {}
+  {def:embedded}
+\ReaderSymbol{thm:embedded}{\Phi}
+  {Height map}
+  {Linear map}
+  {The map $h\mapsto\Phi_h$.}
+  {}
+  {thm:embedded}
+\ReaderSymbol{thm:embedded}{h}
+  {Height}
+  {Homogeneous assignment}
+  {An argument of the height map.}
+  {}
+  {sec:classes}
+\ReaderSymbol{thm:embedded}{\widehat Q}
+  {Lifted quadratic form}
+  {Quadratic form over $W_2(k)$}
+  {$\sum_{i=1}^nX_iX_{i+n}+Z^2$.}
+  {}
+  {sec:classes}
+\ReaderSymbol{thm:embedded}{X_i}
+  {Coordinates}
+  {Coordinates over $W_2(k)$}
+  {Coordinates of the lifted quadratic space.}
+  {}
+  {sec:classes}
+\ReaderAlias{thm:embedded}{X_i}{X_{i+n}}
+\ReaderAlias{thm:embedded}{X_i}{Z^2}
+\ReaderSymbol{thm:embedded}{i}
+  {Index}
+  {Integer}
+  {Runs from $1$ to $n$.}
+  {}
+  {sec:classes}
+\ReaderSymbol{thm:embedded}{f_{\rm O}}
+  {Orthogonal pairing digit}
+  {Pair function}
+  {The digit of the polar pairing of singular lifts.}
+  {}
+  {emb:decomposition}
+
+% --- cls:action ---
+\ReaderUse{cls:action}{rec:construction}{k}
+\ReaderUse{cls:action}{rec:construction}{q}
+\ReaderUse{cls:action}{rec:construction}{p}
+\ReaderUse{cls:action}{rec:construction}{n}
+\ReaderUse{cls:action}{rec:construction}{\omega}
+\ReaderUse{cls:action}{sec:pairs}{f_{\rm Sp}}
+\ReaderUse{cls:action}{rec:coords}{B}
+\ReaderUse{cls:action}{rec:coords}{g}
+\ReaderUse{cls:action}{rec:coords}{m}
+\ReaderUse{cls:action}{rec:coords}{\tau}
+\ReaderUse{cls:action}{rec:coords}{g_*}
+\ReaderUse{cls:action}{sec:classes}{R}
+\ReaderUse{cls:action}{sec:classes}{Q}
+\ReaderUse{cls:action}{sec:classes}{A}
+\ReaderUse{cls:action}{sec:classes}{x}
+\ReaderSymbol{cls:action}{v}
+  {Image vector}
+  {Vector}
+  {$v=gy$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{u}
+  {Image vector}
+  {Vector}
+  {$u=gx$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{M}
+  {Matrix part}
+  {Matrix}
+  {The linear part in $g=M\tau$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{\widetilde M}
+  {Lifted matrix}
+  {Invertible matrix over $W_2(k)$}
+  {Any invertible lift of $M$, and its transpose.}
+  {}
+  {cls:action}
+\ReaderAlias{cls:action}{\widetilde M}{\widetilde M^t}
+\ReaderSymbol{cls:action}{J}
+  {Symplectic matrix}
+  {Matrix}
+  {The standard symplectic matrix.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{E}
+  {Matrix digit}
+  {Alternating matrix}
+  {The digit of $\widetilde M^tJ\widetilde M-[m]J$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{H}
+  {Lifting height}
+  {Homogeneous map}
+  {Defined by $\widetilde M[\tau x]=[u]+p\widetilde{H(u)}$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{\Phi_H}
+  {Height change}
+  {Pair function}
+  {The pair function $\Phi_h$ for the named height.}
+  {}
+  {cls:action}
+\ReaderAlias{cls:action}{\Phi_H}{\Phi_T}
+\ReaderSymbol{cls:action}{c}
+  {Digit value}
+  {Element of $k$}
+  {The element with $p[c]$ sent to $c$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{M^{-1}}
+  {Inverse}
+  {Matrix}
+  {The inverse of the matrix part.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{U}
+  {Triangular matrix}
+  {Matrix}
+  {A triangular matrix with $E$ read off as $U-U^t$, and its transpose.}
+  {}
+  {cls:action}
+\ReaderAlias{cls:action}{U}{U^t}
+\ReaderSymbol{cls:action}{u^t}
+  {Transpose}
+  {Row vector}
+  {The transpose of $u$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{T}
+  {Endomorphism}
+  {Linear map}
+  {Defined by $\omega(Tu,v)=u^tUv$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{Q'}
+  {Transported forms}
+  {Quadratic and bilinear forms}
+  {The forms moved by $g$, admissible for $\omega$.}
+  {}
+  {cls:action}
+\ReaderAlias{cls:action}{Q'}{A'}
+\ReaderSymbol{cls:action}{j}
+  {Degree of the field}
+  {Integer}
+  {The exponent in $q=2^j$.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{i}
+  {Frobenius index}
+  {Integer}
+  {The power of Frobenius.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{\Phi}
+  {Height map}
+  {Linear map}
+  {The map $h\mapsto\Phi_h$.}
+  {}
+  {thm:embedded}
+
+% --- emb:section ---
+\ReaderUse{emb:section}{rec:construction}{k}
+\ReaderUse{emb:section}{rec:construction}{p}
+\ReaderUse{emb:section}{rec:construction}{d}
+\ReaderUse{emb:section}{rec:construction}{n}
+\ReaderUse{emb:section}{rec:construction}{V}
+\ReaderUse{emb:section}{rec:construction}{\omega}
+\ReaderUse{emb:section}{sec:pairs}{f_{\rm Sp}}
+\ReaderUse{emb:section}{sec:pairs}{\partial}
+\ReaderUse{emb:section}{sec:pairs}{f}
+\ReaderUse{emb:section}{rec:coords}{\Phi_h}
+\ReaderSymbol{emb:section}{h}
+  {Height}
+  {Homogeneous assignment}
+  {Gives $h(x)\in V/\langle x\rangle$, homogeneous of degree one.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:section}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Vectors of the symplectic space, taken as bases of lines where stated. In the orthogonal model at the end of the section $u,v$ have their own meaning.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{x}{y}
+\ReaderAlias{emb:section}{x}{u}
+\ReaderAlias{emb:section}{x}{v}
+\ReaderAlias{emb:section}{x}{z}
+\ReaderSymbol{emb:section}{t}
+  {Perpendicular vector}
+  {Vector}
+  {A vector orthogonal to the line in question.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:section}{L}
+  {Lines}
+  {Two-dimensional spaces}
+  {A line means the two-dimensional space of a projective line.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{L}{M}
+\ReaderAlias{emb:section}{L}{N}
+\ReaderSymbol{emb:section}{Z_{\rm emb}}
+  {Embedded pair functions}
+  {Vector space}
+  {The pair functions passing the test on every totally isotropic line.}
+  {}
+  {def:embedded}
+\ReaderSymbol{emb:section}{Z_{\rm all}}
+  {Pair functions passing every test}
+  {Vector space}
+  {The members of $Z_{\rm emb}$ passing the test on every line.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:section}{\Delta_{x,y}}
+  {Additive defect}
+  {Operator}
+  {$\Delta_{x,y}g=g(x+y)-g(x)-g(y)$.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{\Delta_{x,y}}{\Delta_{u,v}}
+\ReaderAlias{emb:section}{\Delta_{x,y}}{\Delta_{u',v'}}
+\ReaderAlias{emb:section}{\Delta_{x,y}}{\Delta}
+\ReaderSymbol{emb:section}{G^f_{x,y}}
+  {Line defect}
+  {Function on the perpendicular}
+  {$G^f_{x,y}(t)=f(t,x+y)-f(t,x)-f(t,y)$ for the superscript pair function.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^f_{u,v}}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^f_{x,cy}}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^f_{x,(b/a)y}}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^{\Phi_h}_{x,y}}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^{f_{\rm Sp}}_{x,y}}
+\ReaderAlias{emb:section}{G^f_{x,y}}{G^R_{x,y}}
+\ReaderSymbol{emb:section}{a}
+  {Coefficients}
+  {Field elements}
+  {Coefficients of a vector $ax+by$, or values of the pairing.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{a}{b}
+\ReaderSymbol{emb:section}{w}
+  {Vector of the line}
+  {Vector}
+  {A vector $w=ax+by$ of the line.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:section}{c}
+  {Scalar}
+  {Nonzero field element}
+  {A nonzero scalar.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:section}{s}
+  {Scalar}
+  {Field element}
+  {A scalar in a homogeneity rule.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:section}{s}{s^2}
+\ReaderSymbol{emb:section}{Q}
+  {Quadratic form}
+  {Quadratic form}
+  {A quadratic form with polar form $\omega$.}
+  {Characteristic two.}
+  {emb:section}
+\ReaderSymbol{emb:section}{r}
+  {Square root of Q}
+  {Function}
+  {$r(x)=\sqrt{Q(x)}$, homogeneous of degree one.}
+  {Characteristic two.}
+  {emb:section}
+\ReaderSymbol{emb:section}{A}
+  {Bilinear form}
+  {Bilinear form}
+  {A bilinear form with $A(x,x)=Q(x)$.}
+  {Characteristic two.}
+  {emb:section}
+\ReaderSymbol{emb:section}{R}
+  {Exceptional pair function}
+  {Pair function}
+  {$R(x,y)=r(x)r(y)+A(x,y)$.}
+  {Characteristic two.}
+  {emb:section}
+\ReaderAlias{emb:section}{R}{R_{x,y}}
+
+% --- emb:additivity ---
+\ReaderUse{emb:additivity}{rec:construction}{k}
+\ReaderUse{emb:additivity}{rec:construction}{\omega}
+\ReaderSymbol{emb:additivity}{x}
+  {Vectors}
+  {Vectors of $U$ or $V$}
+  {Vectors of the space $U$ in Lemma 4.1, such as $u,v$ in a plane $H_i$, and of $V$ in Proposition 4.2.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:additivity}{x}{y}
+\ReaderAlias{emb:additivity}{x}{u}
+\ReaderAlias{emb:additivity}{x}{v}
+\ReaderAlias{emb:additivity}{x}{z}
+\ReaderUse{emb:additivity}{rec:construction}{n}
+\ReaderUse{emb:additivity}{emb:section}{Z_{\rm emb}}
+\ReaderUse{emb:additivity}{emb:section}{Z_{\rm all}}
+\ReaderUse{emb:additivity}{emb:section}{R}
+\ReaderUse{emb:additivity}{emb:section}{r}
+\ReaderUse{emb:additivity}{emb:section}{L}
+\ReaderSymbol{emb:additivity}{t}
+  {Value of the pairing}
+  {Field element}
+  {The argument of $b_i$, a value of $\omega$.}
+  {}
+  {emb:section}
+\ReaderUse{emb:additivity}{sec:pairs}{f}
+\ReaderUse{emb:additivity}{emb:section}{\Delta_{x,y}}
+\ReaderUse{emb:additivity}{emb:section}{G^f_{x,y}}
+\ReaderUse{emb:additivity}{emb:section}{a}
+\ReaderUse{emb:additivity}{emb:section}{s}
+\ReaderUse{emb:additivity}{sec:puzzle}{\F_2}
+\ReaderSymbol{emb:additivity}{g}
+  {Scalar function}
+  {Function to $k$}
+  {Homogeneous of degree one and additive on orthogonal pairs.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{U}
+  {Symplectic space}
+  {Nondegenerate space}
+  {A nondegenerate symplectic space of dimension at least four.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{Q_U}
+  {Quadratic form on U}
+  {Quadratic form}
+  {A quadratic form with polar form $\omega|_U$.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{\ell}
+  {Linear form}
+  {Linear functional}
+  {The linear part in the decomposition.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{C}
+  {Constant}
+  {Field element}
+  {The coefficient of $\sqrt{Q_U}$.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{H_i}
+  {Hyperbolic plane}
+  {Plane}
+  {One of the mutually perpendicular hyperbolic planes splitting $U$.}
+  {}
+  {emb:additivity}
+\ReaderAlias{emb:additivity}{H_i}{H_j}
+\ReaderSymbol{emb:additivity}{i}
+  {Index}
+  {Integer}
+  {Indices of the hyperbolic planes.}
+  {}
+  {emb:additivity}
+\ReaderAlias{emb:additivity}{i}{j}
+\ReaderSymbol{emb:additivity}{u_i}
+  {Vectors}
+  {Vectors in a plane}
+  {Vectors of the hyperbolic planes, or a basis of a second line.}
+  {}
+  {emb:additivity}
+\ReaderAlias{emb:additivity}{u_i}{u'}
+\ReaderAlias{emb:additivity}{u_i}{v'}
+\ReaderSymbol{emb:additivity}{b_i}
+  {Defect on a plane}
+  {Function of the pairing}
+  {The defect of $g$ on a hyperbolic plane as a function of the pairing.}
+  {}
+  {emb:additivity}
+\ReaderAlias{emb:additivity}{b_i}{b_j}
+\ReaderSymbol{emb:additivity}{\ell_{x,y}}
+  {Linear part}
+  {Linear functional}
+  {The linear part of the line defect.}
+  {}
+  {emb:additivity}
+\ReaderSymbol{emb:additivity}{c_{x,y}}
+  {Coefficient of a line}
+  {Field element}
+  {The coefficient of $r$ in the line defect.}
+  {}
+  {emb:additivity}
+\ReaderAlias{emb:additivity}{c_{x,y}}{c_{u,v}}
+\ReaderSymbol{emb:additivity}{\gamma}
+  {Common value}
+  {Field element}
+  {The value of the normalized coefficient on all nonsingular lines.}
+  {}
+  {emb:additivity}
+
+% --- emb:words ---
+\ReaderUse{emb:words}{rec:construction}{k}
+\ReaderUse{emb:words}{rec:construction}{d}
+\ReaderUse{emb:words}{rec:construction}{n}
+\ReaderUse{emb:words}{rec:construction}{V}
+\ReaderUse{emb:words}{rec:construction}{\omega}
+\ReaderUse{emb:words}{sec:pairs}{f}
+\ReaderUse{emb:words}{sec:pairs}{\partial}
+\ReaderUse{emb:words}{emb:section}{Z_{\rm all}}
+\ReaderUse{emb:words}{emb:section}{L}
+\ReaderUse{emb:words}{emb:section}{t}
+\ReaderSymbol{emb:words}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Vectors of the symplectic space, taken as bases of lines where stated.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:words}{x}{y}
+\ReaderAlias{emb:words}{x}{u}
+\ReaderAlias{emb:words}{x}{v}
+\ReaderAlias{emb:words}{x}{z}
+\ReaderSymbol{emb:words}{a}
+  {Coefficients}
+  {Field elements}
+  {Coefficients of a vector $ax+by$ of a line, or values of the pairing. The coefficient of the carry word has its own meaning at Lemma 4.3.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:words}{a}{b}
+\ReaderUse{emb:words}{emb:section}{\Delta_{x,y}}
+\ReaderUse{emb:words}{emb:section}{G^f_{x,y}}
+\ReaderSymbol{emb:words}{h}
+  {Height}
+  {Homogeneous assignment}
+  {A point height $h(x)\in V/\langle x\rangle$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{w}
+  {Vector of a line}
+  {Vector}
+  {A vector of $L$ where a representative is defined, and of the plane $P$ in the exterior check.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{D}
+  {Quotient vector}
+  {Element of $V/L$}
+  {A class in $V/L$, sent to the functional $\omega(\,\cdot\,,D)$ on $L^\perp$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{w_f}
+  {Projective word of a pair function}
+  {Word}
+  {The word assembled from the line defects of the pair function.}
+  {}
+  {emb:words}
+\ReaderAlias{emb:words}{w_f}{w_{\Phi_h}}
+\ReaderAlias{emb:words}{w_f}{w_{f_{\rm Sp}}}
+\ReaderSymbol{emb:words}{m_L}
+  {Representative}
+  {Homogeneous map}
+  {A representative $L\to V/L$ of the block of $w_f$ on $L$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{\delta}
+  {Coboundary map}
+  {Linear map}
+  {Sends a height to the word $w\mapsto h(w)\bmod L$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{\kappa}
+  {Carry word}
+  {Word}
+  {The word with defect $\partial([u]+[v]-[u+v])\bmod L$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{P}
+  {Plane}
+  {Three-dimensional space}
+  {A three-space representing a projective plane.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{\alpha}
+  {Functional}
+  {Linear functional}
+  {A functional vanishing on $P$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{C_d}
+  {Coboundaries}
+  {Vector space}
+  {$C_d=\im\delta$.}
+  {}
+  {emb:words}
+\ReaderSymbol{emb:words}{\im}
+  {Image}
+  {Operator}
+  {The image of a map.}
+  {}
+  {emb:words}
+
+% --- emb:zero ---
+\ReaderUse{emb:zero}{rec:construction}{k}
+\ReaderUse{emb:zero}{rec:construction}{d}
+\ReaderUse{emb:zero}{rec:construction}{V}
+\ReaderUse{emb:zero}{rec:construction}{\omega}
+\ReaderUse{emb:zero}{sec:puzzle}{\F_2}
+\ReaderSymbol{emb:zero}{f}
+  {Pair function}
+  {Function on orthogonal pairs}
+  {A pair function: antisymmetric, zero on dependent pairs and homogeneous in each argument. Remark 4.5 drops the zero diagonal and has its own meaning.}
+  {}
+  {def:embedded}
+\ReaderUse{emb:zero}{rec:coords}{B}
+\ReaderUse{emb:zero}{rec:coords}{\Phi_h}
+\ReaderUse{emb:zero}{emb:section}{Z_{\rm all}}
+\ReaderSymbol{emb:zero}{t}
+  {Test vector}
+  {Nonzero vector of $V$}
+  {A nonzero vector of $V$, restricted to $\langle x,y\rangle^\perp$ where a line is compared.}
+  {}
+  {emb:section}
+\ReaderSymbol{emb:zero}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Vectors of the symplectic space, taken as bases of lines where stated.}
+  {}
+  {emb:section}
+\ReaderAlias{emb:zero}{x}{y}
+\ReaderAlias{emb:zero}{x}{u}
+\ReaderAlias{emb:zero}{x}{v}
+\ReaderAlias{emb:zero}{x}{z}
+\ReaderUse{emb:zero}{emb:section}{s}
+\ReaderUse{emb:zero}{emb:section}{\Delta_{x,y}}
+\ReaderUse{emb:zero}{emb:section}{G^f_{x,y}}
+\ReaderUse{emb:zero}{emb:section}{Q}
+\ReaderUse{emb:zero}{emb:section}{A}
+\ReaderUse{emb:zero}{emb:words}{\delta}
+\ReaderUse{emb:zero}{emb:words}{w_f}
+\ReaderSymbol{emb:zero}{h_0}
+  {Height of a zero word}
+  {Homogeneous assignment}
+  {Defined by $f(t,y)=\omega(h_0(t),y)$ on $t^\perp$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{T}
+  {Endomorphism}
+  {Linear map}
+  {The linear map with $h_0(x)=Tx\bmod\langle x\rangle$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{\beta}
+  {Alternating form}
+  {Bilinear form}
+  {$\beta(x,y)=\omega(Tx,y)$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{S}
+  {Triangular form}
+  {Bilinear form}
+  {The strictly upper triangular part of the matrix of $\beta$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{T'}
+  {Triangular endomorphism}
+  {Linear map}
+  {Defined by $\omega(T'x,y)=S(x,y)$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{\ell}
+  {Linear form}
+  {Linear functional}
+  {A member of $V^*$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{V^*}
+  {Dual space}
+  {Dual space}
+  {The linear forms on $V$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{\ell^2}
+  {Square}
+  {Function}
+  {The square of a linear form.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:zero}{c}
+  {Coefficient}
+  {Field element}
+  {The coefficient of $Q$ in the diagonal.}
+  {}
+  {emb:zero}
+
+% --- emb:diagonal ---
+\ReaderSymbol{emb:diagonal}{b}
+  {Diagonal of a pair function}
+  {Function}
+  {$b(x)=f(x,x)$.}
+  {}
+  {emb:zero}
+\ReaderSymbol{emb:diagonal}{f}
+  {Extended pair function}
+  {Symmetric homogeneous function}
+  {A function allowed to take values on dependent pairs, keeping homogeneity, symmetry and the isotropic line tests.}
+  {Characteristic two.}
+  {emb:diagonal}
+
+% --- emb:decomposition ---
+\ReaderUse{emb:decomposition}{rec:construction}{k}
+\ReaderUse{emb:decomposition}{rec:construction}{q}
+\ReaderUse{emb:decomposition}{rec:construction}{p}
+\ReaderUse{emb:decomposition}{rec:construction}{d}
+\ReaderUse{emb:decomposition}{rec:construction}{n}
+\ReaderUse{emb:decomposition}{rec:construction}{\omega}
+\ReaderUse{emb:decomposition}{sec:pairs}{f}
+\ReaderUse{emb:decomposition}{sec:pairs}{f_{\rm Sp}}
+\ReaderUse{emb:decomposition}{sec:pairs}{\partial}
+\ReaderUse{emb:decomposition}{sec:pairs}{W_2}
+\ReaderUse{emb:decomposition}{rec:coords}{B}
+\ReaderUse{emb:decomposition}{rec:coords}{\Phi_h}
+\ReaderUse{emb:decomposition}{emb:section}{Z_{\rm all}}
+\ReaderUse{emb:decomposition}{emb:section}{Z_{\rm emb}}
+\ReaderUse{emb:decomposition}{emb:section}{A}
+\ReaderUse{emb:decomposition}{emb:section}{Q}
+\ReaderUse{emb:decomposition}{emb:section}{r}
+\ReaderUse{emb:decomposition}{emb:section}{R}
+\ReaderUse{emb:decomposition}{emb:section}{s}
+\ReaderUse{emb:decomposition}{emb:words}{h}
+\ReaderUse{emb:decomposition}{emb:words}{w_f}
+\ReaderUse{emb:decomposition}{emb:words}{\delta}
+\ReaderUse{emb:decomposition}{emb:words}{\kappa}
+\ReaderUse{emb:decomposition}{emb:words}{C_d}
+\ReaderSymbol{emb:decomposition}{T}
+  {Endomorphism}
+  {Linear map}
+  {An endomorphism of $V$, inducing the height $h(x)=Tx\bmod\langle x\rangle$, and then the variable of the map $T\mapsto\beta_T$.}
+  {}
+  {emb:zero}
+\ReaderUse{emb:decomposition}{emb:zero}{\ell}
+\ReaderSymbol{emb:decomposition}{\beta_T}
+  {Form of an endomorphism}
+  {Alternating form}
+  {$\beta_T(x,y)=\omega(Tx,y)+\omega(x,Ty)$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\Phi}
+  {Height map}
+  {Linear map}
+  {The map $h\mapsto\Phi_h$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{U}
+  {Endomorphism}
+  {Linear map}
+  {Defined by $\beta_T(x,y)=\omega(Ux,y)$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\id_V}
+  {Identity}
+  {Linear map}
+  {The identity of $V$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{N}
+  {Point count}
+  {Integer}
+  {$N=(q^d-1)/(q-1)$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{Q_0}
+  {Coordinate quadratic form}
+  {Quadratic form}
+  {$Q_0(x)=a\cdot b$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{r_0}
+  {Its square root}
+  {Function}
+  {$r_0(x)=\sqrt{Q_0(x)}$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{A_0}
+  {Coordinate bilinear form}
+  {Bilinear form}
+  {$A_0(x,y)=a\cdot v$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{R_0}
+  {Coordinate pair function}
+  {Pair function}
+  {The exceptional pair function of $Q_0,A_0$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\widehat Q}
+  {Lifted quadratic form}
+  {Quadratic form over $W_2(k)$}
+  {$\sum X_iX_{n+i}+Z^2$ on the free module of rank $d+1$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{X}
+  {Coordinates}
+  {Coordinates over $W_2(k)$}
+  {Coordinates of the lifted quadratic space.}
+  {}
+  {emb:decomposition}
+\ReaderAlias{emb:decomposition}{X}{Y}
+\ReaderAlias{emb:decomposition}{X}{Z}
+\ReaderAlias{emb:decomposition}{X}{X_i}
+\ReaderAlias{emb:decomposition}{X}{X_{n+i}}
+\ReaderAlias{emb:decomposition}{X}{Y_i}
+\ReaderAlias{emb:decomposition}{X}{Z^2}
+\ReaderAlias{emb:decomposition}{X}{Z'}
+\ReaderSymbol{emb:decomposition}{i}
+  {Index}
+  {Integer}
+  {Runs from $1$ to $n$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\widehat x}
+  {Singular lift}
+  {Vector over $W_2(k)$}
+  {The lifted singular point over a residue field vector, and its scaling rule.}
+  {}
+  {emb:decomposition}
+\ReaderAlias{emb:decomposition}{\widehat x}{\widehat y}
+\ReaderAlias{emb:decomposition}{\widehat x}{\widehat s}
+\ReaderSymbol{emb:decomposition}{\widetilde h}
+  {Lift of a height}
+  {Vector over $W_2(k)$}
+  {A lift of a vector representative of $h(x)$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\widehat B}
+  {Lifted polar form}
+  {Bilinear form}
+  {The polar form of $\widehat Q$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{\widehat\omega}
+  {Lifted form}
+  {Alternating form}
+  {The standard lifted alternating form.}
+  {}
+  {emb:decomposition}
+\ReaderAlias{emb:decomposition}{\widehat\omega}{\widehat \omega}
+\ReaderSymbol{emb:decomposition}{f_{\rm O}}
+  {Orthogonal pairing digit}
+  {Pair function}
+  {$\partial\widehat B(\widehat x,\widehat y)$.}
+  {}
+  {emb:decomposition}
+\ReaderSymbol{emb:decomposition}{w}
+  {Representing vector}
+  {Vector}
+  {The vector with $\omega(\cdot,w)=\ell$.}
+  {}
+  {emb:decomposition}
+
+% --- sec:projective ---
+\ReaderUse{sec:projective}{rec:construction}{k}
+\ReaderUse{sec:projective}{rec:construction}{p}
+\ReaderUse{sec:projective}{sec:pairs}{W_2}
+\ReaderUse{sec:projective}{sec:pairs}{\partial}
+\ReaderSymbol{sec:projective}{r}
+  {Dimension}
+  {Integer}
+  {The dimension of the space $V$ in this section.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{V}
+  {Vector space}
+  {Vector space}
+  {An $r$-dimensional space over $k$; no form is used here.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{k^r}
+  {Coordinate space}
+  {Vector space}
+  {The space of dimension $r$ over $k$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\PG}
+  {Projective space}
+  {Projective geometry}
+  {The projective space of a vector space.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{L}
+  {Line}
+  {Two-dimensional space}
+  {A two-space representing a projective line, or a source space of homogeneous maps.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{M}
+  {Target space}
+  {Vector space}
+  {The target space of the homogeneous maps.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{Q}
+  {Block space}
+  {Vector space}
+  {$Q(L;M)$ is the space of degree-one homogeneous maps $L\to M$ modulo linear maps.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{g}
+  {Homogeneous map}
+  {Function}
+  {A map with $g(tx)=tg(x)$. In the paragraph just before Theorem 5.1, an element of $\mathrm{GL}(V)$ transporting blocks, with $g^{-1}$ on the inputs.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{t}
+  {Scalar}
+  {Field element}
+  {A scalar.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{x}
+  {Vectors}
+  {Vectors of the stated space}
+  {Vectors of the space named where they appear, such as $L$, $U$ or $V$; independent where they name a line.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{x}{y}
+\ReaderSymbol{sec:projective}{u}
+  {Basis vectors}
+  {Vectors}
+  {A basis of a line.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{u}{v}
+\ReaderSymbol{sec:projective}{c}
+  {Scalar}
+  {Nonzero field element}
+  {A nonzero scalar.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\Delta}
+  {Additive defect}
+  {Operator}
+  {$\Delta g(x,y)=g(x+y)-g(x)-g(y)$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{M^{q-1}}
+  {Defect coordinates}
+  {Vector space}
+  {The $q-1$ values of the defect.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{E_V}
+  {Projective words}
+  {Vector space}
+  {$E_V=\bigoplus_L Q(L;V/L)$, written $E_r$ on $k^r$.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{E_V}{E_r}
+\ReaderSymbol{sec:projective}{C_V}
+  {Coboundaries}
+  {Vector space}
+  {$C_V=\im\delta$, written $C_r$ on $k^r$.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{C_V}{C_r}
+\ReaderSymbol{sec:projective}{\delta}
+  {Coboundary map}
+  {Linear map}
+  {Sends a point height to its classes on all lines.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\im}
+  {Image}
+  {Operator}
+  {The image of a map.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{h}
+  {Point height}
+  {Homogeneous assignment}
+  {$h(x)\in V/\langle x\rangle$ for $x\ne0$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{d}
+  {Word}
+  {Projective word}
+  {A word in $E_V$; $d(x,y)$ is the defect of its block on $\langle x,y\rangle$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{P}
+  {Plane}
+  {Three-dimensional space}
+  {A three-space representing a projective plane.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\delta_0^P}
+  {Scalar coboundary}
+  {Linear map}
+  {Sends a homogeneous scalar map on $P$ to its classes on the lines of $P$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{a}
+  {Functional}
+  {Linear functional}
+  {A member of the annihilator of a plane.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\ann}
+  {Annihilator}
+  {Operator}
+  {The linear functionals vanishing on a subspace.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{V^*}
+  {Dual space}
+  {Dual space}
+  {The linear functionals on $V$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\kappa}
+  {Carry word}
+  {Word}
+  {The word of the carry in Teichmüller addition; a subscript names the space, line or dimension.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{\kappa}{\kappa_L}
+\ReaderAlias{sec:projective}{\kappa}{\kappa_U}
+\ReaderAlias{sec:projective}{\kappa}{\kappa_V}
+\ReaderAlias{sec:projective}{\kappa}{\kappa_3}
+\ReaderSymbol{sec:projective}{s}
+  {Scalar}
+  {Field element}
+  {A scalar.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\tilde x}
+  {Lift}
+  {Lift over $W_2(k)$}
+  {A lift of the named element, row or matrix.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{\tilde x}{\tilde a}
+\ReaderAlias{sec:projective}{\tilde x}{\tilde i}
+\ReaderSymbol{sec:projective}{b}
+  {Ring element}
+  {Element of $W_2(k)$}
+  {An element with reduction $\bar b$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\bar b}
+  {Reduction}
+  {Field element}
+  {The reduction of $b$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{z}
+  {Digit ideal element}
+  {Element of $pW_2(k)$}
+  {An element of the square-zero ideal.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{i}
+  {Injection}
+  {Linear map}
+  {An injection $i\colon U\to V$ with a retraction.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\pi}
+  {Retraction}
+  {Linear map}
+  {A retraction $\pi\colon V\to U$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{U}
+  {Subspace}
+  {Vector space}
+  {A space injected into $V$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{e}
+  {Complement vector}
+  {Vector}
+  {A vector with $V=U\oplus\langle e\rangle$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{d^{U,e}}
+  {Internal projection}
+  {Word}
+  {The projection along $e$ of the blocks on lines in $U$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{b_i}
+  {Lifting defect}
+  {Homogeneous map}
+  {$b_i(x)=\partial(\tilde i[x]-[ix])$.}
+  {}
+  {prj:words}
+\ReaderSymbol{sec:projective}{\GL}
+  {General linear group}
+  {Group}
+  {The invertible linear maps.}
+  {}
+  {prj:words}
+
+% --- thm:projective ---
+\ReaderUse{thm:projective}{rec:construction}{k}
+\ReaderUse{thm:projective}{sec:projective}{r}
+\ReaderUse{thm:projective}{sec:projective}{\kappa}
+\ReaderUse{thm:projective}{sec:projective}{C_V}
+
+% --- prj:kernel ---
+\ReaderUse{prj:kernel}{rec:construction}{k}
+\ReaderUse{prj:kernel}{rec:construction}{q}
+\ReaderUse{prj:kernel}{rec:construction}{p}
+\ReaderUse{prj:kernel}{sec:projective}{r}
+\ReaderUse{prj:kernel}{sec:projective}{V}
+\ReaderUse{prj:kernel}{sec:projective}{h}
+\ReaderUse{prj:kernel}{sec:projective}{\delta}
+\ReaderSymbol{prj:kernel}{x}
+  {Vectors}
+  {Vectors of $V$}
+  {Vectors; independent where a line is named by them.}
+  {}
+  {prj:words}
+\ReaderAlias{prj:kernel}{x}{y}
+\ReaderUse{prj:kernel}{sec:projective}{\kappa}
+\ReaderUse{prj:kernel}{sec:projective}{C_V}
+\ReaderUse{prj:kernel}{sec:projective}{\Delta}
+\ReaderUse{prj:kernel}{sec:projective}{t}
+\ReaderSymbol{prj:kernel}{\F_p}
+  {Prime field}
+  {Finite field}
+  {The field with $p$ elements, contained in $k$.}
+  {}
+  {sec:projective}
+\ReaderSymbol{prj:kernel}{A}
+  {Endomorphism}
+  {Linear map}
+  {A linear map with $h(x)=Ax\bmod\langle x\rangle$.}
+  {}
+  {prj:kernel}
+\ReaderSymbol{prj:kernel}{\End}
+  {Endomorphisms}
+  {Operator}
+  {The linear maps of a space to itself.}
+  {}
+  {prj:kernel}
+\ReaderSymbol{prj:kernel}{e_i}
+  {Basis vector}
+  {Vector}
+  {A vector of the chosen coordinate basis.}
+  {}
+  {prj:kernel}
+\ReaderAlias{prj:kernel}{e_i}{e_1}
+\ReaderAlias{prj:kernel}{e_i}{e_r}
+\ReaderAlias{prj:kernel}{e_i}{e_j}
+\ReaderAlias{prj:kernel}{e_i}{e_2}
+\ReaderAlias{prj:kernel}{e_i}{e_3}
+\ReaderSymbol{prj:kernel}{H}
+  {Lifted height}
+  {Homogeneous map}
+  {A map $V\to V$ representing the normalized height.}
+  {}
+  {prj:kernel}
+\ReaderSymbol{prj:kernel}{H_i}
+  {Coordinate of the lift}
+  {Field-valued function}
+  {A coordinate of the lifted height.}
+  {}
+  {prj:kernel}
+\ReaderAlias{prj:kernel}{H_i}{H_j}
+\ReaderSymbol{prj:kernel}{x_i}
+  {Coordinate}
+  {Field element}
+  {A coordinate of $x$.}
+  {}
+  {prj:kernel}
+\ReaderAlias{prj:kernel}{x_i}{x_j}
+\ReaderSymbol{prj:kernel}{i}
+  {Coordinate index}
+  {Integer}
+  {Distinct coordinate positions.}
+  {}
+  {prj:kernel}
+\ReaderAlias{prj:kernel}{i}{j}
+\ReaderAlias{prj:kernel}{i}{\ell}
+\ReaderSymbol{prj:kernel}{s}
+  {Ratio}
+  {Nonzero field element}
+  {A ratio of coordinates.}
+  {}
+  {prj:kernel}
+\ReaderSymbol{prj:kernel}{F_{ij}}
+  {Difference of ratios}
+  {Function of the ratio}
+  {$H_i(x)/x_i-H_j(x)/x_j$ as a function of $x_j/x_i$.}
+  {}
+  {prj:kernel}
+\ReaderAlias{prj:kernel}{F_{ij}}{F_{i\ell}}
+\ReaderAlias{prj:kernel}{F_{ij}}{F_{j\ell}}
+
+% --- prj:hyperplane ---
+\ReaderUse{prj:hyperplane}{rec:construction}{k}
+\ReaderUse{prj:hyperplane}{sec:projective}{V}
+\ReaderUse{prj:hyperplane}{sec:projective}{L}
+\ReaderSymbol{prj:hyperplane}{x}
+  {Vectors}
+  {Vectors of $W$ or $V$}
+  {In Lemma 5.4 and its proof, vectors of the space $W$; afterwards, vectors of $V$.}
+  {}
+  {prj:words}
+\ReaderAlias{prj:hyperplane}{x}{y}
+\ReaderSymbol{prj:hyperplane}{g}
+  {Homogeneous map}
+  {Function}
+  {A map with $g(tx)=tg(x)$.}
+  {}
+  {prj:words}
+\ReaderUse{prj:hyperplane}{sec:projective}{\delta}
+\ReaderUse{prj:hyperplane}{sec:projective}{d}
+\ReaderUse{prj:hyperplane}{sec:projective}{a}
+\ReaderUse{prj:hyperplane}{sec:projective}{e}
+\ReaderUse{prj:hyperplane}{sec:projective}{U}
+\ReaderUse{prj:hyperplane}{sec:projective}{\kappa}
+\ReaderUse{prj:hyperplane}{sec:projective}{C_V}
+\ReaderUse{prj:hyperplane}{sec:projective}{\Delta}
+\ReaderUse{prj:hyperplane}{sec:projective}{P}
+\ReaderUse{prj:hyperplane}{sec:projective}{t}
+\ReaderSymbol{prj:hyperplane}{u}
+  {Vectors of U}
+  {Vectors}
+  {Vectors of $U$, independent where stated; lines have bases such as $e,u$ or $e+u,v$.}
+  {}
+  {prj:words}
+\ReaderAlias{prj:hyperplane}{u}{v}
+\ReaderUse{prj:hyperplane}{sec:projective}{c}
+\ReaderUse{prj:hyperplane}{sec:projective}{d^{U,e}}
+\ReaderSymbol{prj:hyperplane}{M}
+  {Target space or line}
+  {Vector space}
+  {The target of the homogeneous maps in Lemma 5.4, and in Proposition 5.5 a line neither in $U$ nor through $e$, with block $d_M$.}
+  {}
+  {prj:words}
+\ReaderUse{prj:hyperplane}{sec:projective}{\ann}
+\ReaderUse{prj:hyperplane}{sec:projective}{Q}
+\ReaderUse{prj:hyperplane}{sec:projective}{s}
+\ReaderSymbol{prj:hyperplane}{W}
+  {Vector space}
+  {Vector space}
+  {The space on whose lines a family of classes is given.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{z}
+  {Vector}
+  {Vector of $W$}
+  {A third vector.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{\varepsilon}
+  {Complementary functional}
+  {Linear functional}
+  {Zero on $U$ with $\varepsilon(e)=1$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{C_U}
+  {Coboundaries on U}
+  {Vector space}
+  {The coboundaries on $U$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{K}
+  {Plane}
+  {Three-dimensional space}
+  {A plane used for one exterior check.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{P'}
+  {Plane missing e}
+  {Three-dimensional space}
+  {A plane not containing $e$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{f_M}
+  {Scalar block}
+  {Block}
+  {The class in $Q(M;k)$ with $d_M=f_M(e\bmod M)$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{d_M}
+  {Block of the word}
+  {Block}
+  {The block of $d$ on $M$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{D}
+  {Edge function}
+  {Function of two vectors}
+  {The defect of $f$ at $(e+u,u'-u)$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{u'}
+  {Vectors of U}
+  {Vectors}
+  {Further vectors of $U$.}
+  {}
+  {prj:hyperplane}
+\ReaderAlias{prj:hyperplane}{u'}{u_0}
+\ReaderSymbol{prj:hyperplane}{\alpha}
+  {Potential}
+  {Function on $U$}
+  {A function with $D(u,u')=\alpha(u')-\alpha(u)$.}
+  {}
+  {prj:hyperplane}
+\ReaderSymbol{prj:hyperplane}{A}
+  {Scalar primitive}
+  {Homogeneous map}
+  {The homogeneous scalar map on $V$ built from $\alpha$.}
+  {}
+  {prj:hyperplane}
+
+% --- prj:perspectivities ---
+\ReaderUse{prj:perspectivities}{rec:construction}{k}
+\ReaderUse{prj:perspectivities}{sec:projective}{V}
+\ReaderUse{prj:perspectivities}{sec:projective}{d}
+\ReaderUse{prj:perspectivities}{sec:projective}{U}
+\ReaderUse{prj:perspectivities}{sec:projective}{e}
+\ReaderSymbol{prj:perspectivities}{x}
+  {Vector}
+  {Vector of $V$}
+  {A vector of $V$ in the difference of the two projections, of the line $L$ in the restriction of $g$, and of the plane $U$ in the graph $U'$ and its composite map.}
+  {}
+  {prj:words}
+\ReaderUse{prj:perspectivities}{sec:projective}{a}
+\ReaderSymbol{prj:perspectivities}{g}
+  {Homogeneous map}
+  {Function}
+  {A map with $g(tx)=tg(x)$.}
+  {}
+  {prj:words}
+\ReaderUse{prj:perspectivities}{sec:projective}{L}
+\ReaderUse{prj:perspectivities}{sec:projective}{s}
+\ReaderUse{prj:perspectivities}{sec:projective}{\kappa}
+\ReaderSymbol{prj:perspectivities}{\pi}
+  {Perspectivity}
+  {Isomorphism}
+  {Projection $U'\to U$ along $e$.}
+  {}
+  {prj:words}
+\ReaderUse{prj:perspectivities}{sec:projective}{\ann}
+\ReaderUse{prj:perspectivities}{sec:projective}{\GL}
+\ReaderUse{prj:perspectivities}{sec:projective}{d^{U,e}}
+\ReaderSymbol{prj:perspectivities}{\rho_U}
+  {Internal class}
+  {Map on words}
+  {$\rho_U(d)=[d^{U,e}]$ in $E_U/C_U$.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{\rho_U}{\rho_{U'}}
+\ReaderSymbol{prj:perspectivities}{e'}
+  {Complementary points}
+  {Vectors}
+  {Vectors outside the planes used.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{e'}{e_1}
+\ReaderAlias{prj:perspectivities}{e'}{e_2}
+\ReaderSymbol{prj:perspectivities}{u_0}
+  {Shift}
+  {Vector of $U$}
+  {The vector with $e'=e+u_0$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{\varepsilon}
+  {Functional}
+  {Linear functional}
+  {The member of $\ann(U)$ with $\varepsilon(e)=1$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{\delta_U}
+  {Coboundary on U}
+  {Linear map}
+  {The coboundary map of $U$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{E_U}
+  {Words and coboundaries on U}
+  {Vector spaces}
+  {The words and coboundaries of the plane $U$.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{E_U}{C_U}
+\ReaderSymbol{prj:perspectivities}{U'}
+  {Second plane}
+  {Three-dimensional space}
+  {A second plane missing the complementary point.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{L'}
+  {Line of the second plane}
+  {Line}
+  {A line of $U'$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{K}
+  {Plane through e}
+  {Three-dimensional space}
+  {$K=L+\langle e\rangle=L'+\langle e\rangle$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{\pi^*}
+  {Pull back and inverse}
+  {Maps}
+  {Pull back along the perspectivity, and its inverse.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{\pi^*}{\pi^{-1}}
+\ReaderSymbol{prj:perspectivities}{U^*}
+  {Dual of U}
+  {Dual space}
+  {The linear functionals on $U$.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{\pi_i}
+  {Perspectivity from a point}
+  {Isomorphism}
+  {Projection $U'\to U$ along $e_i$, and its inverse.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{\pi_i}{\pi_2}
+\ReaderAlias{prj:perspectivities}{\pi_i}{\pi_1^{-1}}
+\ReaderSymbol{prj:perspectivities}{\AGL_2}
+  {Affine group}
+  {Group}
+  {The affine transformations of the plane.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{B}
+  {Linear part}
+  {Matrix}
+  {The linear block of an affine matrix.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{b}
+  {Translation part}
+  {Vector}
+  {The translation block of an affine matrix.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{C_4}
+  {Coboundaries}
+  {Vector space}
+  {The coboundaries in the named dimension.}
+  {}
+  {prj:perspectivities}
+\ReaderAlias{prj:perspectivities}{C_4}{C_r}
+\ReaderSymbol{prj:perspectivities}{r}
+  {Dimension}
+  {Integer}
+  {The dimension of the space.}
+  {}
+  {prj:perspectivities}
+
+% --- sec:pairs ---
+\ReaderSymbol{sec:pairs}{\leftrightarrow}
+  {Correspondence}
+  {Relation}
+  {$r\widetilde c$ corresponds to the digit $c$.}
+  {}
+  {sec:pairs}
+
+% --- sec:classes ---
+\ReaderSymbol{sec:classes}{f}
+  {Pair function}
+  {Pair function}
+  {A pair function written in the two generators and a height term.}
+  {}
+  {sec:classes}
+
+% --- emb:section ---
+\ReaderSymbol{emb:section}{g}
+  {Function}
+  {Function to $k$}
+  {The argument of the additive defect.}
+  {}
+  {emb:section}
+
+% --- aff:plane ---
+\ReaderUse{aff:plane}{rec:construction}{k}
+\ReaderUse{aff:plane}{rec:construction}{q}
+\ReaderUse{aff:plane}{rec:construction}{p}
+\ReaderSymbol{aff:plane}{U}
+  {Three-space}
+  {Vector space}
+  {$U=W\oplus ke_3$ with $W=k^2$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:plane}{W}{k^2}
+\ReaderSymbol{aff:plane}{e_3}
+  {Third basis vector}
+  {Vector}
+  {The vector completing $W$ to $U$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{\PG}
+  {Projective space}
+  {Projective geometry}
+  {The projective space of a vector space.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{\varphi}
+  {Third coordinate}
+  {Linear functional}
+  {$\varphi(u+se_3)=s$ for $u\in W$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{u}
+  {Vector of W}
+  {Vector}
+  {A vector of $W$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{s}
+  {Scalar}
+  {Field element}
+  {A scalar.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{B}
+  {Affine group}
+  {Group}
+  {The stabilizer of the line at infinity acting trivially on $U/W$, isomorphic to $\mathrm{AGL}_2(k)$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{M}
+  {Linear part}
+  {Invertible matrix}
+  {A member of $\mathrm{GL}(W)$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{a}
+  {Vector of W}
+  {Vector}
+  {A vector of $W$, naming a translation or a point at infinity.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{\GL}
+  {General linear group}
+  {Group}
+  {The invertible linear maps.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{\AGL_2}
+  {Affine group}
+  {Group}
+  {The group of affine transformations of the plane.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{L}
+  {Affine line}
+  {Two-dimensional space}
+  {A line $\langle a,x_0\rangle$ with $L\cap W=\langle a\rangle$.}
+  {}
+  {aff:plane}
+\ReaderSymbol{aff:plane}{x_0}
+  {Affine point}
+  {Vector}
+  {A vector with $\varphi(x_0)=1$.}
+  {}
+  {aff:plane}
+
+% --- thm:plane ---
+\ReaderUse{thm:plane}{rec:construction}{q}
+\ReaderSymbol{thm:plane}{\kappa}
+  {Carry word}
+  {Word}
+  {The word of the carry in Teichmüller addition.}
+  {}
+  {prj:words}
+\ReaderSymbol{thm:plane}{E_3}
+  {Projective words}
+  {Vector space}
+  {The words on the three-space.}
+  {}
+  {prj:words}
+\ReaderAlias{thm:plane}{E_3}{E}
+\ReaderSymbol{thm:plane}{C_3}
+  {Coboundaries}
+  {Vector space}
+  {The coboundaries on the three-space.}
+  {}
+  {prj:words}
+\ReaderAlias{thm:plane}{C_3}{C}
+\ReaderUse{thm:plane}{aff:plane}{B}
+\ReaderUse{thm:plane}{aff:plane}{U}
+\ReaderUse{thm:plane}{aff:plane}{\GL}
+\ReaderUse{thm:plane}{rec:construction}{k}
+
+% --- aff:action ---
+\ReaderUse{aff:action}{rec:construction}{k}
+\ReaderUse{aff:action}{rec:construction}{q}
+\ReaderUse{aff:action}{rec:construction}{p}
+\ReaderUse{aff:action}{aff:plane}{U}
+\ReaderSymbol{aff:action}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:action}{W}{k^2}
+\ReaderUse{aff:action}{aff:plane}{e_3}
+\ReaderUse{aff:action}{aff:plane}{\varphi}
+\ReaderUse{aff:action}{aff:plane}{a}
+\ReaderUse{aff:action}{aff:plane}{B}
+\ReaderSymbol{aff:action}{L}
+  {Line}
+  {Two-dimensional space}
+  {A two-dimensional subspace of $U$, including $W$.}
+  {}
+  {aff:plane}
+\ReaderUse{aff:action}{thm:plane}{E_3}
+\ReaderUse{aff:action}{thm:plane}{C_3}
+\ReaderUse{aff:action}{aff:plane}{\GL}
+\ReaderUse{aff:action}{aff:plane}{s}
+\ReaderUse{aff:action}{aff:plane}{M}
+\ReaderSymbol{aff:action}{w}
+  {Word}
+  {Projective word}
+  {A word in $E$; it assigns to each line $L$ a class $w_L$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{w_L}
+  {Block of the word}
+  {Class of homogeneous maps}
+  {The block on the named line.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{w_L}{w_W}
+\ReaderSymbol{aff:action}{\gamma}
+  {Representative}
+  {Homogeneous map}
+  {A map $L\to U/L$ of degree one representing a block.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{h}
+  {Height}
+  {Homogeneous assignment}
+  {Assigns to $v\ne0$ an element of $U/\langle v\rangle$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{v}
+  {Point}
+  {Nonzero vector}
+  {A nonzero vector naming a projective point.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{v}{z}
+\ReaderSymbol{aff:action}{h_L}
+  {Reduced height}
+  {Homogeneous map}
+  {A height reduced modulo the named line.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{h_L}{h_W}
+\ReaderAlias{aff:action}{h_L}{H_L}
+\ReaderSymbol{aff:action}{\delta}
+  {Coboundary map}
+  {Linear map}
+  {Sends a height to its classes on the lines.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{g}
+  {Linear map}
+  {Element of $\mathrm{GL}(U)$}
+  {An invertible linear map, acting on heights and words.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{g^{-1}}
+  {Inverse}
+  {Linear map}
+  {The inverse of $g$, and the block moved by it.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{g^{-1}}{w_{g^{-1}L}}
+\ReaderSymbol{aff:action}{\im}
+  {Image}
+  {Operator}
+  {The image of a map.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{K}
+  {Kernel heights}
+  {Vector space}
+  {$K=\ker\delta$, isomorphic to $\mathrm{End}(U)/k\,\mathrm{id}$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\End}
+  {Endomorphisms}
+  {Operator}
+  {The linear maps of a space to itself.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\id}
+  {Identity}
+  {Linear map}
+  {The identity map.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{A}
+  {Endomorphism}
+  {Linear map}
+  {An endomorphism of $U$ giving the height $v\mapsto Av$, or of $W$ for the image of $\eta$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{I}
+  {Invariant words}
+  {Subspace of $E$}
+  {The inverse image in $E$ of $(E/C)^B$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{I_0}
+  {Normalized invariant words}
+  {Subspace of $E$}
+  {The members of $I$ with $w_W=0$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{H}
+  {Correcting height}
+  {Height}
+  {A height subtracted to normalize the word.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{c}
+  {Height of a point}
+  {Element of $U/\langle v\rangle$}
+  {The second component of a point of the incidence structure.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\widetilde A_w}
+  {Lifts of the linear group}
+  {Group}
+  {The pairs $(g,h)$ with $\delta h=w-g\cdot w$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{g'}
+  {Second pair}
+  {Group element}
+  {The second factor of a product.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{g'}{h'}
+\ReaderSymbol{aff:action}{h_{gL}}
+  {Reduced height}
+  {Homogeneous map}
+  {$h$ reduced modulo $gL$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\pi}
+  {Projection}
+  {Group homomorphism}
+  {Sends $(g,h)$ to $g$; its kernel is $K$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{S_H}
+  {Change of height}
+  {Isomorphism}
+  {Subtracting a height from the point coordinates and line representatives.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{S_H^{-1}}
+  {Inverse change}
+  {Isomorphism}
+  {The inverse of $S_H$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\widetilde \ell_\infty}
+  {Lifted line at infinity}
+  {Lifted line}
+  {The line $(W,0)$ of the incidence structure.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{\widetilde \ell_\infty}{\widetilde\ell_\infty}
+\ReaderSymbol{aff:action}{x}
+  {Vector}
+  {Vector of $U$}
+  {A vector of the three-space.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\tau_a}
+  {Translation}
+  {Linear map}
+  {$\tau_ax=x+\varphi(x)a$.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{\tau_a}{\tau_{Ma}}
+\ReaderSymbol{aff:action}{T}
+  {Translations}
+  {Group}
+  {$\{\tau_a:a\in W\}$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\xi}
+  {Generator}
+  {Element of $k^\times$}
+  {A generator of the multiplicative group.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{k^\times}
+  {Nonzero scalars}
+  {Group}
+  {The multiplicative group of the field.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{D}
+  {Dilation}
+  {Linear map}
+  {$\mathrm{diag}(\xi,\xi,1)$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\diag}
+  {Diagonal matrix}
+  {Operator}
+  {The diagonal matrix with the listed entries.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{N}
+  {Translations and dilations}
+  {Group}
+  {$N=T\langle D\rangle$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\widetilde B}
+  {Line stabilizer}
+  {Group}
+  {The stabilizer of the lifted line at infinity in $\pi^{-1}(B)$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\pi^{-1}}
+  {Inverse image}
+  {Operation}
+  {The preimage under $\pi$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{K_B}
+  {Kernel over B}
+  {Group}
+  {$\{A:AW\subseteq W\}/k\,\mathrm{id}$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\eta}
+  {Height at infinity}
+  {Crossed homomorphism}
+  {$\eta(g,h)=h|_W$ on $\widetilde B$, with $\eta(bb')=\eta(b)+M\cdot\eta(b')$; it is additive on $\widetilde N$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\widetilde N}
+  {Lifts over N}
+  {Group}
+  {$\widetilde B\cap\pi^{-1}(N)$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{b}
+  {Stabilizer element or vector}
+  {Group element or vector of $W$}
+  {An element of the line stabilizer $\widetilde B$, and in $K_1=\{k_b\}$ a vector of $W$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{b'}
+  {Second element and inverse}
+  {Group elements}
+  {A second element of the stabilizer, and an inverse.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{b'}{b^{-1}}
+\ReaderSymbol{aff:action}{n}
+  {Element over N}
+  {Group element}
+  {An element of $\widetilde N$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{\widehat D}
+  {Chosen lift of the dilation}
+  {Group element}
+  {A lift of $D$ with $\eta=0$ and order dividing $q-1$.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{\widehat D}{\widehat D^{q-1}}
+\ReaderSymbol{aff:action}{\lambda}
+  {Linear map on W}
+  {Linear functional}
+  {$\lambda=\varphi\circ h|_W$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{y}
+  {Assignment}
+  {Homogeneous assignment}
+  {Values $y(z)\in W/\langle z\rangle$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{d_0}
+  {Arbitrary lift}
+  {Group element}
+  {Any lift of $D$ in $\widetilde N$, and its powers.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{d_0}{d_0^q}
+\ReaderAlias{aff:action}{d_0}{d_0^{q-1}}
+\ReaderSymbol{aff:action}{D^q}
+  {Power of the dilation}
+  {Linear map}
+  {Equal to $D$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{k_u}
+  {Kernel height}
+  {Element of $K$}
+  {The height of $x\mapsto\varphi(x)u$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{K_1}
+  {Centre directions}
+  {Subgroup of $K$}
+  {$\{k_b:b\in W\}$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{K_2}
+  {Third direction}
+  {Subgroup of $K$}
+  {$\{k_{me_3}:m\in k\}$.}
+  {}
+  {aff:action}
+\ReaderSymbol{aff:action}{k_b}
+  {Named kernel height}
+  {Element of $K$}
+  {The kernel height of the named vector.}
+  {}
+  {aff:action}
+\ReaderAlias{aff:action}{k_b}{k_{m e_3}}
+\ReaderSymbol{aff:action}{m}
+  {Scalar}
+  {Field element}
+  {The coefficient of $e_3$.}
+  {}
+  {aff:action}
+
+% --- aff:powers ---
+\ReaderUse{aff:powers}{rec:construction}{k}
+\ReaderUse{aff:powers}{rec:construction}{q}
+\ReaderUse{aff:powers}{rec:construction}{p}
+\ReaderSymbol{aff:powers}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:powers}{W}{k^2}
+\ReaderUse{aff:powers}{aff:plane}{a}
+\ReaderUse{aff:powers}{aff:plane}{B}
+\ReaderUse{aff:powers}{aff:plane}{M}
+\ReaderUse{aff:powers}{aff:plane}{s}
+\ReaderUse{aff:powers}{aff:plane}{\GL}
+\ReaderUse{aff:powers}{aff:action}{\xi}
+\ReaderUse{aff:powers}{aff:action}{T}
+\ReaderUse{aff:powers}{aff:action}{\widetilde B}
+\ReaderUse{aff:powers}{aff:action}{\widetilde N}
+\ReaderUse{aff:powers}{aff:action}{\pi}
+\ReaderUse{aff:powers}{aff:action}{\pi^{-1}}
+\ReaderSymbol{aff:powers}{\eta}
+  {Height at infinity}
+  {Homomorphism}
+  {$\eta(g,h)=h|_W$.}
+  {}
+  {aff:action}
+\ReaderUse{aff:powers}{aff:action}{\widehat D}
+\ReaderUse{aff:powers}{aff:action}{K}
+\ReaderUse{aff:powers}{aff:action}{K_1}
+\ReaderUse{aff:powers}{aff:action}{K_2}
+\ReaderUse{aff:powers}{aff:action}{k_u}
+\ReaderUse{aff:powers}{aff:action}{g}
+\ReaderSymbol{aff:powers}{b}
+  {Second vector or element}
+  {Vector of $W$ or group element}
+  {A second vector of $W$ compared with $a$, and in the normality step an element of $\widetilde B$.}
+  {}
+  {aff:action}
+\ReaderUse{aff:powers}{aff:action}{\tau_a}
+\ReaderUse{aff:powers}{aff:action}{\diag}
+\ReaderUse{aff:powers}{aff:action}{\id}
+\ReaderUse{aff:powers}{aff:action}{k^\times}
+\ReaderSymbol{aff:powers}{F}
+  {Translation lifts}
+  {Group}
+  {$\widetilde N\cap\pi^{-1}(T)\cap\ker\eta$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{f}
+  {Lift of a translation}
+  {Group element}
+  {An element of the group of lifts.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{f'}
+  {Correction lift}
+  {Group element}
+  {Defined by $b\widehat Db^{-1}=\widehat Df'$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{\tau_{(\xi-1)a}}
+  {Translation}
+  {Linear map}
+  {The translation by $(\xi-1)a$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{k_{gu}}
+  {Conjugated height}
+  {Element of $K$}
+  {The kernel height after conjugation.}
+  {}
+  {aff:powers}
+\ReaderAlias{aff:powers}{k_{gu}}{k_{m e_3+ma}}
+\ReaderSymbol{aff:powers}{u}
+  {Vector}
+  {Vector of $U$ or $W$}
+  {A vector of $U$ indexing the kernel height $k_u$, and in Lemma 6.3 a vector of $W$ outside the span of $a$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{V}
+  {Module}
+  {Vector space}
+  {$k$ with trivial action, or $W$ with its natural action.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{c}
+  {Commutator map}
+  {Alternating biadditive map}
+  {A map $W\times W\to V$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{\alpha}
+  {Coefficients}
+  {Additive functions}
+  {The coefficients of $c(a,sb)$ in the basis $a,b$.}
+  {}
+  {aff:powers}
+\ReaderAlias{aff:powers}{\alpha}{\beta}
+\ReaderSymbol{aff:powers}{\widetilde T}
+  {Lifted translations}
+  {Abelian group}
+  {An abelian normal subgroup of $\widetilde B$ of order $q^4$ over $T$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{q^4}
+  {Order}
+  {Integer}
+  {The fourth power of the field order.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{t_w}
+  {Power scalar}
+  {Field element}
+  {The scalar with $f^p=k_{t_wa}$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{f^p}
+  {p-th power}
+  {Group element}
+  {The power of a lifted translation by the characteristic.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{k_{t_w a}}
+  {Value of the power}
+  {Element of $K_1$}
+  {The kernel height equal to the power.}
+  {}
+  {aff:powers}
+\ReaderAlias{aff:powers}{k_{t_w a}}{k_{P(a)}}
+\ReaderSymbol{aff:powers}{x}
+  {Group elements}
+  {Elements of an extension}
+  {Two elements of a central extension.}
+  {}
+  {aff:powers}
+\ReaderAlias{aff:powers}{x}{y}
+\ReaderSymbol{aff:powers}{x^{-1}}
+  {Inverses}
+  {Group elements}
+  {Their inverses.}
+  {}
+  {aff:powers}
+\ReaderAlias{aff:powers}{x^{-1}}{y^{-1}}
+\ReaderSymbol{aff:powers}{\overline F}
+  {Quotient}
+  {Group}
+  {$F/K_1$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{\overline K_2}
+  {Image of the third direction}
+  {Group}
+  {The image of $K_2$ in the quotient.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{\rho}
+  {Conjugation}
+  {Automorphism}
+  {Conjugation by $\widehat D$ on the quotient.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{r}
+  {Element of the quotient}
+  {Group element}
+  {The argument of $r\mapsto\rho(r)r^{-1}$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{r^{-1}}
+  {Inverse}
+  {Group element}
+  {Its inverse.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{J}
+  {Image subgroup}
+  {Group}
+  {The image of $r\mapsto\rho(r)r^{-1}$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{b^{-1}}
+  {Inverse}
+  {Group element}
+  {The inverse of $b$.}
+  {}
+  {aff:powers}
+\ReaderSymbol{aff:powers}{P}
+  {Power map}
+  {Additive map}
+  {$P\colon W\to W$ with $f^p=k_{P(a)}$.}
+  {}
+  {aff:powers}
+
+% --- aff:centres ---
+\ReaderUse{aff:centres}{rec:construction}{k}
+\ReaderUse{aff:centres}{aff:plane}{U}
+\ReaderSymbol{aff:centres}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:centres}{W}{k^2}
+\ReaderUse{aff:centres}{aff:plane}{e_3}
+\ReaderUse{aff:centres}{aff:plane}{a}
+\ReaderUse{aff:centres}{aff:plane}{M}
+\ReaderUse{aff:centres}{aff:plane}{s}
+\ReaderUse{aff:centres}{aff:plane}{\varphi}
+\ReaderUse{aff:centres}{aff:plane}{L}
+\ReaderUse{aff:centres}{aff:action}{\gamma}
+\ReaderUse{aff:centres}{aff:action}{\widetilde B}
+\ReaderUse{aff:centres}{aff:action}{\widetilde \ell_\infty}
+\ReaderUse{aff:centres}{aff:action}{K_B}
+\ReaderUse{aff:centres}{aff:action}{\tau_a}
+\ReaderUse{aff:centres}{aff:action}{m}
+\ReaderUse{aff:centres}{aff:action}{\xi}
+\ReaderSymbol{aff:centres}{u}
+  {Vector}
+  {Vector of $U$}
+  {A vector naming a kernel height.}
+  {}
+  {aff:powers}
+\ReaderUse{aff:centres}{aff:action}{w}
+\ReaderUse{aff:centres}{aff:action}{x}
+\ReaderUse{aff:centres}{aff:action}{\pi}
+\ReaderUse{aff:centres}{aff:powers}{F}
+\ReaderUse{aff:centres}{aff:powers}{f}
+\ReaderUse{aff:centres}{aff:powers}{\widetilde T}
+\ReaderUse{aff:centres}{aff:action}{k_u}
+\ReaderSymbol{aff:centres}{\Lambda_L}
+  {Lines through a point}
+  {Set of representatives}
+  {The lines over $L$ through $(a,0)$, as maps with $\gamma(a)=0$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{e}
+  {Difference parameter}
+  {Element of $U/L$}
+  {Two representatives differ by $x\mapsto\varphi(x)e$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{\varepsilon_L}
+  {Line parameter}
+  {Function to $U/L$}
+  {$f$ adds $\varphi|_L\,\varepsilon_L(f)$ to each representative.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{\tau_{sa}}
+  {Translation}
+  {Linear map}
+  {The translation by the named multiple of $a$.}
+  {}
+  {aff:centres}
+\ReaderAlias{aff:centres}{\tau_{sa}}{\tau_{(\xi-1)^{-1}a}}
+\ReaderSymbol{aff:centres}{\lambda}
+  {Added linear map}
+  {Linear map}
+  {A linear map with $\lambda(a)=v\bmod L$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{\chi}
+  {Coordinate dilation}
+  {Linear map}
+  {Scales $a$ by $\xi$ and fixes $b,e_3$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{b}
+  {Second basis vector}
+  {Vector of $W$}
+  {Completes $a$ to a basis of $W$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{c}
+  {Height at the fixed point}
+  {Element of $W/\langle a\rangle$}
+  {The height removed by composing with a kernel element.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{f_0}
+  {Chosen translation lift}
+  {Group element}
+  {An element of $\widetilde T$ over a multiple of $\tau_a$, and its inverse.}
+  {}
+  {aff:centres}
+\ReaderAlias{aff:centres}{f_0}{f_0^{-1}}
+\ReaderSymbol{aff:centres}{f_a}
+  {Lift with zero parameters}
+  {Group element}
+  {The lift over $\tau_a$ with every $\varepsilon_L=0$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{b'}
+  {Vector of W}
+  {Vector}
+  {A vector of $W$.}
+  {}
+  {aff:centres}
+\ReaderSymbol{aff:centres}{k_{b'+m e_3}}
+  {Named kernel height}
+  {Element of $K$}
+  {The kernel height of the named vector.}
+  {}
+  {aff:centres}
+\ReaderAlias{aff:centres}{k_{b'+m e_3}}{k_{m e_3}}
+\ReaderAlias{aff:centres}{k_{b'+m e_3}}{k_{m(e_3+a)}}
+\ReaderAlias{aff:centres}{k_{b'+m e_3}}{k_{ma}}
+
+% --- aff:scalars ---
+\ReaderUse{aff:scalars}{rec:construction}{k}
+\ReaderUse{aff:scalars}{rec:construction}{q}
+\ReaderUse{aff:scalars}{rec:construction}{p}
+\ReaderUse{aff:scalars}{aff:plane}{U}
+\ReaderSymbol{aff:scalars}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:scalars}{W}{k^2}
+\ReaderUse{aff:scalars}{aff:plane}{e_3}
+\ReaderUse{aff:scalars}{aff:plane}{a}
+\ReaderUse{aff:scalars}{aff:plane}{\varphi}
+\ReaderUse{aff:scalars}{aff:plane}{L}
+\ReaderUse{aff:scalars}{aff:plane}{x_0}
+\ReaderUse{aff:scalars}{aff:plane}{s}
+\ReaderUse{aff:scalars}{aff:action}{w}
+\ReaderUse{aff:scalars}{aff:action}{h}
+\ReaderUse{aff:scalars}{aff:action}{H}
+\ReaderUse{aff:scalars}{aff:action}{\delta}
+\ReaderUse{aff:scalars}{aff:action}{\widetilde \ell_\infty}
+\ReaderUse{aff:scalars}{aff:action}{I_0}
+\ReaderUse{aff:scalars}{aff:action}{\tau_a}
+\ReaderUse{aff:scalars}{aff:action}{S_H}
+\ReaderUse{aff:scalars}{aff:action}{S_H^{-1}}
+\ReaderUse{aff:scalars}{aff:action}{\widehat D}
+\ReaderUse{aff:scalars}{aff:action}{\xi}
+\ReaderUse{aff:scalars}{aff:action}{k^\times}
+\ReaderUse{aff:scalars}{aff:action}{h_L}
+\ReaderUse{aff:scalars}{aff:action}{w_L}
+\ReaderUse{aff:scalars}{thm:plane}{C_3}
+\ReaderUse{aff:scalars}{aff:powers}{\widetilde T}
+\ReaderUse{aff:scalars}{aff:powers}{t_w}
+\ReaderSymbol{aff:scalars}{b}
+  {Second vector}
+  {Vector of $W$}
+  {A second vector of $W$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{\gamma_{w,L}}
+  {Chosen representative}
+  {Homogeneous map}
+  {A representative of $w_L$ chosen linearly in $w$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{v_L}
+  {Reduced centre}
+  {Element of $U/L$}
+  {The reduction of $v$ modulo $L$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{\tau_a^{-1}}
+  {Inverse and powers}
+  {Linear maps}
+  {The inverse of the translation $\tau_a$ and its iterates.}
+  {}
+  {aff:scalars}
+\ReaderAlias{aff:scalars}{\tau_a^{-1}}{\tau_a^i}
+\ReaderSymbol{aff:scalars}{i}
+  {Index}
+  {Integer}
+  {Summation index.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{N_a}
+  {Norm over a translation}
+  {Linear operator}
+  {$N_ah=\sum_{i=0}^{p-1}\tau_a^i\cdot h$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{H_W}
+  {Height reduced modulo W}
+  {Function}
+  {The homogeneous map $W\to U/W$ sending $z$ to $H(z)\bmod W$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{\F_p}
+  {Prime field}
+  {Finite field}
+  {The field of $p$ elements.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{D_*}
+  {Conjugation by the dilation}
+  {Linear operator}
+  {The operator on $\widetilde T$ given by conjugation by $\widehat D$.}
+  {}
+  {aff:scalars}
+\ReaderAlias{aff:scalars}{D_*}{D_*^{q-1}}
+\ReaderAlias{aff:scalars}{D_*}{D_*^{-i}}
+\ReaderSymbol{aff:scalars}{\sigma}
+  {Averaged section}
+  {Additive section}
+  {An equivariant section of $\widetilde T\to W$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{\sigma_0}
+  {Starting section}
+  {Linear section}
+  {Any $\mathbf F_p$-linear section.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{\xi^i}
+  {Power of the generator}
+  {Field element}
+  {A power of the multiplicative generator.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{v_a}
+  {Centre component}
+  {Element of $W/\langle a\rangle$}
+  {The second component of the centre $(a,v_a)$ of $\sigma(a)$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{v_{sa}}
+  {Centre component at a multiple}
+  {Element of $W/\langle a\rangle$}
+  {The second component of the centre at $sa$, equal to $sv_a$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{h_a}
+  {Height of a section value}
+  {Height}
+  {$\sigma(a)=(\tau_a,h_a)$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{r}
+  {Scalar}
+  {Field element}
+  {A scalar coefficient.}
+  {}
+  {aff:scalars}
+
+% --- aff:carrying ---
+\ReaderUse{aff:carrying}{rec:construction}{k}
+\ReaderUse{aff:carrying}{rec:construction}{q}
+\ReaderUse{aff:carrying}{rec:construction}{p}
+\ReaderUse{aff:carrying}{aff:plane}{U}
+\ReaderSymbol{aff:carrying}{W}
+  {Line at infinity}
+  {Two-space}
+  {$W=k^2$; the projective line $\PG(W)$ is the line at infinity.}
+  {}
+  {aff:plane}
+\ReaderAlias{aff:carrying}{W}{k^2}
+\ReaderUse{aff:carrying}{aff:plane}{a}
+\ReaderUse{aff:carrying}{aff:plane}{B}
+\ReaderUse{aff:carrying}{aff:plane}{\varphi}
+\ReaderSymbol{aff:carrying}{L}
+  {Line}
+  {Two-dimensional space}
+  {A line of $\mathrm{PG}(U)$, as a two-dimensional subspace of $U$, including $W$.}
+  {}
+  {aff:plane}
+\ReaderUse{aff:carrying}{aff:plane}{s}
+\ReaderUse{aff:carrying}{thm:plane}{\kappa}
+\ReaderUse{aff:carrying}{thm:plane}{E_3}
+\ReaderUse{aff:carrying}{thm:plane}{C_3}
+\ReaderUse{aff:carrying}{aff:action}{I_0}
+\ReaderUse{aff:carrying}{aff:plane}{\GL}
+\ReaderUse{aff:carrying}{aff:action}{w}
+\ReaderUse{aff:carrying}{aff:action}{g}
+\ReaderUse{aff:carrying}{aff:action}{h}
+\ReaderUse{aff:carrying}{aff:action}{\delta}
+\ReaderUse{aff:carrying}{aff:action}{\tau_a}
+\ReaderUse{aff:carrying}{aff:action}{\widetilde \ell_\infty}
+\ReaderUse{aff:carrying}{aff:action}{v}
+\ReaderUse{aff:carrying}{aff:action}{x}
+\ReaderUse{aff:carrying}{aff:action}{k^\times}
+\ReaderUse{aff:carrying}{aff:action}{h_{gL}}
+\ReaderUse{aff:carrying}{aff:action}{g^{-1}}
+\ReaderUse{aff:carrying}{aff:powers}{\widetilde T}
+\ReaderUse{aff:carrying}{aff:powers}{t_w}
+\ReaderSymbol{aff:carrying}{\Lambda}
+  {Witt ring}
+  {Ring}
+  {$\Lambda=W_2(k)$, the Witt vectors of length two over $k$.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{\Lambda}{W_2}
+\ReaderSymbol{aff:carrying}{y}
+  {Vectors}
+  {Vectors of $U$}
+  {Vectors of the residue three-space.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{y}{u}
+\ReaderSymbol{aff:carrying}{c}
+  {Height representative}
+  {Vector}
+  {The height component of a point.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\tilde c}
+  {Lift}
+  {Lift over the Witt ring}
+  {A lift of the named residue element.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{\tilde c}{\tilde r}
+\ReaderAlias{aff:carrying}{\tilde c}{\tilde b}
+\ReaderAlias{aff:carrying}{\tilde c}{\tilde u}
+\ReaderSymbol{aff:carrying}{M}
+  {Summand}
+  {Free module}
+  {A rank-two free summand reducing to $L$.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{X}
+  {Basis of the summand}
+  {Vectors over $\Lambda$}
+  {$X=[x]+p\tilde b$ and $Y=[y]+p\tilde c$.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{X}{Y}
+\ReaderSymbol{aff:carrying}{r}
+  {Coordinate}
+  {Field element}
+  {A coefficient of a vector of the line, or a scalar.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{b}
+  {Basis correction}
+  {Vector}
+  {A residue vector correcting the lift.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\partial}
+  {Digit map}
+  {Additive map}
+  {Sends $p\tilde x$ to $x$.}
+  {}
+  {prj:words}
+\ReaderSymbol{aff:carrying}{\gamma_M}
+  {Representative of a summand}
+  {Homogeneous map}
+  {The representative read off from the named summand.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{\gamma_M}{\gamma_{\Theta M}}
+\ReaderAlias{aff:carrying}{\gamma_M}{\gamma_{M_\infty}}
+\ReaderSymbol{aff:carrying}{\kappa_L}
+  {Carry block}
+  {Class of maps}
+  {The carry word on the line.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\GL_3}
+  {Linear group}
+  {Group}
+  {Invertible three by three matrices.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\Theta}
+  {Lifted matrix}
+  {Element of $\mathrm{GL}_3(\Lambda)$}
+  {A matrix over the Witt ring reducing to $g$.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\widetilde A_\kappa}
+  {Lifts of the linear group}
+  {Group}
+  {The pairs attached to the carry word.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{M_\infty}
+  {Summand at infinity}
+  {Free module}
+  {$\Lambda^2\oplus0$.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\Theta_a}
+  {Lifted translation matrix}
+  {Matrix}
+  {The matrix lifting the translation, and its power.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{\Theta_a}{\Theta_a^p}
+\ReaderSymbol{aff:carrying}{I_2}
+  {Identity matrix}
+  {Matrix}
+  {The two by two identity.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{t_\kappa}
+  {Scalar of the carry}
+  {Field element}
+  {The value of $t_w$ at the carry word.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{k_a}
+  {Kernel height}
+  {Element of $K$}
+  {The kernel height of $a$.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\F_2}
+  {Binary field}
+  {Finite field}
+  {The field with two elements.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{t_{w-t_w\kappa}}
+  {Scalar of the corrected word}
+  {Field element}
+  {The value of the power scalar on the word less its carry part.}
+  {}
+  {aff:carrying}
+\ReaderSymbol{aff:carrying}{\Lambda^2}
+  {Free modules}
+  {Free modules over the Witt ring}
+  {The free $\Lambda$-modules of ranks two and three.}
+  {}
+  {aff:carrying}
+\ReaderAlias{aff:carrying}{\Lambda^2}{\Lambda^3}
+
+% --- sec:gluing ---
+\ReaderSymbol{sec:gluing}{_t}
+  {Family index}
+  {Index}
+  {The subscript $t$ runs over the test residues of the list.}
+  {}
+  {sec:gluing}
+
+% --- sec:projective ---
+\ReaderSymbol{sec:projective}{\mathrm{ext}_V}
+  {Exterior checks}
+  {Linear map}
+  {Collects the contractions of a word over all planes, modulo coboundaries, on $V$ or on $k^r$.}
+  {}
+  {prj:words}
+\ReaderAlias{sec:projective}{\mathrm{ext}_V}{\mathrm{ext}_r}
+
+% --- thm:projective ---
+\ReaderUse{thm:projective}{sec:projective}{\mathrm{ext}_V}
+
+% --- prop:projective-hyperplane ---
+\ReaderUse{prop:projective-hyperplane}{sec:projective}{\mathrm{ext}_V}
+
+% --- proof-prop:projective-hyperplane ---
+\ReaderSymbol{proof-prop:projective-hyperplane}{f}
+  {Scalar block family}
+  {Block}
+  {The scalar blocks $f_M$ taken together.}
+  {}
+  {prj:hyperplane}
+
+% --- prj:perspectivities ---
+\ReaderUse{prj:perspectivities}{sec:projective}{\mathrm{ext}_V}
+\ReaderSymbol{prj:perspectivities}{e_i}
+  {Complementary point}
+  {Vector}
+  {One of the two vectors $e_1,e_2$ outside both planes.}
+  {}
+  {prj:perspectivities}
+
+% --- aff:action ---
+\ReaderSymbol{aff:action}{_L}
+  {Line index}
+  {Index}
+  {The subscript names the line whose block is taken.}
+  {}
+  {aff:action}
+
+% --- proof-aff:linear ---
+\ReaderUse{proof-aff:linear}{aff:powers}{F}
+
+% --- proof-aff:split ---
+\ReaderUse{proof-aff:split}{aff:action}{\gamma}
+\ReaderUse{proof-aff:split}{aff:action}{_L}
+\ReaderUse{proof-aff:split}{aff:action}{\widetilde \ell_\infty}
+
+% --- aff:powers ---
+\ReaderUse{aff:powers}{aff:action}{k_b}
+
+% --- proof-aff:split ---
+\ReaderUse{proof-aff:split}{aff:centres}{\tau_{sa}}
+
+% --- proof-lem:projective-integration ---
+\ReaderSymbol{proof-lem:projective-integration}{a}
+  {Fibre elements}
+  {Elements of $M$}
+  {The second components of two pairs.}
+  {}
+  {prj:hyperplane}
+\ReaderAlias{proof-lem:projective-integration}{a}{b}
+\ReaderSymbol{proof-lem:projective-integration}{c}
+  {Defect family}
+  {Function}
+  {The given defect on independent pairs, zero on dependent pairs.}
+  {}
+  {prj:hyperplane}
+
+% --- prj:perspectivities ---
+\ReaderSymbol{prj:perspectivities}{t}
+  {Linear functional}
+  {Member of $U^*$}
+  {A nonzero linear functional on $U$ defining the second plane as its graph.}
+  {}
+  {prj:perspectivities}
+\ReaderSymbol{prj:perspectivities}{v}
+  {Vector of U}
+  {Vector}
+  {A vector of $U$ with $1-t(v)\ne0$.}
+  {}
+  {prj:perspectivities}
+
+% --- emb:decomposition ---
+\ReaderSymbol{emb:decomposition}{a}
+  {Carry coefficient}
+  {Field element}
+  {The scalar coefficient of $\kappa$ in $w_f=\delta h+a\kappa$, and of $f_{\rm Sp}$.}
+  {}
+  {emb:decomposition}
+
+% --- cls:action ---
+\ReaderSymbol{cls:action}{t}
+  {Orbit representative}
+  {Field element}
+  {Runs over representatives of the Frobenius orbits in the field. It is not the transpose mark on a matrix or vector.}
+  {}
+  {cls:action}
+\ReaderSymbol{cls:action}{^t}
+  {Transpose}
+  {Operation}
+  {The superscript marks the transpose of a matrix or vector.}
+  {}
+  {cls:action}
+
+% --- aff:action ---
+\ReaderSymbol{aff:action}{u}
+  {Vector}
+  {Vector of $U$ or $W$}
+  {A vector of $U$, or of $W$.}
+  {}
+  {aff:action}
+
+% --- aff:centres ---
+\ReaderSymbol{aff:centres}{v}
+  {Centre height}
+  {Element of $U/\langle a\rangle$}
+  {The second component of the point $(a,v)$ named as a centre.}
+  {}
+  {aff:centres}
+
+% --- aff:scalars ---
+\ReaderSymbol{aff:scalars}{v}
+  {Centre height}
+  {Element of $W/\langle a\rangle$}
+  {The second component of the centre $(a,v)$.}
+  {}
+  {aff:scalars}
+\ReaderSymbol{aff:scalars}{z}
+  {Point}
+  {Nonzero vector}
+  {A nonzero vector naming a projective point.}
+  {}
+  {aff:scalars}
+
+% --- glu:binary ---
+\ReaderSymbol{glu:binary}{\mathbf F_2}
+  {Binary field}
+  {Finite field}
+  {The field with two elements.}
+  {}
+  {glu:binary}
+
+% --- sec:pairs ---
+\ReaderSymbol{sec:pairs}{\mathbf
+F_{q^d}}
+  {Extension field}
+  {Finite field}
+  {The field of $q^d$ elements, identified linearly with $V$.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{z}
+  {Extension field element}
+  {Element of $E$}
+  {An element of $E=\mathbf F_{q^d}$, possibly zero.}
+  {}
+  {sec:pairs}
+\ReaderSymbol{sec:pairs}{J^d}
+  {Radical tuples}
+  {Vector space}
+  {The $d$-tuples with entries in $J$, identified with $V$.}
+  {}
+  {sec:pairs}
+
+% --- emb:exterior ---
+\ReaderSymbol{emb:exterior}{a}
+  {Carry coefficient}
+  {Field element}
+  {The unique scalar with $w_f=\delta h+a\kappa$.}
+  {}
+  {emb:exterior}
+
+% --- emb:orthogonal ---
+\ReaderSymbol{emb:orthogonal}{a}
+  {Coordinate halves}
+  {Coordinate vectors}
+  {The two halves of $x=(a,b)$ and of $y=(u,v)$ in symplectic coordinates.}
+  {}
+  {emb:decomposition}
+\ReaderAlias{emb:orthogonal}{a}{b}
+\ReaderAlias{emb:orthogonal}{a}{u}
+\ReaderAlias{emb:orthogonal}{a}{v}

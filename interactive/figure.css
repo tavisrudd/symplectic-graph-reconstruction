@@ -1,0 +1,17 @@
+.sgr .figure-controls button{min-width:2.2em}
+.sgr svg{display:block;width:100%;max-width:24em;margin:.35em auto}
+.sgr .sgr-box{fill:none;stroke:var(--muted);stroke-width:1}
+.sgr .sgr-dot{fill:var(--muted)}
+.sgr .sgr-kept{fill:var(--blue)}
+.sgr .sgr-end{fill:var(--paper);stroke:var(--blue);stroke-width:2.6}
+.sgr .sgr-label{fill:var(--ink);text-anchor:middle}
+.sgr .sgr-mark{text-anchor:middle}
+.sgr .sgr-holds{fill:none;stroke:var(--blue);stroke-width:1.8}
+.sgr .sgr-fails{fill:none;stroke:var(--rust);stroke-width:2.6;stroke-dasharray:7 4}
+.sgr .sgr-point{cursor:pointer}
+.sgr .sgr-point text{fill:var(--ink);text-anchor:middle}
+.sgr .sgr-hit{fill:transparent;stroke:none}
+.sgr .sgr-point:hover .sgr-hit{stroke:var(--blue)}
+.sgr .sgr-spot{fill:var(--ink)}
+.sgr .sgr-lines{margin:.55em auto}
+.sgr .sgr-lines th,.sgr .sgr-lines td{padding:.2em .45em}

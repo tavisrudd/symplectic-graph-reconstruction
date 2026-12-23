@@ -1,4 +1,5 @@
 \section{Recovering the directions and the matchings}\label{sec:gluing}
+\ReaderPartOf{thm:recognition}
 
 We prove the converse in Theorem~\ref{thm:recognition}.
 Suppose first that the count holds for all pairs over distinct orthogonal
@@ -6,7 +7,8 @@ residues. The first two steps use only the sizes and intersections of
 hyperplanes. In particular, we can compare linear dependence in two
 different fibres before we have coordinates relating them.
 
-\subsection{Step 1. Equality in the double-perpendicular bound}
+\subsection{Step 1. Equality in the double-perpendicular bound}\label{glu:tight}
+\ReaderPlate{2}
 
 Let $x,y$ be distinct orthogonal residues, $L=\langle x,y\rangle$, $T=L^\perp$. In each $F_t$
 for $t\in\mathbf P(T)$ the common tests of $P\in F_x,Q\in F_y$ form the intersection of two
@@ -28,7 +30,8 @@ through $z$ gives every hyperplane of $\mathbf P(z^\perp)$ through the point $z$
 nondegeneracy on $z^\perp/kz$.
 \end{itemize}
 
-\subsection{Step 2. Transferring ranks of directions}
+\subsection{Step 2. Transferring ranks of directions}\label{glu:ranks}
+\ReaderPlate{3}
 
 For distinct $x,z\in\mathbf P(L)$ take a third point $y$ on the line and fix $Q\in F_y$. For
 each $t\in\mathbf P(T)$, choose linear coordinates for the three directions in $F_t$ labelled
@@ -54,7 +57,8 @@ nonzero evaluation at $y$ takes every value equally often, also after projection
 $S\cup\{y\}$. Thus if we know only the correspondence on a slice, injectivity and equality of
 the slice sizes still transfer ranks after adjoining $y$.
 
-\subsection{Step 3. Nonisotropic lines and field coordinates}
+\subsection{Step 3. Nonisotropic lines and field coordinates}\label{glu:lines}
+\ReaderPlate{4}
 
 Fix $x$ and a nonisotropic two-space $M\subset x^\perp$. Choose $z\in x^\perp\cap M^\perp$
 independent of $x$, possible since $d\ge6$. Then $L=\langle x,z\rangle$ is totally isotropic,
@@ -79,7 +83,8 @@ support by
  \omega(x,c)=\rho_{xt}(\omega(t,a))\quad ((x,a),(t,c)).
 \]
 
-\subsection{Step 4. Why the bijections must be affine}
+\subsection{Step 4. Why the bijections must be affine}\label{glu:affine}
+\ReaderPlate{5}
 
 Use the representatives $z=\alpha x+\beta y$ of Step 2 with $\alpha\beta\ne0$. In the
 display, $t$ runs through the chosen representatives of the projective points of $T$. For
@@ -112,7 +117,8 @@ Rescaling heights at $x$ by $s_x$ makes all slopes one. The shifts are now antis
 zero on the diagonal. Write them as $-f(x,t)$ and extend from the chosen representatives by
 separate homogeneity. This gives the relation $D_f$. Apply
 Proposition~\ref{prop:double} to get $f\in Z_{\rm emb}$. \qed
-\subsection{The smaller test for more than two elements}
+\subsection{The smaller test for more than two elements}\label{glu:matched}
+\ReaderPlate{6}
 Assume $q>2$ and impose the count only on matched pairs.
 
 For the positive assertion, Step 1 still applies since each orthogonal block has matched
@@ -144,7 +150,8 @@ missing coordinate.
 Rescaling along paths and using the height independence of the double count
 now give the same conclusion.
 
-\subsection{Why the smaller test fails over the binary field}
+\subsection{Why the smaller test fails over the binary field}\label{glu:binary}
+\ReaderPlate{6}
 Over $\mathbf F_2$ take as $F_x$ the vector space of functions on $x^\perp$ with
 \[
  h(u+v)=h(u)+h(v)+h(x)\omega(u,v).

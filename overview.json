@@ -1,0 +1,63 @@
+{
+  "context": "[Bhowmik and Goryainov](source:BG) build graphs from symplectic spaces over finite rings with three ideals, and [Kabanov](source:K) asks whether a construction with affine designs contains them. The paper starts from a wider family, where one [affine fibre](term:affine-fibre) sits over each point and the parallel hyperplanes of two fibres are matched arbitrarily. It asks when the graph still has a description by symplectic coordinates, and answers with a count of [double perpendiculars](term:double-perpendicular).",
+  "results": [
+    ["thm:recognition", "In symplectic rank at least three. Testing only matched pairs suffices exactly when the field has more than two elements."],
+    ["cor:rings", "The graphs over the dual numbers and over the length-two Witt ring are not isomorphic, in each of the two constructions, for every finite residue field and every symplectic rank at least two."]
+  ],
+  "guides": [
+    {"pdf": "visual_proof/recognition-guide.pdf", "text": "Recognition guide"},
+    {"pdf": "visual_proof/fano-proof.pdf", "text": "Fano proof for the two graphs on 120 vertices"}
+  ],
+  "matters": [
+    "Two rings of order four give graphs on 120 vertices, each vertex with 92 neighbours, with the same two numbers of common neighbours. A short calculation with the carry in addition still tells them apart ([Corollary 3.1](result:cor:rings)).",
+    "The test is a count in the graph itself. In symplectic rank at least three, for gluings with symplectic support and ordinary affine fibres, it recovers the directions even on lines where the test compares no two residues, the projective points that index the fibres, and once the graph passes it has coordinates given by a [pair function](term:pair-function).",
+    "In the same rank the graphs that pass are classified. Each adjacency rule gives two types in odd characteristic. In characteristic two there is the type of the zero pair function, which the dual numbers give, and further types indexed by a projective line over the field, modulo field automorphisms."
+  ],
+  "figure": {
+    "title": "Six against four",
+    "text": "Over the field with two elements the test on matched pairs alone is not enough. Pick two vertices over orthogonal residues (projective points) and change whether they are matched: the two ends always keep two vertices each, while the fibre over the third point of the line keeps two or none. So the same residues give \\(6=q(q+1)\\) or \\(4\\)."
+  },
+  "terms": {
+    "affine-fibre": {
+      "title": "Affine fibre",
+      "text": "The vertices over one projective point form an affine space of dimension one less than that of the symplectic space. Its hyperplanes fall into parallel classes, called directions, and each class has \\(q\\) levels. Matching the levels of two fibres decides which pairs of vertices are joined.",
+      "pictures": [],
+      "more": {
+        "text": "The construction in Section 1.1",
+        "url": "https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf#page=2"
+      }
+    },
+    "double-perpendicular": {
+      "title": "Double perpendicular",
+      "text": "For a set \\(S\\) of vertices, \\(S^D\\) is the set of vertices related by \\(D\\) to every member of \\(S\\). Applying this twice to two vertices \\(P,Q\\) gives their double perpendicular \\(\\{P,Q\\}^{DD}\\), whose size the recognition test asks to be \\(q(q+1)\\).",
+      "pictures": [],
+      "more": {
+        "text": "The test in Theorem 1.1",
+        "url": "https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf#page=2"
+      }
+    },
+    "pair-function": {
+      "title": "Pair function",
+      "text": "A function on orthogonal pairs of vectors that is antisymmetric, vanishes on dependent pairs and is homogeneous in each argument. It records by how much the levels are shifted between two fibres. It is called embedded when a linearity condition holds on every totally isotropic two-space.",
+      "pictures": [],
+      "more": {
+        "text": "Definition 1.2",
+        "url": "https://tavisrudd.github.io/symplectic-graph-reconstruction/main.pdf#page=3"
+      }
+    }
+  },
+  "sources": {
+    "BG": {
+      "url": "https://arxiv.org/abs/2412.04962v1",
+      "title": "Divisible design graphs from symplectic graphs over rings with precisely three ideals",
+      "citation": "A. Bhowmik and S. Goryainov, arXiv:2412.04962v1",
+      "text": "Builds the two families of graphs over finite commutative rings with three ideals, which the paper describes by explicit matchings of affine fibres."
+    },
+    "K": {
+      "url": "https://arxiv.org/abs/2502.12503v2",
+      "title": "Construction of divisible design graphs using affine designs",
+      "citation": "V. V. Kabanov, arXiv:2502.12503v2",
+      "text": "Gives the construction with affine designs used here and asks whether it includes the small ring examples."
+    }
+  }
+}

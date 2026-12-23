@@ -1,4 +1,5 @@
-\section{Two graphs and a recognition question}
+\section{Two graphs and a recognition question}\label{sec:puzzle}
+\ReaderCites{BG,K}
 
 Two rings of order four give a small puzzle. Take primitive four-vectors
 over $\Z/4\Z$ up to unit multiples. Join two classes if their standard
@@ -26,7 +27,9 @@ independently in every affine space and allow arbitrary bijections between
 their levels, how can we tell when the graph still has a description by
 symplectic coordinates?
 
-\subsection{The construction}
+\subsection{The construction}\label{rec:construction}
+\ReaderCites{IK,K}
+\ReaderPlate{1}
 Let $k=\F_q$ have characteristic $p$, let $d=2n\ge4$, and equip $V=k^d$
 with the form
 \[
@@ -71,7 +74,7 @@ matching into a translation of levels, with the shifts satisfying a
 linearity condition on each totally isotropic line. We give the precise
 coordinate rule in \S\ref{sec:pairs}.
 
-\begin{theorem}[Recognition and classification]\label{thm:recognition}
+\begin{theorem}[Recognition and classification]\label{thm:recognition}\uses{def:embedded}
 Let $n\ge3$. A gluing admits the embedded pair-function presentation
 of Definition~\ref{def:embedded} if and only if
 \begin{equation}\label{eq:test}
@@ -89,6 +92,7 @@ test is two for odd $q$ and
 \]
 for even $q$.
 \end{theorem}
+\ReaderInteractive{matched-test}
 
 The hypotheses include the symplectic support and ordinary affine fibres.
 Common-neighbour parameters alone are outside the scope of this theorem.
@@ -98,7 +102,7 @@ Counting projections of the same lists of levels in two fibres supplies
 the missing ranks. Section~\ref{sec:classes} then reduces isomorphism to
 an algebraic calculation, proved in the remaining sections.
 
-\subsection{Recovering the fibres}
+\subsection{Recovering the fibres}\label{rec:fibres}
 There are $N_d$ fibres of size $s=q^{d-1}$. Put $u=q^{d-2}$ and $v=sN_d$.
 A row of $D$ meets $N_{d-1}$ fibres in $u$ vertices each. Two distinct
 vertices of one fibre share a level in exactly $N_{d-2}$ directions,
@@ -130,6 +134,7 @@ as a subset of $F_t$. Thus the ordinary affine geometry required here can
 itself be checked from these sets.
 
 \subsection{Pair functions and the ring construction}\label{sec:pairs}
+\ReaderCites{BG}
 
 \begin{definition}\label{def:embedded}
 A \emph{pair function} $f$ on orthogonal vector pairs is antisymmetric,
@@ -211,7 +216,7 @@ With the indicated lifts the dual numbers give $(X_0,Y_0)$, since pairing
 the constant lifts of orthogonal vectors gives zero. The Witt ring gives
 $(X_{f_{\rm Sp}},Y_{f_{\rm Sp}})$, also for nonprime $q$.
 
-\subsection{Which changes of coordinates are invisible?}
+\subsection{Which changes of coordinates are invisible?}\label{rec:coords}
 For an invertible semilinear $g$ with
 $\omega(gx,gy)=m\,\tau(\omega(x,y))$, put
 \[
@@ -226,10 +231,10 @@ transport.
  f'=\lambda g_* f-\Phi_h
 \]
 for some $\lambda\in k^\times$, $g$ as above and height $h$. Every isomorphism acts by
-$(x,a)\mapsto(gx,\lambda ga+h(gx))$.
+$(x,a)\mapsto(gx,\lambda ga+h(gx))$.\uses{sec:pairs}
 
 \end{theorem}
-\begin{proof} The induced residue permutation preserves orthogonality. Projective lines are
+\begin{proof} The induced residue permutation preserves orthogonality.\uses{rec:fibres} Projective lines are
 double perpendiculars of distinct points, so the fundamental theorem of projective geometry
 gives a semilinear $g$. Pulling the form back and undoing the field automorphism gives a form
 with exactly the same orthogonal hyperplanes. Its representing endomorphism relative to
@@ -252,13 +257,14 @@ any two nonorthogonal points have a common perpendicular point. This gives one s
 Substitution gives the stated sign and proves sufficiency.
 \end{proof}
 
-\subsection{Double perpendiculars in coordinates}
-\begin{proposition}\label{prop:double}
+\subsection{Double perpendiculars in coordinates}\label{rec:double}
+\begin{proposition}\label{prop:double}\uses{def:embedded}
 For a pair function, the double count over distinct residues depends only
 on those residues. It is $q(q+1)$ over every distinct orthogonal pair
 exactly when $f\in Z_{\rm emb}$.
 \end{proposition}
-\begin{proof}
+\ReaderPlate{5}
+\begin{proof}\uses{def:embedded}
 Use $S^D$ for all vertices $D$-related to every vertex of $S$. Take vertices
 $P=(x,a),Q=(y,b)$ with different residues and set $L=\langle x,y\rangle$. For each $0\ne t\in
 L^\perp$ the common perpendicular vertices over $t$ solve two independent affine equations in

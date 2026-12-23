@@ -1,5 +1,6 @@
 \section{Projective words and exterior checks}
 \label{sec:projective}
+\ReaderCites{Luck,Drake}
 
 A word records how a projective line lifts, up to a linear change
 on that line. The ring models belong to the classical geometry of
@@ -10,7 +11,7 @@ a scalar from powers of translations. For the classical restrictions on
 translation groups of uniform Hjelmslev planes see
 Drake \cite[Theorem~2.6]{Drake}.
 
-\subsection{Line defects and the carry}
+\subsection{Line defects and the carry}\label{prj:words}
 
 Let $k=\F_q$ have characteristic $p$, and let $V$ be an $r$-dimensional
 $k$-space. Lines and planes in $\PG(V)$ are represented by two- and
@@ -102,7 +103,7 @@ values and by $g^{-1}$ on its inputs. The map $\delta$ is equivariant
 for this action and the corresponding transport of point heights.
 
 \begin{theorem}
-\label{thm:projective}
+\label{thm:projective}\uses{prj:words}
 For every finite field $k$ and every $r\ge4$,
 \[
   \ker(\mathrm{ext}_r)= C_r\oplus k\kappa .
@@ -117,7 +118,7 @@ dimension four, projection between planes forces the internal class to
 be invariant under the affine group of a plane. Theorem~\ref{thm:plane}
 identifies these invariant classes.
 
-\subsection{The kernel on point heights}
+\subsection{The kernel on point heights}\label{prj:kernel}
 
 \begin{lemma}
 \label{lem:heightkernel}
@@ -166,7 +167,7 @@ scalar by the second.
 For $r\ge3$ the carry word $\kappa$ does not belong to $C_r$.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\uses{eq:projective-carry,lem:heightkernel}
 Project to a
 coordinate three-space along its coordinate complement. This sends
 coboundaries to coboundaries and $\kappa$ to $\kappa_3$. If
@@ -180,7 +181,8 @@ $[1]+[t]-[1+t]$ over $t\in\F_p$ gives $p[1]\ne0$. This contradicts
 $\delta h=0$.
 \end{proof}
 
-\subsection{Scalar integration and the hyperplane step}
+\subsection{Scalar integration and the hyperplane step}\label{prj:hyperplane}
+\ReaderPartOf{thm:projective}
 
 \begin{lemma}
 \label{lem:projective-integration}
@@ -225,7 +227,7 @@ $d\in\ker(\mathrm{ext}_V)$ and $d^{U,e}\in C_U+k\kappa_U$. Then
 $d\in C_V+k\kappa_V$.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\uses{lem:projective-integration,eq:projective-coordinate-change}
 Use coordinates adapted to $U$ and $e$, which is allowed by
 \eqref{eq:projective-coordinate-change}. Subtract the carry
 multiple and a coboundary whose heights are the prescribed internal
@@ -304,7 +306,9 @@ lines through $e$ because $e$ lies in the line. This accounts for
 every block of the normalized word.
 \end{proof}
 
-\subsection{Perspectivities and completion of the proof}
+\subsection{Perspectivities and completion of the proof}\label{prj:perspectivities}
+\ReaderPartOf{thm:projective}
+\ReaderScope{proof-thm:projective}{Completion of the proof}
 
 Suppose $\dim V=4$ and $d$ passes the exterior checks. For each plane
 $U$, write $\rho_U(d)=[d^{U,e}]\in E_U/C_U$ with $e\notin U$.
@@ -363,4 +367,4 @@ $\ker(\mathrm{ext}_4)=C_4+k\kappa$.
 For $r>4$, projection to a hyperplane preserves the exterior checks.
 Induction and Proposition~\ref{prop:projective-hyperplane} then give
 $\ker(\mathrm{ext}_r)=C_r+k\kappa$. Directness follows from
-Lemma~\ref{lem:carry-nonzero}. This proves Theorem~\ref{thm:projective}.
+Lemma~\ref{lem:carry-nonzero}. This proves Theorem~\ref{thm:projective}.\proves{thm:projective}\uses{prop:projective-hyperplane,thm:plane,lem:carry-nonzero,lem:projective-integration}\ReaderScopeEnd
